@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-test:
@@ -34,8 +34,16 @@ jobs:
           packages: 'platform-tools'
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Regenerate deterministic seven-layer symbol asset
-        run: python3 tools/generate_orchid_symbols.py --write
+      - name: Regenerate and commit deterministic seven-layer symbol asset
+        run: |
+          python3 tools/generate_orchid_symbols.py --write
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/orchid/generated-seven-layer-symbols.v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate ORCHID Memory Returning Link symbol"
+            git push
+          fi
       - name: Verify deterministic seven-layer symbol generation
         run: python3 tools/generate_orchid_symbols.py --check
       - name: Validate ORCHID database fixture
