@@ -917,6 +917,993 @@
         "parent": null,
         "successor": null
       }
+    },
+    {
+      "id": "ORC-LAYER-QM-001",
+      "kind": "quantum-layer",
+      "name": "REAL SCALAR",
+      "glyph": "ℝ",
+      "meaning": "Real-valued scalar foundation",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-002",
+      "kind": "quantum-layer",
+      "name": "COMPLEX SCALAR",
+      "glyph": "ℂ",
+      "meaning": "Complex-valued scalar used for quantum amplitudes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-003",
+      "kind": "quantum-layer",
+      "name": "IMAGINARY UNIT",
+      "glyph": "i",
+      "meaning": "Imaginary unit; i² = −1",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-004",
+      "kind": "quantum-layer",
+      "name": "VECTOR",
+      "glyph": "→",
+      "meaning": "Ordered vector of components",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-005",
+      "kind": "quantum-layer",
+      "name": "MATRIX",
+      "glyph": "▦",
+      "meaning": "Linear map represented as a matrix",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-006",
+      "kind": "quantum-layer",
+      "name": "TENSOR PRODUCT",
+      "glyph": "⊗",
+      "meaning": "Product space used to compose quantum systems",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-007",
+      "kind": "quantum-layer",
+      "name": "INNER PRODUCT",
+      "glyph": "⟨·|·⟩",
+      "meaning": "Inner product of two state vectors",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-008",
+      "kind": "quantum-layer",
+      "name": "VECTOR NORM",
+      "glyph": "‖·‖",
+      "meaning": "Magnitude or norm of a vector",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-009",
+      "kind": "quantum-layer",
+      "name": "HILBERT SPACE",
+      "glyph": "ℋ",
+      "meaning": "Complex inner-product space for quantum states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-010",
+      "kind": "quantum-layer",
+      "name": "ORTHONORMAL BASIS",
+      "glyph": "{eᵢ}",
+      "meaning": "Mutually orthogonal unit basis vectors",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-011",
+      "kind": "quantum-layer",
+      "name": "KET",
+      "glyph": "|ψ⟩",
+      "meaning": "Dirac ket notation for a state vector",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-012",
+      "kind": "quantum-layer",
+      "name": "BRA",
+      "glyph": "⟨ψ|",
+      "meaning": "Conjugate-transpose dual of a ket",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-013",
+      "kind": "quantum-layer",
+      "name": "STATE VECTOR",
+      "glyph": "|ψ⟩",
+      "meaning": "Pure quantum state represented in a Hilbert space",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-014",
+      "kind": "quantum-layer",
+      "name": "QUBIT",
+      "glyph": "|0⟩",
+      "meaning": "Two-level quantum information unit",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-015",
+      "kind": "quantum-layer",
+      "name": "COMPUTATIONAL BASIS",
+      "glyph": "{|0⟩,|1⟩}",
+      "meaning": "Canonical basis states of a qubit",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-016",
+      "kind": "quantum-layer",
+      "name": "SUPERPOSITION",
+      "glyph": "α|0⟩+β|1⟩",
+      "meaning": "Linear combination of computational basis states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-017",
+      "kind": "quantum-layer",
+      "name": "PROBABILITY AMPLITUDES",
+      "glyph": "α, β",
+      "meaning": "Complex coefficients whose squared magnitudes determine outcomes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-018",
+      "kind": "quantum-layer",
+      "name": "BORN PROBABILITY",
+      "glyph": "|α|²",
+      "meaning": "Outcome probability from the squared amplitude magnitude",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-019",
+      "kind": "quantum-layer",
+      "name": "NORMALIZATION",
+      "glyph": "|α|²+|β|²=1",
+      "meaning": "Unit-norm condition for a pure qubit state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-020",
+      "kind": "quantum-layer",
+      "name": "DENSITY OPERATOR",
+      "glyph": "ρ",
+      "meaning": "Operator representation for pure or mixed states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state operators",
+        "stage:state_operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-021",
+      "kind": "quantum-layer",
+      "name": "BLOCH SPHERE",
+      "glyph": "◉",
+      "meaning": "Geometric representation of a single-qubit pure state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state operators",
+        "stage:state_operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-022",
+      "kind": "quantum-layer",
+      "name": "PAULI X",
+      "glyph": "σₓ",
+      "meaning": "Bit-flip Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-023",
+      "kind": "quantum-layer",
+      "name": "PAULI Y",
+      "glyph": "σᵧ",
+      "meaning": "Y-axis Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-024",
+      "kind": "quantum-layer",
+      "name": "PAULI Z",
+      "glyph": "σ_z",
+      "meaning": "Phase-flip Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-025",
+      "kind": "quantum-layer",
+      "name": "HADAMARD",
+      "glyph": "H",
+      "meaning": "Gate that maps basis states to balanced superpositions",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-026",
+      "kind": "quantum-layer",
+      "name": "PHASE S",
+      "glyph": "S",
+      "meaning": "Single-qubit phase gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-027",
+      "kind": "quantum-layer",
+      "name": "T GATE",
+      "glyph": "T",
+      "meaning": "π/8 single-qubit phase gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-028",
+      "kind": "quantum-layer",
+      "name": "CNOT",
+      "glyph": "⊕",
+      "meaning": "Controlled-NOT two-qubit gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-029",
+      "kind": "quantum-layer",
+      "name": "SWAP GATE",
+      "glyph": "⇄",
+      "meaning": "Exchanges the states of two qubits",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-030",
+      "kind": "quantum-layer",
+      "name": "ROTATION RX",
+      "glyph": "Rₓ(θ)",
+      "meaning": "Rotation around the Bloch-sphere X axis",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-031",
+      "kind": "quantum-layer",
+      "name": "UNITARY OPERATOR",
+      "glyph": "U†U=I",
+      "meaning": "Norm-preserving quantum evolution operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-032",
+      "kind": "quantum-layer",
+      "name": "HERMITIAN OPERATOR",
+      "glyph": "A=A†",
+      "meaning": "Self-adjoint operator used for observables",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-033",
+      "kind": "quantum-layer",
+      "name": "OBSERVABLE",
+      "glyph": "Â",
+      "meaning": "Hermitian operator associated with a measurable quantity",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-034",
+      "kind": "quantum-layer",
+      "name": "EIGENSTATE",
+      "glyph": "Â|ψ⟩=a|ψ⟩",
+      "meaning": "State with a definite eigenvalue for an observable",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-035",
+      "kind": "quantum-layer",
+      "name": "EXPECTATION VALUE",
+      "glyph": "⟨A⟩",
+      "meaning": "Mean measurement value over repeated preparations",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-036",
+      "kind": "quantum-layer",
+      "name": "COMMUTATOR",
+      "glyph": "[A,B]",
+      "meaning": "Operator-order diagnostic AB−BA",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-037",
+      "kind": "quantum-layer",
+      "name": "MEASUREMENT",
+      "glyph": "M",
+      "meaning": "Quantum measurement operation",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-038",
+      "kind": "quantum-layer",
+      "name": "PROJECTOR",
+      "glyph": "|0⟩⟨0|",
+      "meaning": "Projector onto a selected subspace or basis state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-039",
+      "kind": "quantum-layer",
+      "name": "MEASUREMENT SET",
+      "glyph": "{Mᵢ}",
+      "meaning": "Set of measurement operators for possible outcomes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-040",
+      "kind": "quantum-layer",
+      "name": "QUANTUM CIRCUIT",
+      "glyph": "─●─",
+      "meaning": "Ordered composition of gates and measurements",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "circuits",
+        "stage:circuits"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-041",
+      "kind": "quantum-layer",
+      "name": "ENTANGLEMENT",
+      "glyph": "⊗",
+      "meaning": "Non-separable correlations between composite quantum states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-042",
+      "kind": "quantum-layer",
+      "name": "PARTIAL TRACE",
+      "glyph": "Trᴮ(ρ)",
+      "meaning": "Reduced state after tracing out subsystem B",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-043",
+      "kind": "quantum-layer",
+      "name": "MIXED STATE",
+      "glyph": "ρ",
+      "meaning": "Statistical state represented by a density operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-044",
+      "kind": "quantum-layer",
+      "name": "DECOHERENCE",
+      "glyph": "ρ→ρ′",
+      "meaning": "Loss of phase coherence through interaction with an environment",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-045",
+      "kind": "quantum-layer",
+      "name": "KRONECKER PRODUCT",
+      "glyph": "⊗",
+      "meaning": "Matrix construction for composite-system operators",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-046",
+      "kind": "quantum-layer",
+      "name": "QUANTUM FOURIER TRANSFORM",
+      "glyph": "F",
+      "meaning": "Unitary discrete Fourier transform on quantum amplitudes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "algorithms",
+        "stage:algorithms"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-047",
+      "kind": "quantum-layer",
+      "name": "NO-CLONING",
+      "glyph": "≠",
+      "meaning": "Unknown quantum states cannot be perfectly copied",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "principles",
+        "stage:principles"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
     }
   ],
   "keywordRecords": [
