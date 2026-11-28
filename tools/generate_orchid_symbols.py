@@ -232,7 +232,7 @@ def make_paths(layer, i):
     if layer=="TIME":
         return [curve(lambda t: (500+(55+380*t)*math.cos(6*math.pi*t+phase),500+(55+380*t)*math.sin(6*math.pi*t+phase))),
                 curve(lambda t: (500+(205+22*math.sin(12*math.pi*t+phase))*math.cos(tau*t),500+(205+22*math.sin(12*math.pi*t+phase))*math.sin(tau*t)),64),
-                [[500,500],[500+round(150*math.cos(phase)),500+round(150*math.sin(phase))]]]
+                [[500,500],[500+int(math.floor(150*math.cos(phase)+0.5)),500+int(math.floor(150*math.sin(phase)+0.5))]]]
     if layer=="LOTUS":
         petals=5+(i%4)
         return [curve(lambda t: (500+410*abs(math.cos(petals*tau*t/2+phase))*math.cos(tau*t),500+410*abs(math.cos(petals*tau*t/2+phase))*math.sin(tau*t)),120),
@@ -263,7 +263,7 @@ def build():
     for layer, definition in LAYERS.items():
         for i in range(12):
             ident=f"ORC-GEN-{layer.replace(' ','-')}-{i+1:03d}"
-            params={"family":definition["family"],"variant":i+1,"phaseMilli":round(i*173.2050807),"seed":SEED}
+            params={"family":definition["family"],"variant":i+1,"phaseMilli":int(math.floor(i*173.2050807+0.5)),"seed":SEED}
             paths=make_paths(layer,i)
             spec=f"{SEED}|{ident}|{definition['family']}|{i+1}|{VERSION}"
             symbols.append({"id":ident,"kind":f"generated-{layer.lower().replace(' ','-')}-layer","layer":layer,
