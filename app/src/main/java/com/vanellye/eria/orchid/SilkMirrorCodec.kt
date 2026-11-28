@@ -28,7 +28,7 @@ data class SilkSilhouette(
 object SilkMirrorCodec {
     const val LANGUAGE_ID = "SILK-WARRIOR-MIRROR"
     const val VERSION = "1.1.0"
-    private val tokenPattern = Regex("""\${'\{([A-Z0-9-]+)}""")
+    private val tokenPattern = Regex("""\${'$'}ilk\{([A-Z0-9-]+)}""")
 
     // The original eight IDs remain valid as legacy aliases and insertion choices.
     val silhouettes: List<SilkSilhouette> = listOf(
