@@ -63,7 +63,7 @@ class OrchidSymbolImeService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        toolbar.addView(toolButton("⌂", "Core symbol layer") { selectedCategory = "Core"; showSymbols(true); renderSymbols() }, weightedParams())
+        toolbar.addView(toolButton("ℚ", "Quantum-computing math bridge") { selectedCategory = "Quantum"; showSymbols(true); renderSymbols() }, weightedParams())
         toolbar.addView(toolButton("☆", "Favorites") {
             selectedCategory = "Favorites"; showSymbols(true); renderSymbols()
         }, weightedParams())
@@ -95,7 +95,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
         val categoryScroller = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val categories = listOf("Core", "Favorites", "Time", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
+        val categories = listOf("Quantum", "Core", "Favorites", "Time", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
         categories.forEach { category ->
             categoryRow.addView(categoryButton(category) {
                 selectedCategory = category
@@ -267,6 +267,7 @@ class OrchidSymbolImeService : InputMethodService() {
         val recentIds = registry.recent()
         val favoriteIds = registry.favorites()
         val categoryEntries = when (selectedCategory) {
+            "Quantum" -> all.filter { it.kind == "quantum-layer" }
             "Core" -> all.filter { it.kind == "core-layer" }
             "Time" -> all.filter { it.kind == "time-layer" || it.kind == "chronoglyph" }
             "Recent" -> all.filter { it.id in recentIds }.sortedBy { recentIds.indexOf(it.id) }
