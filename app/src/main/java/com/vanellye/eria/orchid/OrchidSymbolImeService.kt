@@ -28,6 +28,7 @@ class OrchidSymbolImeService : InputMethodService() {
     private lateinit var search: EditText
     private var symbolMode = false
     private var selectedKind: String? = null
+    private var silkTokenMode = false
 
     override fun onCreate() {
         super.onCreate()
@@ -99,17 +100,29 @@ class OrchidSymbolImeService : InputMethodService() {
             visibility = View.GONE
             setPadding(0, dp(3), 0, dp(3))
         }
-        silkPanel.addView(TextView(this).apply {
+        val silkHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        silkHeader.addView(TextView(this).apply {
             text = "SILK · four-axis silhouettes"
             setTextColor(Color.WHITE)
             textSize = 12f
             setPadding(dp(8), dp(4), dp(8), dp(4))
-        })
+        }, LinearLayout.LayoutParams(0, dp(38), 1f))
+        lateinit var silkModeButton: Button
+        silkModeButton = toolButton("GLYPH", "Toggle SILK glyph or language-token insertion") {
+            silkTokenMode = !silkTokenMode
+            silkModeButton.text = if (silkTokenMode) "TOKEN" else "GLYPH"
+        }
+        silkHeader.addView(silkModeButton, LinearLayout.LayoutParams(dp(86), dp(38)))
+        silkPanel.addView(silkHeader)
         SilkMirrorCodec.silhouettes.chunked(4).forEach { group ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             group.forEach { silhouette ->
                 row.addView(keyButton(silhouette.glyph, "${silhouette.name}; four-axis SILK silhouette") {
-                    commitGlyph(silhouette.glyph, silhouette.name)
+                    val insertion = if (silkTokenMode) SilkMirrorCodec.encode(silhouette.id) else silhouette.glyph
+                    commitGlyph(insertion, if (silkTokenMode) "${silhouette.name} token" else silhouette.name)
                 }, weightedParams())
             }
             silkPanel.addView(row)
