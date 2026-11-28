@@ -25,6 +25,7 @@ class OrchidSymbolImeService : InputMethodService() {
     private lateinit var root: LinearLayout
     private lateinit var symbolPanel: LinearLayout
     private lateinit var silkPanel: LinearLayout
+    private lateinit var emojiPanel: LinearLayout
     private lateinit var search: EditText
     private var symbolMode = false
     private var selectedKind: String? = null
@@ -48,7 +49,9 @@ class OrchidSymbolImeService : InputMethodService() {
             gravity = Gravity.CENTER_VERTICAL
         }
         listOf("✦" to "Tools", "☺" to "Emoji", "GIF" to "GIF", "▦" to "Clipboard").forEach { (label, desc) ->
-            toolbar.addView(toolButton(label, desc) { showSymbols(false) }, weightedParams())
+            toolbar.addView(toolButton(label, desc) {
+                if (desc == "Emoji") showEmoji(true) else showSymbols(false)
+            }, weightedParams())
         }
         toolbar.addView(toolButton("ORC", "Open ORCHID symbols") {
             showSymbols(true)
@@ -128,6 +131,34 @@ class OrchidSymbolImeService : InputMethodService() {
             silkPanel.addView(row)
         }
         root.addView(silkPanel)
+
+        emojiPanel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        emojiPanel.addView(TextView(this).apply {
+            text = "EMOJI · 64 provisional 4-D silhouettes"
+            setTextColor(Color.WHITE)
+            textSize = 12f
+            setPadding(dp(8), dp(5), dp(8), dp(5))
+        })
+        val emojiScroll = android.widget.ScrollView(this)
+        val emojiRows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        SilkMirrorCodec.emoji4dSymbols.chunked(6).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            group.forEach { item ->
+                row.addView(keyButton(item.emoji_4d, "${item.name}; copyable 4-D emoji fallback") {
+                    commitGlyph(item.textFallback, item.name)
+                }, weightedParams())
+            }
+            emojiRows.addView(row)
+        }
+        emojiScroll.addView(emojiRows)
+        emojiPanel.addView(emojiScroll, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(170)
+        ))
+        root.addView(emojiPanel)
 
         fun drawResults(query: String) {
             symbolResults.removeAllViews()
@@ -234,7 +265,7 @@ class OrchidSymbolImeService : InputMethodService() {
         silkPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    private fun renderSymbols(query: String) {
+    private fun showEmoji(show: Boolean) {\n        symbolMode = false\n        symbolPanel.visibility = View.GONE\n        silkPanel.visibility = View.GONE\n        emojiPanel.visibility = if (show) View.VISIBLE else View.GONE\n    }\n\n    private fun renderSymbols(query: String) {
         symbolSearchRenderer?.invoke(query)
     }
 
