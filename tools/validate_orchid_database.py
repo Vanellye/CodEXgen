@@ -91,9 +91,9 @@ def main():
     expected_layers = ["TIME", "LOTUS", "STAR", "MEMORY", "REASONING", "IMAGINATION", "ETERNAL PROSPERITY"]
     require(generated.get("format") == "ORCHID_GENERATED_SYMBOLS", "generated symbol format mismatch")
     require(generated.get("layers") == expected_layers, "seven generated layer names/order changed")
-    require(generated.get("symbolCount") == 84, "generated symbol count changed")
+    require(generated.get("symbolCount") == 85, "generated symbol count changed")
     generated_symbols = generated.get("symbols")
-    require(isinstance(generated_symbols, list) and len(generated_symbols) == 84, "generated symbol collection missing")
+    require(isinstance(generated_symbols, list) and len(generated_symbols) == 85, "generated symbol collection missing")
     generated_ids = [symbol.get("id") for symbol in generated_symbols]
     require(len(generated_ids) == len(set(generated_ids)), "duplicate generated symbol IDs")
     require(not (set(ids) & set(generated_ids)), "generated IDs collide with canonical database IDs")
@@ -106,7 +106,11 @@ def main():
     require(generator.get("humanReviewRequired") is True, "human review gate missing")
     for layer in expected_layers:
         layer_items = [symbol for symbol in generated_symbols if symbol.get("layer") == layer]
-        require(len(layer_items) == 12, f"{layer} must contain 12 generated symbols")
+        require(len(layer_items) == (13 if layer == "MEMORY" else 12), f"{layer} generated symbol count changed")
+    returning_link = next((symbol for symbol in generated_symbols if symbol.get("id") == "ORC-GEN-MEMORY-013"), None)
+    require(returning_link is not None, "Returning Link memory symbol missing")
+    require(returning_link.get("glyph") == "ORC.MEMORY.013" and returning_link.get("name") == "RETURNING LINK",
+            "Returning Link token/name mismatch")
     for symbol in generated_symbols:
         require(symbol.get("origin") == "ORCHID_VECTOR_ENGINE_V1", f"generated origin missing: {symbol.get('id')}")
         require(symbol.get("generatorVersion") == generator.get("version"), f"generator version mismatch: {symbol.get('id')}")
@@ -125,7 +129,7 @@ def main():
                 f"vector content hash mismatch: {symbol.get('id')}")
 
     print(f"ORCHID fixture PASS: {len(records)} records + {len(keywords)} keywords; "
-          f"N8=64 bits (35 zero, 29 one); IDs unique; Core/Star/Time and 47 Quantum bridge fixtures populated; 84 generated symbols across seven layers.")
+          f"N8=64 bits (35 zero, 29 one); IDs unique; Core/Star/Time and 47 Quantum bridge fixtures populated; 85 generated symbols across seven layers (13 Memory).")
 
 
 if __name__ == "__main__":
