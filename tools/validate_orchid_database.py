@@ -71,8 +71,19 @@ def main():
     require(sum(record.get("kind") == "time-layer" for record in all_records) >= 12,
             "Clock/Time layer is not populated")
 
+    quantum = [record for record in all_records if record.get("kind") == "quantum-layer"]
+    require(len(quantum) == 46, f"Quantum bridge fixture count changed: {len(quantum)}")
+    require(all(record.get("origin") == "ORCHID_QUANTUM_BRIDGE_V1" for record in quantum),
+            "Quantum bridge fixture provenance missing or changed")
+    quantum_names = {record.get("name") for record in quantum}
+    for required in ("REAL SCALAR", "COMPLEX SCALAR", "VECTOR", "MATRIX", "TENSOR PRODUCT",
+                     "HILBERT SPACE", "KET", "BRA", "QUBIT", "SUPERPOSITION",
+                     "BORN PROBABILITY", "HADAMARD", "CNOT", "UNITARY OPERATOR",
+                     "MEASUREMENT", "ENTANGLEMENT", "QUANTUM CIRCUIT"):
+        require(required in quantum_names, f"Quantum transition stage missing: {required}")
+
     print(f"ORCHID fixture PASS: {len(records)} records + {len(keywords)} keywords; "
-          f"N8=64 bits (35 zero, 29 one); IDs unique; glyphs present; Core/Star/Time layers populated.")
+          f"N8=64 bits (35 zero, 29 one); IDs unique; Core/Star/Time and 46 Quantum bridge fixtures populated.")
 
 
 if __name__ == "__main__":
