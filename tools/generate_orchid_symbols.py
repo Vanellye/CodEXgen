@@ -112,7 +112,8 @@ LAYERS = {
       "LINK MEMORY",
       "RESONANT MARK",
       "ARCHIVE ORBIT",
-      "LIVING MEMORY"
+      "LIVING MEMORY",
+      "RETURNING LINK"
     ],
     "meanings": [
       "A first retained trace",
@@ -126,7 +127,8 @@ LAYERS = {
       "A link between memories",
       "A resonant recollection",
       "An orbit of retained events",
-      "Memory that remains connected to change"
+      "Memory that remains connected to change",
+      "A repeating return joined by three linked loops"
     ]
   },
   "REASONING": {
@@ -244,6 +246,11 @@ def make_paths(layer, i):
             star.append([rnd(500+r*math.cos(a)),rnd(500+r*math.sin(a))])
         return [star,curve(lambda t: (500+(235+(i%3)*18)*math.cos(tau*t),500+(235+(i%3)*18)*math.sin(tau*t)),64)]
     if layer=="MEMORY":
+        if i == 12:
+            return [curve(lambda t: (285+125*math.cos(tau*t),500+125*math.sin(tau*t)),64),
+                    curve(lambda t: (500+125*math.cos(tau*t),500+125*math.sin(tau*t)),64),
+                    curve(lambda t: (715+125*math.cos(tau*t),500+125*math.sin(tau*t)),64),
+                    [[825,500],[920,500],[870,450]], [[920,500],[870,550]]]
         return [curve(lambda t: (500+335*math.cos(tau*t)+45*math.cos(3*tau*t+phase),500+285*math.sin(tau*t)+38*math.sin(4*tau*t-phase)),120),
                 curve(lambda t: (500+125*math.cos(2*tau*t+phase),500+105*math.sin(2*tau*t)),72),
                 [[500,130],[500,320],[500,500],[500,680],[500,870]]]
@@ -261,7 +268,7 @@ def make_paths(layer, i):
 def build():
     symbols=[]
     for layer, definition in LAYERS.items():
-        for i in range(12):
+        for i in range(len(definition["names"])):
             ident=f"ORC-GEN-{layer.replace(' ','-')}-{i+1:03d}"
             params={"family":definition["family"],"variant":i+1,"phaseMilli":int(math.floor(i*173.2050807+0.5)),"seed":SEED}
             paths=make_paths(layer,i)
