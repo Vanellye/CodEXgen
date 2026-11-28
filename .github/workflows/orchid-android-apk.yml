@@ -12,6 +12,14 @@ on:
       - 'tools/validate_orchid_database.py'
       - 'tools/generate_orchid_symbols.py'
       - '.github/workflows/orchid-android-apk.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - 'tools/validate_orchid_database.py'
+      - 'tools/generate_orchid_symbols.py'
+      - '.github/workflows/orchid-android-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -34,9 +42,11 @@ jobs:
           packages: 'platform-tools'
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Regenerate and commit deterministic seven-layer symbol asset
+      - name: Regenerate deterministic seven-layer symbol asset
+        run: python3 tools/generate_orchid_symbols.py --write
+      - name: Persist generated symbol asset on feature branch
+        if: github.event_name == 'push'
         run: |
-          python3 tools/generate_orchid_symbols.py --write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/src/main/assets/orchid/generated-seven-layer-symbols.v1.json
