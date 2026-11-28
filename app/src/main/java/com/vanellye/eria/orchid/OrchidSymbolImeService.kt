@@ -253,6 +253,7 @@ class OrchidSymbolImeService : InputMethodService() {
     private fun showSymbols(show: Boolean) {
         symbolMode = show
         silkPanel.visibility = View.GONE
+        emojiPanel.visibility = View.GONE
         symbolPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
@@ -261,6 +262,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun showSilk(show: Boolean) {
         symbolMode = false
+        emojiPanel.visibility = View.GONE
         if (show) symbolPanel.visibility = View.GONE
         silkPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
