@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vanellye.example/schemas/silk-mirror-envelope-v1.json",
+  "title": "SILK Warrior-Mirror Envelope",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "envelopeVersion",
+    "languageId",
+    "languageVersion",
+    "symbolId",
+    "glyph",
+    "source"
+  ],
+  "properties": {
+    "envelopeVersion": { "const": "1.0.0" },
+    "languageId": { "const": "SILK-WARRIOR-MIRROR" },
+    "languageVersion": { "type": "string", "minLength": 1 },
+    "symbolId": { "type": "string", "pattern": "^SILK-[A-Z0-9-]+$" },
+    "token": { "type": "string", "pattern": "^\\$ilk\\{SILK-[A-Z0-9-]+\\}$" },
+    "glyph": { "type": "string", "minLength": 1 },
+    "silhouetteAxes": {
+      "type": "object",
+      "required": ["x", "y", "z", "w"],
+      "properties": {
+        "x": { "type": "string" },
+        "y": { "type": "string" },
+        "z": { "type": "string" },
+        "w": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["recordId", "origin", "payload"],
+      "properties": {
+        "recordId": { "type": "string", "minLength": 1 },
+        "origin": { "type": "string", "minLength": 1 },
+        "payload": { "type": "string" },
+        "parentRecordId": { "type": ["string", "null"] },
+        "sourceDigest": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "description": { "type": "string" },
+        "translationLayer": { "const": "GHOST" },
+        "rendering": { "const": "UNICODE_COMPOSITION" }
+      },
+      "additionalProperties": true
+    },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}
