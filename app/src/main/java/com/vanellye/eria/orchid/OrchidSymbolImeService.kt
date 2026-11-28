@@ -24,6 +24,7 @@ class OrchidSymbolImeService : InputMethodService() {
     private lateinit var database: OrchidSymbolDatabase
     private lateinit var root: LinearLayout
     private lateinit var symbolPanel: LinearLayout
+    private lateinit var silkPanel: LinearLayout
     private lateinit var search: EditText
     private var symbolMode = false
     private var selectedKind: String? = null
@@ -55,6 +56,9 @@ class OrchidSymbolImeService : InputMethodService() {
             val intent = android.content.Intent(this, OrchidSymbolManagerActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(intent)
+        }, weightedParams())
+        toolbar.addView(toolButton("SILK", "Open SILK Warrior-Mirror silhouettes") {
+            showSilk(!silkPanelVisible())
         }, weightedParams())
         root.addView(toolbar)
 
@@ -89,6 +93,28 @@ class OrchidSymbolImeService : InputMethodService() {
             ViewGroup.LayoutParams.MATCH_PARENT, dp(174)
         ))
         root.addView(symbolPanel)
+
+        silkPanel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        silkPanel.addView(TextView(this).apply {
+            text = "SILK · four-axis silhouettes"
+            setTextColor(Color.WHITE)
+            textSize = 12f
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+        })
+        SilkMirrorCodec.silhouettes.chunked(4).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            group.forEach { silhouette ->
+                row.addView(keyButton(silhouette.glyph, "${silhouette.name}; four-axis SILK silhouette") {
+                    commitGlyph(silhouette.glyph, silhouette.name)
+                }, weightedParams())
+            }
+            silkPanel.addView(row)
+        }
+        root.addView(silkPanel)
 
         fun drawResults(query: String) {
             symbolResults.removeAllViews()
@@ -182,7 +208,17 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun showSymbols(show: Boolean) {
         symbolMode = show
+        if (show) silkPanel.visibility = View.GONE
         symbolPanel.visibility = if (show) View.VISIBLE else View.GONE
+    }
+
+    private fun silkPanelVisible(): Boolean =
+        ::silkPanel.isInitialized && silkPanel.visibility == View.VISIBLE
+
+    private fun showSilk(show: Boolean) {
+        symbolMode = false
+        if (show) symbolPanel.visibility = View.GONE
+        silkPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     private fun renderSymbols(query: String) {
