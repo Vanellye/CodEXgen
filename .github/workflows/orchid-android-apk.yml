@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/orchid-chronoglyph-transient-compat
+      - feature/silk-warrior-mirror-orchid
     paths:
       - 'app/**'
       - '.github/workflows/orchid-android-apk.yml'
