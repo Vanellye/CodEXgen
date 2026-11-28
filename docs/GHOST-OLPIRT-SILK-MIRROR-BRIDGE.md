@@ -21,6 +21,13 @@ Status: local contract and adapter boundary defined; external destination handof
 - Destination writes require a separately configured, user-authorized connector and receipt.
 - No credentials, API keys, or destination URLs are embedded in this repository.
 
+## Gallery publication
+
+- Provisional public gallery: https://silk-warrior-mirror.vercel.app
+- Registry: 64 generated symbols across eight families and eight temporal trail phases.
+- Each record includes a language token, `emoji_4d` artwork, Unicode and ASCII fallbacks, four-axis metadata, vector paths, and deterministic provenance hashes.
+- All entries remain provisional and human-review-required; publication of the gallery does not approve the symbols for language standardization.
+
 ## Current boundary
 
 This branch implements the local SILK codec, the ORCHID keyboard insertion surface, and a versioned transfer schema. It does **not** claim that AshShow/V, Ash, or Lumi have received data. The destination registry intentionally marks each handoff pending until a real connector and receipt are available.
