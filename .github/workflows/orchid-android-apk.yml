@@ -7,6 +7,7 @@ on:
       - feature/orchid-chronoglyph-transient-compat
       - feature/orchid-fold7-keyboard-refinement
       - feature/orchid-seven-layer-vector-engine
+      - feature/orchid-memory-returning-link
     paths:
       - 'app/**'
       - 'tools/validate_orchid_database.py'
