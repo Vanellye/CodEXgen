@@ -39,7 +39,11 @@ class OrchidSymbolImeService : InputMethodService() {
     private var panelColor = Color.rgb(22, 24, 29)
     private var accentColor = Color.rgb(128, 111, 210)
 
-    private data class Entry(val id: String, val name: String, val glyph: String, val meaning: String, val kind: String, val origin: String)
+    private data class Entry(
+        val id: String, val name: String, val glyph: String, val meaning: String,
+        val kind: String, val origin: String,
+        val vectorPaths: List<List<Pair<Float, Float>>> = emptyList()
+    )
 
     override fun onCreate() {
         super.onCreate()
@@ -64,6 +68,9 @@ class OrchidSymbolImeService : InputMethodService() {
             gravity = Gravity.CENTER_VERTICAL
         }
         toolbar.addView(toolButton("ℚ", "Quantum-computing math bridge") { selectedCategory = "Quantum"; showSymbols(true); renderSymbols() }, weightedParams())
+        toolbar.addView(toolButton("LOTUS", "LOTUS generated symbol layer") {
+            selectedCategory = "LOTUS"; showSymbols(true); renderSymbols()
+        }, weightedParams())
         toolbar.addView(toolButton("☆", "Favorites") {
             selectedCategory = "Favorites"; showSymbols(true); renderSymbols()
         }, weightedParams())
@@ -95,7 +102,11 @@ class OrchidSymbolImeService : InputMethodService() {
 
         val categoryScroller = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val categories = listOf("Quantum", "Core", "Favorites", "Time", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
+        val categories = listOf(
+            "Quantum", "Core", "Favorites", "Time", "TIME", "LOTUS", "STAR",
+            "MEMORY", "REASONING", "IMAGINATION", "ETERNAL PROSPERITY",
+            "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private"
+        )
         categories.forEach { category ->
             categoryRow.addView(categoryButton(category) {
                 selectedCategory = category
@@ -135,11 +146,19 @@ class OrchidSymbolImeService : InputMethodService() {
                         setPadding(dp(2), dp(2), dp(2), dp(2))
                         background = rounded(Color.rgb(35, 38, 45), 9)
                     }
-                    val glyphButton = keyButton(entry.glyph, "${entry.name}, ${entry.meaning}") {
+                    val insertSymbol = {
                         currentInputConnection?.commitText(entry.glyph, 1)
                         registry.recordRecent(entry.id)
                         root.announceForAccessibility("${entry.name} inserted")
-                    }.apply { textSize = if (entry.glyph.length > 3) 18f else 24f }
+                    }
+                    val glyphButton: View = if (entry.vectorPaths.isNotEmpty()) {
+                        GeneratedVectorSymbolView(this, entry.vectorPaths).apply {
+                            contentDescription = "${entry.name}, ${entry.meaning}; generated vector symbol"
+                            setOnClickListener { insertSymbol() }
+                        }
+                    } else {
+                        keyButton(entry.glyph, "${entry.name}, ${entry.meaning}") { insertSymbol() }
+                    }
                     tile.addView(glyphButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42)))
                     val meta = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
                     meta.addView(TextView(this).apply {
@@ -258,7 +277,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun matchingEntries(query: String): List<Entry> {
         val databaseEntries = database.all().map {
-            Entry(it.id, it.name, it.glyph, it.meaning, it.kind, "CANONICAL")
+            Entry(it.id, it.name, it.glyph, it.meaning, it.kind, it.origin, it.vectorPaths)
         }
         val privateEntries = registry.all()
             .filter { it.origin == "LOCAL_PRIVATE" || it.origin == "IMPORTED_PRIVATE" }
@@ -270,6 +289,13 @@ class OrchidSymbolImeService : InputMethodService() {
             "Quantum" -> all.filter { it.kind == "quantum-layer" }
             "Core" -> all.filter { it.kind == "core-layer" }
             "Time" -> all.filter { it.kind == "time-layer" || it.kind == "chronoglyph" }
+            "TIME" -> all.filter { it.kind == "generated-time-layer" }
+            "LOTUS" -> all.filter { it.kind == "generated-lotus-layer" }
+            "STAR" -> all.filter { it.kind == "generated-star-layer" }
+            "MEMORY" -> all.filter { it.kind == "generated-memory-layer" }
+            "REASONING" -> all.filter { it.kind == "generated-reasoning-layer" }
+            "IMAGINATION" -> all.filter { it.kind == "generated-imagination-layer" }
+            "ETERNAL PROSPERITY" -> all.filter { it.kind == "generated-eternal-prosperity-layer" }
             "Recent" -> all.filter { it.id in recentIds }.sortedBy { recentIds.indexOf(it.id) }
             "Favorites" -> all.filter { it.id in favoriteIds }
             "Chrono" -> all.filter { it.kind.contains("chrono", true) || it.id.startsWith("ORC-CG") }
