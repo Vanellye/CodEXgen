@@ -265,7 +265,14 @@ class OrchidSymbolImeService : InputMethodService() {
         silkPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    private fun showEmoji(show: Boolean) {\n        symbolMode = false\n        symbolPanel.visibility = View.GONE\n        silkPanel.visibility = View.GONE\n        emojiPanel.visibility = if (show) View.VISIBLE else View.GONE\n    }\n\n    private fun renderSymbols(query: String) {
+    private fun showEmoji(show: Boolean) {
+        symbolMode = false
+        symbolPanel.visibility = View.GONE
+        silkPanel.visibility = View.GONE
+        emojiPanel.visibility = if (show) View.VISIBLE else View.GONE
+    }
+
+    private fun renderSymbols(query: String) {
         symbolSearchRenderer?.invoke(query)
     }
 
