@@ -6,9 +6,11 @@ on:
       - main
       - feature/orchid-chronoglyph-transient-compat
       - feature/orchid-fold7-keyboard-refinement
+      - feature/orchid-seven-layer-vector-engine
     paths:
       - 'app/**'
       - 'tools/validate_orchid_database.py'
+      - 'tools/generate_orchid_symbols.py'
       - '.github/workflows/orchid-android-apk.yml'
   workflow_dispatch:
 
@@ -32,6 +34,8 @@ jobs:
           packages: 'platform-tools'
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verify deterministic seven-layer symbol generation
+        run: python3 tools/generate_orchid_symbols.py --check
       - name: Validate ORCHID database fixture
         run: python3 tools/validate_orchid_database.py
       - name: Run unit tests (retry Maven Central HTTP 429)
