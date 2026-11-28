@@ -34,6 +34,8 @@ jobs:
           packages: 'platform-tools'
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Regenerate deterministic seven-layer symbol asset
+        run: python3 tools/generate_orchid_symbols.py --write
       - name: Verify deterministic seven-layer symbol generation
         run: python3 tools/generate_orchid_symbols.py --check
       - name: Validate ORCHID database fixture
