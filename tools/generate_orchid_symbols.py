@@ -283,7 +283,7 @@ def main():
     mode=parser.add_mutually_exclusive_group(required=True); mode.add_argument("--write",action="store_true"); mode.add_argument("--check",action="store_true")
     args=parser.parse_args(); expected=build()
     if args.write:
-        OUTPUT.parent.mkdir(parents=True,exist_ok=True); OUTPUT.write_text(json.dumps(expected,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+        OUTPUT.parent.mkdir(parents=True,exist_ok=True); OUTPUT.write_text(json.dumps(expected,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         print(f"WROTE {len(expected['symbols'])} deterministic symbols to {OUTPUT}")
     else:
         if not OUTPUT.exists(): raise SystemExit(f"missing generated asset: {OUTPUT}")
