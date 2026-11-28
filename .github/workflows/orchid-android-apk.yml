@@ -8,6 +8,7 @@ on:
       - feature/orchid-fold7-keyboard-refinement
     paths:
       - 'app/**'
+      - 'tools/validate_orchid_database.py'
       - '.github/workflows/orchid-android-apk.yml'
   workflow_dispatch:
 
