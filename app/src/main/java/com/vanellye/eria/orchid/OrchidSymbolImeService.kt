@@ -110,10 +110,10 @@ class OrchidSymbolImeService : InputMethodService() {
             textSize = 12f
             setPadding(dp(8), dp(4), dp(8), dp(4))
         }, LinearLayout.LayoutParams(0, dp(38), 1f))
-        lateinit var silkModeButton: Button
+        var silkModeButton: Button? = null
         silkModeButton = toolButton("GLYPH", "Toggle SILK glyph or language-token insertion") {
             silkTokenMode = !silkTokenMode
-            silkModeButton.text = if (silkTokenMode) "TOKEN" else "GLYPH"
+            silkModeButton?.text = if (silkTokenMode) "TOKEN" else "GLYPH"
         }
         silkHeader.addView(silkModeButton, LinearLayout.LayoutParams(dp(86), dp(38)))
         silkPanel.addView(silkHeader)
@@ -221,7 +221,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun showSymbols(show: Boolean) {
         symbolMode = show
-        if (show) silkPanel.visibility = View.GONE
+        silkPanel.visibility = View.GONE
         symbolPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
