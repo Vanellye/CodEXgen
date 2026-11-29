@@ -5,8 +5,11 @@ on:
     branches:
       - main
       - feature/orchid-chronoglyph-transient-compat
+      - feature/orchid-fold7-keyboard-refinement
+      - feature/orchid-emoji-expansion
     paths:
       - 'app/**'
+      - 'tools/validate_orchid_database.py'
       - '.github/workflows/orchid-android-apk.yml'
   workflow_dispatch:
 

@@ -12,8 +12,25 @@ android {
         applicationId = "com.vanellye.eria"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 5
+        versionName = "1.5.0"
+    }
+
+
+    flavorDimensions += "edition"
+    productFlavors {
+        create("orchid") {
+            dimension = "edition"
+            applicationId = "com.vanellye.eria"
+            versionCode = 5
+            versionName = "1.5.0"
+        }
+        create("lotus") {
+            dimension = "edition"
+            applicationId = "com.vanellye.lotus"
+            versionCode = 2
+            versionName = "1.1.0"
+        }
     }
 
     buildTypes {
