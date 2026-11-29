@@ -19,12 +19,12 @@
         </activity>
         <activity
             android:name=".orchid.OrchidSymbolManagerActivity"
-            android:label="ORCHID Private Symbols"
+            android:label="@string/symbol_manager_name"
             android:exported="false" />
     <service
             android:name=".orchid.OrchidSymbolImeService"
             android:process=":orchid_ime"
-            android:label="ORCHID Symbol Keyboard"
+            android:label="@string/keyboard_name"
             android:permission="android.permission.BIND_INPUT_METHOD"
             android:exported="true">
             <intent-filter>
