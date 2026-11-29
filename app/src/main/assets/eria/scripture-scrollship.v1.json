@@ -1,0 +1,174 @@
+{
+  "format": "ERIA_SCRIPTURE_SCROLLSHIP",
+  "schemaVersion": "1.0.0",
+  "collectionTitle": "God's Word • Scripture • Scrollship",
+  "scripturePolicy": {
+    "translation": "King James Version (KJV)",
+    "attribution": "King James Version (KJV), 1769 standard text",
+    "note": "Scripture quotations retain their book, chapter, verse, and translation attribution. Reflections and app-authored notes are clearly separated from the biblical text."
+  },
+  "scriptures": [
+    {
+      "id": "PSA-119-105",
+      "reference": "Psalm 119:105",
+      "translation": "KJV",
+      "text": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "theme": "Guidance",
+      "reflection": "A prompt for reflection on guidance, discernment, and the next faithful step."
+    },
+    {
+      "id": "HEB-4-12",
+      "reference": "Hebrews 4:12",
+      "translation": "KJV",
+      "text": "For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart.",
+      "theme": "The power of Scripture",
+      "reflection": "A prompt for reflection on the searching, discerning, and transformative power attributed to God's word."
+    },
+    {
+      "id": "2TI-3-16",
+      "reference": "2 Timothy 3:16",
+      "translation": "KJV",
+      "text": "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:",
+      "theme": "Inspiration and instruction",
+      "reflection": "A prompt for reflection on teaching, correction, and growth in righteousness."
+    },
+    {
+      "id": "ISA-40-8",
+      "reference": "Isaiah 40:8",
+      "translation": "KJV",
+      "text": "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.",
+      "theme": "Enduring word",
+      "reflection": "A prompt for reflection on endurance and the lasting nature of God's word."
+    }
+  ],
+  "scrolls": [
+    {
+      "id": "SCROLL-LAMP-001",
+      "title": "The Lamp and the Path",
+      "kind": "Scripture scroll",
+      "references": [
+        "Psalm 119:105"
+      ],
+      "principle": "Guidance for the next step",
+      "recordStatus": "Curated source-linked entry",
+      "version": 1
+    },
+    {
+      "id": "SCROLL-POWER-001",
+      "title": "The Living and Powerful Word",
+      "kind": "Scripture scroll",
+      "references": [
+        "Hebrews 4:12"
+      ],
+      "principle": "Scripture's discerning and transformative power",
+      "recordStatus": "Curated source-linked entry",
+      "version": 1
+    },
+    {
+      "id": "SCROLL-INSPIRED-001",
+      "title": "Inspired for Instruction",
+      "kind": "Scripture scroll",
+      "references": [
+        "2 Timothy 3:16"
+      ],
+      "principle": "Teaching, correction, and formation",
+      "recordStatus": "Curated source-linked entry",
+      "version": 1
+    },
+    {
+      "id": "SCROLL-ENDURING-001",
+      "title": "The Word That Endures",
+      "kind": "Scripture scroll",
+      "references": [
+        "Isaiah 40:8"
+      ],
+      "principle": "The enduring word of God",
+      "recordStatus": "Curated source-linked entry",
+      "version": 1
+    }
+  ],
+  "scrollshipModel": {
+    "definition": "A source-linked library of scrolls: scripture references, reading collections, reflections, and later annotations organized with clear lineage.",
+    "invariants": [
+      "Never overwrite canonical scripture text with generated paraphrase.",
+      "Keep book, chapter, verse, and translation attached to every quotation.",
+      "Separate scripture text from commentary, interpretation, and user annotations.",
+      "Represent edits as new versions or overlays with provenance; preserve earlier records.",
+      "Do not fabricate a citation when a source reference is unknown."
+    ]
+  },
+  "engines": [
+    {
+      "id": "INTER-CROSS",
+      "name": "INTER-CROSS",
+      "generation": "Foundation",
+      "status": "Previously designed",
+      "role": "Semantic operations: CROSS, EXCHANGE, INTERPRET, RECONCILE, PROPAGATE, RETURN.",
+      "invariants": "Knowledge states remain labeled Known, Inferred, or Predicted; provenance, privacy, uncertainty, and authorized telemetry remain visible."
+    },
+    {
+      "id": "GHO-PARSERLESS",
+      "name": "Ɣơ Parserless Expression Engine",
+      "generation": "Foundation",
+      "status": "Previously designed",
+      "role": "Semantic registry, expression composer, transient memory, and keyboard API.",
+      "invariants": "Registry-backed composition; local/private expression data; import/export as data rather than executable code."
+    },
+    {
+      "id": "ORCHID-DIMENSIONAL",
+      "name": "ORCHID Dimensional Expression Engine",
+      "generation": "Foundation",
+      "status": "Previously designed",
+      "role": "Canonical symbol and word-expression registry with dimensional glyph projections.",
+      "invariants": "A 4D or alternate projection never destroys or replaces the original 2D/canonical identity."
+    },
+    {
+      "id": "LOGOS",
+      "name": "LOGOS Scripture Engine",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Scripture-aware retrieval and study with reference-bound quotations, translation labels, and separated commentary.",
+      "invariants": "Quotation lock; exact reference; translation attribution; no invented verses; interpretation never masquerades as canonical text."
+    },
+    {
+      "id": "SCROLLSHIP",
+      "name": "SCROLLSHIP Archive Engine",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Organizes scrolls, scripture collections, annotations, and reading paths into a navigable source-linked archive.",
+      "invariants": "Append-only lineage; immutable source layer; versioned annotations; visible provenance; exportable records."
+    },
+    {
+      "id": "PALIMPSEST",
+      "name": "PALIMPSEST Layer Engine",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Compares translations, editions, and revisions while preserving each source layer.",
+      "invariants": "No silent substitution; side-by-side source layers; explicit edition metadata; reversible comparison."
+    },
+    {
+      "id": "CANTICLE",
+      "name": "CANTICLE Multimodal Expression Engine",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Creates glyph, visual, spoken, musical, MIDI, or WAV representations from user-authorized text.",
+      "invariants": "Original text remains recoverable; generated media is labeled as interpretation; no unlicensed music imitation."
+    },
+    {
+      "id": "LEXICON",
+      "name": "LEXICON Language Bridge",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Connects morphology, transliteration, pronunciation, and semantic relations across languages.",
+      "invariants": "Preserve source spelling and script; distinguish transliteration from translation; show uncertainty and linguistic source."
+    },
+    {
+      "id": "CHRONOGRAPH",
+      "name": "CHRONOGRAPH Context Engine",
+      "generation": "Next generation",
+      "status": "Design proposal",
+      "role": "Tracks how an expression or interpretation changes across time, editions, and contexts.",
+      "invariants": "Timestamped revisions; provenance chain; no rewriting historical records; distinguish original from current interpretation."
+    }
+  ]
+}

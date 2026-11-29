@@ -21,6 +21,10 @@
             android:name=".orchid.OrchidSymbolManagerActivity"
             android:label="ORCHID Private Symbols"
             android:exported="false" />
+        <activity
+            android:name=".ScriptureScrollshipActivity"
+            android:label="God's Word • Scripture & Scrollship"
+            android:exported="false" />
     <service
             android:name=".orchid.OrchidSymbolImeService"
             android:process=":orchid_ime"
