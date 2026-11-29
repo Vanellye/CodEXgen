@@ -71,7 +71,7 @@ class OrchidSymbolImeService : InputMethodService() {
         toolbar.addView(toolButton("◷", "Clock and time layer") {
             selectedCategory = "Time"; showSymbols(true); renderSymbols()
         }, weightedParams())
-        toolbar.addView(toolButton("ORCHID", "Open symbol library") {
+        toolbar.addView(toolButton("LOTUS", "Open Lotus symbol library") {
             selectedCategory = "All"; showSymbols(!symbolPanel.isShown); renderSymbols()
         }, LinearLayout.LayoutParams(0, dp(keyHeight), 2.1f))
         toolbar.addView(toolButton("⚙", "ORCHID settings and private studio") { launchStudio() }, weightedParams())
@@ -241,7 +241,7 @@ class OrchidSymbolImeService : InputMethodService() {
             setBackgroundColor(Color.rgb(22, 24, 29))
         }
         panel.addView(TextView(this).apply {
-            text = "ORCHID safe keyboard · symbol layer paused"
+            text = "Lotus safe keyboard · symbol layer paused"
             setTextColor(Color.WHITE)
             textSize = 12f
             setPadding(dp(6), dp(4), dp(6), dp(8))
