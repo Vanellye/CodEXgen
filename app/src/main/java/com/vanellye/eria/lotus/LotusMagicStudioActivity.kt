@@ -188,7 +188,7 @@ class LotusMagicStudioActivity : Activity() {
                     val source = if (atom.sourceReference != null) " [${atom.sourceReference} · ${atom.translation ?: "unspecified"}]" else ""
                     "${index + 1}. ${atom.kind}$source\n${atom.text}"
                 }
-                result.text = "INTEGRITY VERIFIED · SHA-256 ${decoded.integritySha256}\n${decoded.atoms.size} atoms expanded in original order.\n\n${lines.joinToString("\n\n")}"
+                result.text = "INTEGRITY VERIFIED · CRC32 ${decoded.integrityCrc32}\n${decoded.atoms.size} atoms expanded in original order.\n\n${lines.joinToString("\n\n")}"
             }
             .onFailure { error -> result.text = "Expansion rejected: ${error.message}" }
     }
