@@ -44,7 +44,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.vanellye.lotus'"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "application-label:'Lotus'"
           unzip -l "$apk" | grep -F 'assets/lotus/god-word-kjv.v1.json'
-          unzip -l "$apk" | grep -F 'LotusMagicStudioActivity'
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -F 'LotusMagicStudioActivity'
           sha256sum "$apk" > "$apk.sha256"
       - uses: actions/upload-artifact@v4
         with:
