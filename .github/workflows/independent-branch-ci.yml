@@ -76,6 +76,16 @@ jobs:
             echo "No tests/ directory on this branch; syntax validation only."
           fi
 
+  runflow-contract:
+    name: ERIA Runflow contract validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Runflow protocol and state model
+        run: |
+          bash -n tools/validate-runflow.sh
+          bash tools/validate-runflow.sh
+
   android-debug-build:
     name: Android debug APK build
     runs-on: ubuntu-24.04
