@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+    <!-- LOTUS DEPTH STACK: atmospheric field and lifted contact shadow -->
+    <path android:fillColor="#FF352D28" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
+    <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
+
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
     <path android:fillColor="#00000000" android:pathData="M48 84 L48 38" android:strokeColor="#F5C76A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
     <path android:fillColor="#00000000" android:pathData="M48 44 C20 40 16 18 40 14 C54 12 58 30 48 44Z" android:strokeColor="#64D8FF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
     <path android:fillColor="#00000000" android:pathData="M48 44 C50 20 72 12 82 24 C84 40 66 48 48 44Z" android:strokeColor="#C58BFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+
+    <!-- LOTUS DEPTH STACK: upper-left specular facets and emissive rim accents -->
+    <path android:fillColor="#FF62DFFF" android:fillAlpha="0.30" android:pathData="M23 17 C31 9 42 8 49 12 C38 12 30 17 25 27Z"/>
+    <path android:fillColor="#FF8C79FF" android:fillAlpha="0.28" android:pathData="M67 20 L70 27 L77 30 L70 33 L67 40 L64 33 L57 30 L64 27Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.72" android:pathData="M29 20 L31 25 L36 27 L31 29 L29 34 L27 29 L22 27 L27 25Z"/>
 </vector>
