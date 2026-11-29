@@ -1933,10 +1933,75 @@
       "textRepresentation": "🌟🌱✨",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "emerald-to-lime enamel",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "✨🌱",
+        "portableGlyph": "✦🌱",
+        "originalEmojiGlyph": "✨🌱"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "seed silhouette with emerald-to-lime enamel"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "sprout rising from a recessed seed shell"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "golden pollen sparks; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "emerald-to-lime enamel",
+          "accents": "golden pollen sparks",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌟🌱✨"
       }
     },
     {
@@ -1978,10 +2043,75 @@
       "symbolicGlyph": "🌙🧵",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "indigo-violet nacre",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌙🧵",
+        "portableGlyph": "☾⋈✧",
+        "originalEmojiGlyph": "🌙🧵"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "crescent silhouette with indigo-violet nacre"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "moon suspended behind a woven orbital loop"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "cyan thread with gold crossings; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "indigo-violet nacre",
+          "accents": "cyan thread with gold crossings",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌙🧵💫"
       }
     },
     {
@@ -2012,10 +2142,75 @@
       "textRepresentation": "🔥🪽♾️",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "ember-red to molten-gold feathers",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🔥🪽",
+        "portableGlyph": "∞🔥🪽",
+        "originalEmojiGlyph": "🔥🪽"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "phoenix silhouette with ember-red to molten-gold feathers"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "wing arcs lift forward from a receding infinity ring"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "cobalt shadow and bright wing rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "ember-red to molten-gold feathers",
+          "accents": "cobalt shadow and bright wing rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🔥🪽♾️"
       }
     },
     {
@@ -2046,10 +2241,75 @@
       "textRepresentation": "🌊💖🫧",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "rose-magenta glass",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌊💗",
+        "portableGlyph": "≋♡≋",
+        "originalEmojiGlyph": "🌊💗"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "heart silhouette with rose-magenta glass"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "heart floats above three receding tide planes"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "aqua wave bands and pearl foam; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "rose-magenta glass",
+          "accents": "aqua wave bands and pearl foam",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌊💖🫧"
       }
     },
     {
@@ -2080,10 +2340,75 @@
       "textRepresentation": "🌉🌟🔗",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "sapphire stone with gold-lit edges",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌟🌉",
+        "portableGlyph": "✧⋈",
+        "originalEmojiGlyph": "🌟🌉"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "bridge silhouette with sapphire stone with gold-lit edges"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "bridge spans layered distance toward a raised star"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "star points and atmospheric haze; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "sapphire stone with gold-lit edges",
+          "accents": "star points and atmospheric haze",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌉🌟🔗"
       }
     },
     {
@@ -2114,10 +2439,75 @@
       "textRepresentation": "💭🪐🌌",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "deep-space violet ceramic",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "💭🪐",
+        "portableGlyph": "◌🪐",
+        "originalEmojiGlyph": "💭🪐"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "planet silhouette with deep-space violet ceramic"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "thought cloud sits in front of a tilted receding planet"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "teal orbital rings and lavender dream vapor; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "deep-space violet ceramic",
+          "accents": "teal orbital rings and lavender dream vapor",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "💭🪐🌌"
       }
     },
     {
@@ -2148,10 +2538,75 @@
       "textRepresentation": "🌳💡🌿",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "jade bark and leaf enamel",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌳💡",
+        "portableGlyph": "🌳✧",
+        "originalEmojiGlyph": "🌳💡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "tree silhouette with jade bark and leaf enamel"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "roots descend behind a forward-facing luminous idea bulb"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "warm amber light from the canopy; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "jade bark and leaf enamel",
+          "accents": "warm amber light from the canopy",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌳💡🌿"
       }
     },
     {
@@ -2182,10 +2637,75 @@
       "textRepresentation": "🌌🗝️🌈",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "aurora glass in teal, violet and emerald",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌌🔑",
+        "portableGlyph": "✧🗝️",
+        "originalEmojiGlyph": "🌌🔑"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "key silhouette with aurora glass in teal, violet and emerald"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "key projects outward from a layered northern-light portal"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "gold key teeth and prismatic rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "aurora glass in teal, violet and emerald",
+          "accents": "gold key teeth and prismatic rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌌🗝️🌈"
       }
     },
     {
@@ -2216,10 +2736,75 @@
       "textRepresentation": "🧠🌸💡",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "coral-pink petals and amethyst core",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🧠🌸",
+        "portableGlyph": "🧠✿",
+        "originalEmojiGlyph": "🧠🌸"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "bloom silhouette with coral-pink petals and amethyst core"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "petals open around a raised central thought jewel"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "mint neural filaments and pearl highlights; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "coral-pink petals and amethyst core",
+          "accents": "mint neural filaments and pearl highlights",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🧠🌸💡"
       }
     },
     {
@@ -2250,10 +2835,75 @@
       "textRepresentation": "⏳🌺🌅",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "amber sand and ruby petals",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "⏳🌺",
+        "portableGlyph": "⧖✿",
+        "originalEmojiGlyph": "⏳🌺"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "hourglass flower silhouette with amber sand and ruby petals"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "sand falls through a transparent hourglass into a foreground bloom"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet shadow with sunrise rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "amber sand and ruby petals",
+          "accents": "violet shadow with sunrise rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "⏳🌺🌅"
       }
     },
     {
@@ -2284,10 +2934,75 @@
       "textRepresentation": "🕊️📡💠",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "porcelain white with sky-blue shadows",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🕊️📡",
+        "portableGlyph": "🕊️⌁",
+        "originalEmojiGlyph": "🕊️📡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "dove silhouette with porcelain white with sky-blue shadows"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "dove crosses concentric signal planes toward the viewer"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "silver signal rings and cyan glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "porcelain white with sky-blue shadows",
+          "accents": "silver signal rings and cyan glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🕊️📡💠"
       }
     },
     {
@@ -2318,10 +3033,75 @@
       "textRepresentation": "🫶🔥💗",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "molten orange-gold with ruby core",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🫶🔥",
+        "portableGlyph": "♡∞🔥",
+        "originalEmojiGlyph": "🫶🔥"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "flame silhouette with molten orange-gold with ruby core"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "two cupped hands cradle a flame above a deep heart-shaped shadow"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "soft rose aura and bright contact highlights; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "molten orange-gold with ruby core",
+          "accents": "soft rose aura and bright contact highlights",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🫶🔥💗"
       }
     },
     {
@@ -2352,10 +3132,75 @@
       "textRepresentation": "🏄🌊🌈",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "layered turquoise and ultramarine water",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🏄🌊",
+        "portableGlyph": "≋🏄",
+        "originalEmojiGlyph": "🏄🌊"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "wave silhouette with layered turquoise and ultramarine water"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "rider stands on a curling foreground wave with distant wave bands"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "white foam, coral sun glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "layered turquoise and ultramarine water",
+          "accents": "white foam, coral sun glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🏄🌊🌈"
       }
     },
     {
@@ -2386,10 +3231,75 @@
       "textRepresentation": "💫🪺🌱",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "warm walnut fibers and honey-gold weave",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "💫🪺",
+        "portableGlyph": "✧🪺",
+        "originalEmojiGlyph": "💫🪺"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "nest silhouette with warm walnut fibers and honey-gold weave"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "nest rim overlaps a softly glowing egg and emerging star"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "mint sprout and violet star dust; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "warm walnut fibers and honey-gold weave",
+          "accents": "mint sprout and violet star dust",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "💫🪺🌱"
       }
     },
     {
@@ -2420,10 +3330,75 @@
       "textRepresentation": "🧭🌠🪐",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "brushed midnight-blue metal",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🧭🌠",
+        "portableGlyph": "✧🧭",
+        "originalEmojiGlyph": "🧭🌠"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "compass silhouette with brushed midnight-blue metal"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "compass face tilts forward beneath a receding meteor arc"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "gold needle, cyan star glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "brushed midnight-blue metal",
+          "accents": "gold needle, cyan star glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🧭🌠🪐"
       }
     },
     {
@@ -2454,10 +3429,75 @@
       "textRepresentation": "🌀🪡🧶",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "iridescent indigo and jade strands",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌀🪡",
+        "portableGlyph": "∞🪡",
+        "originalEmojiGlyph": "🌀🪡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "weave silhouette with iridescent indigo and jade strands"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "three interlaced loops pass alternately over and under a central thread"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet occlusion shadows with cyan edge light; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "iridescent indigo and jade strands",
+          "accents": "violet occlusion shadows with cyan edge light",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌀🪡🧶"
       }
     },
     {
@@ -2488,10 +3528,75 @@
       "textRepresentation": "🔁🔗💫",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "polished cobalt and silver links",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🔁∞",
+        "portableGlyph": "🔗∞",
+        "originalEmojiGlyph": "🔁∞"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "link silhouette with polished cobalt and silver links"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "front link overlaps a receding infinity loop to imply return"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet return trail and gold spark; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "polished cobalt and silver links",
+          "accents": "violet return trail and gold spark",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🔁🔗💫"
       }
     },
     {
@@ -2522,10 +3627,75 @@
       "textRepresentation": "🌺💎✨",
       "representationStyle": "themed-unicode-emoji",
       "visualDirection": {
-        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
-        "color": "saturated jewel tones with luminous edge accents",
-        "lighting": "soft upper-left key light with subtle rim glow",
-        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "amethyst petals with rose-gold edges",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "❀✧",
+        "portableGlyph": "❀✦",
+        "originalEmojiGlyph": "❀✧"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "orchid silhouette with amethyst petals with rose-gold edges"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "petal layers spiral inward toward a raised central jewel"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "faceted diamond core and soft pearl glow; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "amethyst petals with rose-gold edges",
+          "accents": "faceted diamond core and soft pearl glow",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌺💎✨"
       }
     }
   ],
@@ -3056,5 +4226,26 @@
     "privateDrafts": "local-only until explicit export",
     "untrustedPackages": "data-only; never executable"
   },
-  "emojiRepresentationVersion": "2.0.0"
+  "emojiRepresentationVersion": "2.1.0",
+  "depthDesignSystem": {
+    "id": "ORCHID_DEPTH_STACK_V1",
+    "description": "Invented layered emoji-style visual language; 2.5D/three-quarter illustration with eight ordered depth planes, parallax-ready but static-safe",
+    "zOrder": [
+      "atmosphere",
+      "far-field",
+      "cast-shadow",
+      "base-volume",
+      "mid-volume",
+      "surface-facets",
+      "specular",
+      "emissive"
+    ],
+    "principles": [
+      "preserve source code identity and lineage",
+      "retain every prior glyph as a legacy representation",
+      "use explicit occlusion and contact shadows",
+      "use jewel-tone palettes with controlled luminous accents",
+      "keep Unicode text fallback independent of custom artwork"
+    ]
+  }
 }
