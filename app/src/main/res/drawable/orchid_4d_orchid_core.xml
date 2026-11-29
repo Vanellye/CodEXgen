@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+    version="1.0" encoding="utf-8"?>
     <!-- LOTUS DEPTH: atmosphere and contact shadow -->
     <path android:fillColor="#FF573028" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
     <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
 
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+    <!-- LOTUS DEPTH: atmosphere and contact shadow -->
+    <path android:fillColor="#352D6528" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
+    <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
+
     <path android:fillColor="#00000000" android:pathData="M48 48 C18 38 18 12 40 12 C52 12 54 28 48 48Z" android:strokeColor="#F5C76A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
     <path android:fillColor="#00000000" android:pathData="M48 48 C58 18 84 18 84 40 C84 52 68 54 48 48Z" android:strokeColor="#64D8FF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
     <path android:fillColor="#00000000" android:pathData="M48 48 C78 58 78 84 56 84 C44 84 42 68 48 48Z" android:strokeColor="#C58BFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
