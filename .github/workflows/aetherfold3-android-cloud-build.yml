@@ -1,0 +1,90 @@
+name: AETHERFOLD-3 Android Cloud Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - build/aetherfold3-android-cloud-apk
+    paths:
+      - 'android/AETHERFOLD3-source.zip'
+      - '.github/workflows/aetherfold3-android-cloud-build.yml'
+  pull_request:
+    paths:
+      - 'android/AETHERFOLD3-source.zip'
+      - '.github/workflows/aetherfold3-android-cloud-build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aetherfold3-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build AETHERFOLD-3 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify source archive
+        run: |
+          test -s android/AETHERFOLD3-source.zip
+          unzip -t android/AETHERFOLD3-source.zip
+
+      - name: Extract isolated Android project
+        run: |
+          mkdir -p android/AETHERFOLD3
+          unzip -oq android/AETHERFOLD3-source.zip -d android/AETHERFOLD3
+          test -s android/AETHERFOLD3/settings.gradle.kts
+          test -s android/AETHERFOLD3/app/build.gradle.kts
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK Platform 35 and Build Tools
+        run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          sdkmanager --list_installed
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
+      - name: Run unit fixtures
+        run: gradle --no-daemon -p android/AETHERFOLD3 :app:testDebugUnitTest
+
+      - name: Build debug APK
+        run: gradle --no-daemon -p android/AETHERFOLD3 :app:assembleDebug
+
+      - name: Verify APK and checksum
+        run: |
+          test -s android/AETHERFOLD3/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android/AETHERFOLD3/app/build/outputs/apk/debug/app-debug.apk
+          sha256sum android/AETHERFOLD3/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AETHERFOLD3-debug-apk
+          path: android/AETHERFOLD3/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AETHERFOLD3-unit-test-reports
+          path: android/AETHERFOLD3/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 14
