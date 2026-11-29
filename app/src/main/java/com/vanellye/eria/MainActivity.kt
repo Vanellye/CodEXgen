@@ -44,6 +44,14 @@ class MainActivity : ComponentActivity() {
                                 },
                                 modifier = Modifier.padding(12.dp)
                             ) { Text("ORCHID • Private Symbols & Keyboard") }
+                            if (packageName == "com.vanellye.lotus") {
+                                Button(
+                                    onClick = {
+                                        startActivity(Intent(this@MainActivity, com.vanellye.eria.lotus.LotusMagicStudioActivity::class.java))
+                                    },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                ) { Text("Lotus • GOD & Magic Code") }
+                            }
                             Button(
                                 onClick = { showCodeGenerator = true },
                                 modifier = Modifier.padding(horizontal = 12.dp)
