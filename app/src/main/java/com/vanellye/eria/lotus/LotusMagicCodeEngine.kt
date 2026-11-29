@@ -1,16 +1,15 @@
 package com.vanellye.eria.lotus
 
-import android.util.Base64
-import org.json.JSONArray
-import org.json.JSONObject
-import java.security.MessageDigest
+import com.vanellye.eria.orchid.LotusMagicCode
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * LMC1 reversible many-to-one / one-to-many expression envelope.
- * It preserves atom order, duplicate atoms, exact UTF-8 text, and line breaks.
- * The transient vault is memory-only and never writes user text to disk.
+ * Typed Lotus expression layer built on the established LMC1 wire format.
+ *
+ * The underlying LotusMagicCode codec remains authoritative: hexadecimal payload,
+ * length-prefixed UTF-8 atoms, and CRC32 integrity. Typed atoms are serialized as
+ * ordinary strings inside that envelope so existing LMC1 readers remain compatible.
  */
 data class LotusAtom(
     val id: String = UUID.randomUUID().toString(),
@@ -22,76 +21,99 @@ data class LotusAtom(
 
 data class LotusDecoded(
     val atoms: List<LotusAtom>,
-    val integritySha256: String,
+    val integrityCrc32: String,
     val createdAtEpochMs: Long,
     val transientTtlMs: Long
 )
 
 object LotusMagicCodeEngine {
-    private const val PREFIX = "LMC1"
-    private const val DEFAULT_TTL_MS = 5 * 60 * 1000L
+    private const val ATOM_PREFIX = "LMA1"
+    private const val ENVELOPE_PREFIX = "LME1"
 
-    fun manyToOne(atoms: List<LotusAtom>, transientTtlMs: Long = DEFAULT_TTL_MS): String {
+    fun manyToOne(atoms: List<LotusAtom>, transientTtlMs: Long = 5 * 60 * 1000L): String {
         require(atoms.isNotEmpty()) { "Add at least one expression before combining." }
-        require(transientTtlMs in 1_000L..86_400_000L) { "Transient TTL must be between 1 second and 24 hours." }
-        val payload = JSONObject().apply {
-            put("schema", "lotus.magic-code/1")
-            put("createdAtEpochMs", System.currentTimeMillis())
-            put("transientTtlMs", transientTtlMs)
-            put("atoms", JSONArray().apply {
-                atoms.forEach { atom ->
-                    put(JSONObject().apply {
-                        put("id", atom.id)
-                        put("kind", atom.kind)
-                        put("text", atom.text)
-                        atom.sourceReference?.let { put("sourceReference", it) }
-                        atom.translation?.let { put("translation", it) }
-                    })
-                }
-            })
-        }.toString()
-        val bytes = payload.toByteArray(Charsets.UTF_8)
-        val digest = sha256(bytes)
-        val encoded = Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
-        return "$PREFIX.$encoded.$digest"
+        require(transientTtlMs in 1_000L..86_400_000L) {
+            "Transient TTL must be between 1 second and 24 hours."
+        }
+        val envelope = "$ENVELOPE_PREFIX|${System.currentTimeMillis()}|$transientTtlMs"
+        val records = ArrayList<String>(atoms.size + 1)
+        records += envelope
+        atoms.forEach { atom -> records += encodeAtom(atom) }
+        // Do not fork or replace the established LMC1 codec.
+        return LotusMagicCode.combine(records)
     }
 
     fun oneToMany(code: String): LotusDecoded {
-        val parts = code.trim().split('.')
-        require(parts.size == 3 && parts[0] == PREFIX) { "Unsupported Lotus Magic Code. Expected LMC1." }
-        val bytes = Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
-        val actualDigest = sha256(bytes)
-        require(constantTimeEquals(actualDigest, parts[2])) { "Magic Code integrity check failed." }
-        val payload = JSONObject(bytes.toString(Charsets.UTF_8))
-        require(payload.optString("schema") == "lotus.magic-code/1") { "Unsupported LMC1 schema." }
-        val array = payload.getJSONArray("atoms")
-        val atoms = (0 until array.length()).map { index ->
-            val item = array.getJSONObject(index)
-            LotusAtom(
-                id = item.getString("id"),
-                kind = item.getString("kind"),
-                text = item.getString("text"),
-                sourceReference = item.optString("sourceReference").takeIf { it.isNotEmpty() },
-                translation = item.optString("translation").takeIf { it.isNotEmpty() }
-            )
+        val records = LotusMagicCode.expand(code)
+        require(records.isNotEmpty()) { "Magic Code contains no expressions." }
+
+        val header = records.firstOrNull()?.split('|')
+        val hasEnvelope = header?.size == 3 && header[0] == ENVELOPE_PREFIX
+        val createdAt = if (hasEnvelope) header!![1].toLongOrNull()
+            ?: throw IllegalArgumentException("Magic Code timestamp is invalid.")
+        else 0L
+        val ttl = if (hasEnvelope) header!![2].toLongOrNull()
+            ?: throw IllegalArgumentException("Magic Code transient lifetime is invalid.")
+        else 0L
+        if (hasEnvelope) {
+            require(ttl in 1_000L..86_400_000L) { "Magic Code transient lifetime is outside supported bounds." }
         }
-        require(atoms.isNotEmpty()) { "Magic Code contains no expressions." }
+
+        val payloadRecords = if (hasEnvelope) records.drop(1) else records
+        val atoms = payloadRecords.map { record ->
+            if (record.startsWith("$ATOM_PREFIX|")) decodeAtom(record)
+            else LotusAtom(kind = "expression", text = record)
+        }
+        require(atoms.isNotEmpty()) { "Magic Code contains no expression atoms." }
         return LotusDecoded(
             atoms = atoms,
-            integritySha256 = actualDigest,
-            createdAtEpochMs = payload.getLong("createdAtEpochMs"),
-            transientTtlMs = payload.getLong("transientTtlMs")
+            integrityCrc32 = code.trim().substringAfterLast('.'),
+            createdAtEpochMs = createdAt,
+            transientTtlMs = ttl
         )
     }
 
-    private fun sha256(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+    private fun encodeAtom(atom: LotusAtom): String = buildString {
+        append(ATOM_PREFIX).append('|')
+        appendField(atom.id)
+        appendField(atom.kind)
+        appendField(atom.sourceReference.orEmpty())
+        appendField(atom.translation.orEmpty())
+        appendField(atom.text)
+    }
 
-    private fun constantTimeEquals(a: String, b: String): Boolean {
-        if (a.length != b.length) return false
-        var diff = 0
-        for (i in a.indices) diff = diff or (a[i].code xor b[i].code)
-        return diff == 0
+    private fun decodeAtom(record: String): LotusAtom {
+        var cursor = ATOM_PREFIX.length + 1
+        fun readField(): String {
+            val separator = record.indexOf(':', cursor)
+            require(separator >= cursor) { "Typed Lotus atom is malformed." }
+            val length = record.substring(cursor, separator).toIntOrNull()
+                ?: throw IllegalArgumentException("Typed Lotus atom field length is invalid.")
+            require(length >= 0 && separator + 1 + length <= record.length) {
+                "Typed Lotus atom field exceeds its record."
+            }
+            val start = separator + 1
+            cursor = start + length
+            return record.substring(start, cursor)
+        }
+        val id = readField()
+        val kind = readField()
+        val source = readField()
+        val translation = readField()
+        val text = readField()
+        require(cursor == record.length) { "Typed Lotus atom contains trailing data." }
+        require(id.isNotBlank() && kind.isNotBlank()) { "Typed Lotus atom identity is missing." }
+        return LotusAtom(
+            id = id,
+            kind = kind,
+            text = text,
+            sourceReference = source.takeIf { it.isNotEmpty() },
+            translation = translation.takeIf { it.isNotEmpty() }
+        )
+    }
+
+    private fun StringBuilder.appendField(value: String) {
+        append(value.length).append(':').append(value)
     }
 }
 
@@ -111,7 +133,7 @@ class LotusTransientVault {
     fun get(key: String): String? {
         val slot = slots[key] ?: return null
         if (slot.expiresAt <= System.currentTimeMillis()) {
-            slots.remove(key)
+            slots.remove(key, slot)
             return null
         }
         return slot.value
