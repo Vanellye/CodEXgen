@@ -21,6 +21,10 @@
             android:name=".orchid.OrchidSymbolManagerActivity"
             android:label="@string/symbol_manager_name"
             android:exported="false" />
+        <activity
+            android:name=".lotus.LotusMagicStudioActivity"
+            android:label="Lotus • GOD & Magic Code"
+            android:exported="false" />
     <service
             android:name=".orchid.OrchidSymbolImeService"
             android:process=":orchid_ime"
