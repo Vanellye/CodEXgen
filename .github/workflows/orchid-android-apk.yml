@@ -7,6 +7,16 @@ on:
       - feature/orchid-chronoglyph-transient-compat
       - fix/orchid-fold7-ime-stability-20261128
       - feature/orchid-fold7-keyboard-refinement
+      - maintenance/purge-pons-runflow-checks-20261128
+    paths:
+      - 'app/**'
+      - 'tools/validate_orchid_database.py'
+      - '.github/workflows/orchid-android-apk.yml'
+  pull_request:
+    branches:
+      - main
+      - fix/orchid-fold7-ime-stability-20261128
+      - feature/orchid-fold7-keyboard-refinement
     paths:
       - 'app/**'
       - 'tools/validate_orchid_database.py'
