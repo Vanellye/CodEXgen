@@ -125,7 +125,9 @@ class LotusTransientVault {
 
     fun purgeExpired() {
         val now = System.currentTimeMillis()
-        slots.entries.removeAll { it.value.expiresAt <= now }
+        slots.entries.toList().forEach { entry ->
+            if (entry.value.expiresAt <= now) slots.remove(entry.key, entry.value)
+        }
     }
 
     fun clear() = slots.clear()
