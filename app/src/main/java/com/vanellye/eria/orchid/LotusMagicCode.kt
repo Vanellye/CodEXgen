@@ -6,7 +6,6 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
-import java.util.Base64
 import java.util.zip.CRC32
 
 /**
@@ -18,7 +17,7 @@ object LotusMagicCode {
     private const val PREFIX = "LMC1."
     private const val MAX_ITEMS = 4096
     private const val MAX_ITEM_BYTES = 262_144
-    private const val MAX_PAYLOAD_BYTES = 1_048_576
+    private const val MAX_PAYLOAD_BYTES = 524_288
 
     fun combine(values: List<String>): String {
         require(values.isNotEmpty()) { "Add at least one item to combine." }
@@ -37,20 +36,31 @@ object LotusMagicCode {
         val payload = buffer.toByteArray()
         require(payload.size <= MAX_PAYLOAD_BYTES) { "Combined code exceeds the size limit." }
         val checksum = CRC32().apply { update(payload) }.value.toString(16).padStart(8, '0')
-        val encoded = Base64.getUrlEncoder().withoutPadding().encodeToString(payload)
-        return "$PREFIX$encoded.$checksum"
+        val hex = buildString(payload.size * 2) {
+            payload.forEach { byte ->
+                val value = byte.toInt() and 0xff
+                append("0123456789abcdef"[value ushr 4])
+                append("0123456789abcdef"[value and 0x0f])
+            }
+        }
+        return "$PREFIX$hex.$checksum"
     }
 
     fun expand(code: String): List<String> {
         require(code.startsWith(PREFIX)) { "Not a Lotus magic code (expected LMC1)." }
         val parts = code.split('.')
         require(parts.size == 3 && parts[0] == "LMC1") { "Malformed Lotus magic code." }
-        val payload = try {
-            Base64.getUrlDecoder().decode(parts[1])
-        } catch (_: IllegalArgumentException) {
-            throw IllegalArgumentException("Magic code payload is not valid Base64URL.")
+        val hex = parts[1]
+        require(hex.isNotEmpty() && hex.length % 2 == 0 && hex.length <= MAX_PAYLOAD_BYTES * 2) {
+            "Magic code payload size is invalid."
         }
-        require(payload.isNotEmpty() && payload.size <= MAX_PAYLOAD_BYTES) { "Magic code payload size is invalid." }
+        val payload = ByteArray(hex.length / 2) { index ->
+            val high = hex[index * 2].digitToIntOrNull(16)
+            val low = hex[index * 2 + 1].digitToIntOrNull(16)
+            require(high != null && low != null) { "Magic code payload is not valid hexadecimal." }
+            ((high shl 4) or low).toByte()
+        }
+        require(payload.isNotEmpty()) { "Magic code payload is empty." }
         val expected = parts[2].lowercase()
         require(expected.matches(Regex("[0-9a-f]{8}"))) { "Magic code checksum is malformed." }
         val actual = CRC32().apply { update(payload) }.value.toString(16).padStart(8, '0')
