@@ -16,6 +16,23 @@ android {
         versionName = "1.5.0"
     }
 
+
+    flavorDimensions += "edition"
+    productFlavors {
+        create("orchid") {
+            dimension = "edition"
+            applicationId = "com.vanellye.eria"
+            versionCode = 5
+            versionName = "1.5.0"
+        }
+        create("lotus") {
+            dimension = "edition"
+            applicationId = "com.vanellye.lotus"
+            versionCode = 1
+            versionName = "1.0.0"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
