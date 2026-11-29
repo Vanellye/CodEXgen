@@ -76,6 +76,10 @@ class LotusMagicCodeEngineTest {
         assertNotNull(vault.consume(key))
         assertNull(vault.get(key))
 
+        val expiring = vault.put("expire me", 1_000L)
+        Thread.sleep(1_100L)
+        assertNull(vault.get(expiring))
+
         val second = vault.put("clear me", 5_000L)
         vault.clear()
         assertNull(vault.get(second))
