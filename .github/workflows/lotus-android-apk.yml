@@ -42,7 +42,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/lotus/debug/app-lotus-debug.apk | grep -F "application-label:'Lotus'"
       - uses: actions/upload-artifact@v4
         with:
-          name: LOTUS-Standalone-4D-Emoji-APK
+          name: LOTUS-GOD-Transient-Magic-Code-APK
           path: app/build/outputs/apk/lotus/debug/app-lotus-debug.apk
           if-no-files-found: error
           retention-days: 14
