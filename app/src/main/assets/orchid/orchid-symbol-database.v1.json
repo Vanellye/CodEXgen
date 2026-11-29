@@ -1909,10 +1909,10 @@
       "id": "ORC-EMJ-001",
       "kind": "orchid-emoji",
       "name": "SPARKSEED",
-      "glyph": "✨🌱",
-      "meaning": "A new idea beginning to grow",
+      "glyph": "🌟🌱✨",
+      "meaning": "A luminous seedling with a bright idea-spark",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -1927,17 +1927,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "✦🌱",
-      "visualAsset": "orchid_4d_sparkseed"
+      "portableGlyph": "🌱✨",
+      "visualAsset": "orchid_4d_sparkseed",
+      "symbolicGlyph": "✨🌱",
+      "textRepresentation": "🌟🌱✨",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-002",
       "kind": "orchid-emoji",
       "name": "MOONWEAVE",
-      "glyph": "🌙🧵",
-      "meaning": "A luminous moon-phase connection woven through changing cycles",
+      "glyph": "🌙🧵💫",
+      "meaning": "A moonlit thread looping through a glowing cycle",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -1952,9 +1961,9 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "☾⋈✧",
+      "portableGlyph": "🌙🧵✨",
       "visualAsset": "orchid_4d_moonweave",
-      "textRepresentation": "☾⋈✧",
+      "textRepresentation": "🌙🧵💫",
       "renderingNotes": {
         "depth": "layered crescent, interlaced ribbon, offset shadow and inset highlights",
         "palette": [
@@ -1965,16 +1974,24 @@
         ],
         "textFallback": "☾⋈✧",
         "transport": "Unicode UTF-8 plain text; no custom font or image required"
+      },
+      "symbolicGlyph": "🌙🧵",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
       }
     },
     {
       "id": "ORC-EMJ-003",
       "kind": "orchid-emoji",
       "name": "PHOENIX LOOP",
-      "glyph": "🔥🪽",
-      "meaning": "Renewal after an ending; a new cycle",
+      "glyph": "🔥🪽♾️",
+      "meaning": "A radiant phoenix wing rising through an endless renewal loop",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -1989,17 +2006,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "∞🔥🪽",
-      "visualAsset": "orchid_4d_phoenix_loop"
+      "portableGlyph": "🔥🪽∞",
+      "visualAsset": "orchid_4d_phoenix_loop",
+      "symbolicGlyph": "🔥🪽",
+      "textRepresentation": "🔥🪽♾️",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-004",
       "kind": "orchid-emoji",
       "name": "TIDAL HEART",
-      "glyph": "🌊💗",
-      "meaning": "Care that moves with changing tides",
+      "glyph": "🌊💖🫧",
+      "meaning": "A glowing heart carried by layered tidal waves",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2014,17 +2040,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "≋♡≋",
-      "visualAsset": "orchid_4d_tidal_heart"
+      "portableGlyph": "🌊💖✨",
+      "visualAsset": "orchid_4d_tidal_heart",
+      "symbolicGlyph": "🌊💗",
+      "textRepresentation": "🌊💖🫧",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-005",
       "kind": "orchid-emoji",
       "name": "STARBRIDGE",
-      "glyph": "🌟🌉",
-      "meaning": "A guiding light connecting distant places",
+      "glyph": "🌉🌟🔗",
+      "meaning": "A star-lit bridge joining two distant points",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2039,17 +2074,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "✧⋈",
-      "visualAsset": "orchid_4d_starbridge"
+      "portableGlyph": "🌉✨🔗",
+      "visualAsset": "orchid_4d_starbridge",
+      "symbolicGlyph": "🌟🌉",
+      "textRepresentation": "🌉🌟🔗",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-006",
       "kind": "orchid-emoji",
       "name": "DREAM ORBIT",
-      "glyph": "💭🪐",
-      "meaning": "An idea circling toward possibility",
+      "glyph": "💭🪐🌌",
+      "meaning": "A dream orbiting through a deep cosmic field",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2064,17 +2108,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "◌🪐",
-      "visualAsset": "orchid_4d_dream_orbit"
+      "portableGlyph": "💭🪐✨",
+      "visualAsset": "orchid_4d_dream_orbit",
+      "symbolicGlyph": "💭🪐",
+      "textRepresentation": "💭🪐🌌",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-007",
       "kind": "orchid-emoji",
       "name": "ROOTLIGHT",
-      "glyph": "🌳💡",
-      "meaning": "Grounded insight and steady learning",
+      "glyph": "🌳💡🌿",
+      "meaning": "A rooted tree illuminated by growing insight",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2089,17 +2142,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "🌳✧",
-      "visualAsset": "orchid_4d_rootlight"
+      "portableGlyph": "🌳💡✨",
+      "visualAsset": "orchid_4d_rootlight",
+      "symbolicGlyph": "🌳💡",
+      "textRepresentation": "🌳💡🌿",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-008",
       "kind": "orchid-emoji",
       "name": "AURORA KEY",
-      "glyph": "🌌🔑",
-      "meaning": "A discovery that opens a new perspective",
+      "glyph": "🌌🗝️🌈",
+      "meaning": "A luminous key opening an aurora-colored horizon",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2114,17 +2176,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "✧🗝️",
-      "visualAsset": "orchid_4d_aurora_key"
+      "portableGlyph": "🌌🗝️✨",
+      "visualAsset": "orchid_4d_aurora_key",
+      "symbolicGlyph": "🌌🔑",
+      "textRepresentation": "🌌🗝️🌈",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-009",
       "kind": "orchid-emoji",
       "name": "MINDBLOOM",
-      "glyph": "🧠🌸",
-      "meaning": "Thought opening into creativity",
+      "glyph": "🧠🌸💡",
+      "meaning": "A bright thought blooming into creative form",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2139,17 +2210,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "🧠✿",
-      "visualAsset": "orchid_4d_mindbloom"
+      "portableGlyph": "🧠🌸✨",
+      "visualAsset": "orchid_4d_mindbloom",
+      "symbolicGlyph": "🧠🌸",
+      "textRepresentation": "🧠🌸💡",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-010",
       "kind": "orchid-emoji",
       "name": "TIME BLOSSOM",
-      "glyph": "⏳🌺",
-      "meaning": "Growth unfolding over time",
+      "glyph": "⏳🌺🌅",
+      "meaning": "A flower unfolding through the layered colors of time",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2164,17 +2244,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "⧖✿",
-      "visualAsset": "orchid_4d_time_blossom"
+      "portableGlyph": "⏳🌺✨",
+      "visualAsset": "orchid_4d_time_blossom",
+      "symbolicGlyph": "⏳🌺",
+      "textRepresentation": "⏳🌺🌅",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-011",
       "kind": "orchid-emoji",
       "name": "QUIET SIGNAL",
-      "glyph": "🕊️📡",
-      "meaning": "A calm message sent with care",
+      "glyph": "🕊️📡💠",
+      "meaning": "A calm dove carrying a clear, softly glowing signal",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2189,17 +2278,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "🕊️⌁",
-      "visualAsset": "orchid_4d_quiet_signal"
+      "portableGlyph": "🕊️📡✨",
+      "visualAsset": "orchid_4d_quiet_signal",
+      "symbolicGlyph": "🕊️📡",
+      "textRepresentation": "🕊️📡💠",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-012",
       "kind": "orchid-emoji",
       "name": "UNITY FLAME",
-      "glyph": "🫶🔥",
-      "meaning": "Shared purpose strengthened by compassion",
+      "glyph": "🫶🔥💗",
+      "meaning": "A shared flame strengthened by connection and care",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2214,17 +2312,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "♡∞🔥",
-      "visualAsset": "orchid_4d_unity_flame"
+      "portableGlyph": "🫶🔥✨",
+      "visualAsset": "orchid_4d_unity_flame",
+      "symbolicGlyph": "🫶🔥",
+      "textRepresentation": "🫶🔥💗",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-013",
       "kind": "orchid-emoji",
       "name": "WAVE RIDER",
-      "glyph": "🏄🌊",
-      "meaning": "Adaptability while moving through change",
+      "glyph": "🏄🌊🌈",
+      "meaning": "A rider flowing across a vivid changing wave",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2239,17 +2346,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "≋🏄",
-      "visualAsset": "orchid_4d_wave_rider"
+      "portableGlyph": "🏄🌊✨",
+      "visualAsset": "orchid_4d_wave_rider",
+      "symbolicGlyph": "🏄🌊",
+      "textRepresentation": "🏄🌊🌈",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-014",
       "kind": "orchid-emoji",
       "name": "NOVA NEST",
-      "glyph": "💫🪺",
-      "meaning": "A safe place for a bright new beginning",
+      "glyph": "💫🪺🌱",
+      "meaning": "A starburst sheltering a fresh beginning",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2264,17 +2380,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "✧🪺",
-      "visualAsset": "orchid_4d_nova_nest"
+      "portableGlyph": "💫🪺✨",
+      "visualAsset": "orchid_4d_nova_nest",
+      "symbolicGlyph": "💫🪺",
+      "textRepresentation": "💫🪺🌱",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-015",
       "kind": "orchid-emoji",
       "name": "COSMIC COMPASS",
-      "glyph": "🧭🌠",
-      "meaning": "Finding direction while exploring the unknown",
+      "glyph": "🧭🌠🪐",
+      "meaning": "A compass guiding an explorer through a starfield",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2289,17 +2414,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "✧🧭",
-      "visualAsset": "orchid_4d_cosmic_compass"
+      "portableGlyph": "🧭🌠✨",
+      "visualAsset": "orchid_4d_cosmic_compass",
+      "symbolicGlyph": "🧭🌠",
+      "textRepresentation": "🧭🌠🪐",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-016",
       "kind": "orchid-emoji",
       "name": "EVERWEAVE",
-      "glyph": "🌀🪡",
-      "meaning": "Many paths joined into an ongoing pattern",
+      "glyph": "🌀🪡🧶",
+      "meaning": "Interlaced paths forming a continuous woven cycle",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2314,17 +2448,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "∞🪡",
-      "visualAsset": "orchid_4d_everweave"
+      "portableGlyph": "🌀🪡✨",
+      "visualAsset": "orchid_4d_everweave",
+      "symbolicGlyph": "🌀🪡",
+      "textRepresentation": "🌀🪡🧶",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-017",
       "kind": "orchid-emoji",
       "name": "RETURNING LINK",
-      "glyph": "🔁∞",
-      "meaning": "A connection that returns stronger with each cycle",
+      "glyph": "🔁🔗💫",
+      "meaning": "A returning connection brightened by each new cycle",
       "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2339,17 +2482,26 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "🔗∞",
-      "visualAsset": "orchid_4d_returning_link"
+      "portableGlyph": "🔁🔗✨",
+      "visualAsset": "orchid_4d_returning_link",
+      "symbolicGlyph": "🔁∞",
+      "textRepresentation": "🔁🔗💫",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     },
     {
       "id": "ORC-EMJ-018",
       "kind": "orchid-emoji",
       "name": "ORCHID CORE",
-      "glyph": "❀✧",
-      "meaning": "The central source from which the ORCHID language grows",
+      "glyph": "🌺💎✨",
+      "meaning": "A radiant orchid core with a faceted luminous center",
       "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
-      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
@@ -2364,8 +2516,17 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "❀✦",
-      "visualAsset": "orchid_4d_orchid_core"
+      "portableGlyph": "🌺💎✨",
+      "visualAsset": "orchid_4d_orchid_core",
+      "symbolicGlyph": "❀✧",
+      "textRepresentation": "🌺💎✨",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "layered foreground-midground-background with soft cast shadow and inset highlight",
+        "color": "saturated jewel tones with luminous edge accents",
+        "lighting": "soft upper-left key light with subtle rim glow",
+        "transport": "Unicode UTF-8 text; renders as standard emoji on supported devices"
+      }
     }
   ],
   "keywordRecords": [
@@ -2886,12 +3047,14 @@
     "caseFold": "Unicode-aware",
     "offlineFirst": true,
     "privateOverlayAllowed": true,
-    "unknownGlyphPolicy": "retain original UTF-8 text; never normalize away characters"
+    "unknownGlyphPolicy": "retain original UTF-8 text; never normalize away characters",
+    "textTransport": "Unicode UTF-8 emoji sequence"
   },
   "governance": {
     "canonicalMutation": "new versioned record or successor only",
     "sourceOverwrite": false,
     "privateDrafts": "local-only until explicit export",
     "untrustedPackages": "data-only; never executable"
-  }
+  },
+  "emojiRepresentationVersion": "2.0.0"
 }
