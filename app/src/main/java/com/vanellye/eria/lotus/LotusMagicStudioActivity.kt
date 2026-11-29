@@ -170,7 +170,7 @@ class LotusMagicStudioActivity : Activity() {
                 transientKey = vault.put(packed, 5 * 60 * 1000L)
                 LotusTransientSession.lastKey = transientKey
                 input.text?.clear()
-                result.text = "LMC1 packed ${atoms.size} ordered atoms. SHA-256 integrity is embedded. A memory-only transient copy is held for 5 minutes; it is not written to disk."
+                result.text = "LMC1 packed ${atoms.size} ordered atoms. the established CRC32 integrity check is embedded. A memory-only transient copy is held for 5 minutes; it is not written to disk."
                 refreshSummary()
             }
             .onFailure { error -> result.text = "Pack failed: ${error.message}" }
