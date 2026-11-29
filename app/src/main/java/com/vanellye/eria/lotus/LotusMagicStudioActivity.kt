@@ -170,7 +170,7 @@ class LotusMagicStudioActivity : Activity() {
                 currentEmojiDesign = design
                 emojiPreview.show(design)
                 emojiDescription.text = LotusEmoji4DEngine.textCard(design) +
-                    "\\n\\n${design.representation}"
+                    "\n\n${design.representation}"
             }
             .onFailure { error -> emojiDescription.text = "Invention needs a valid emoji seed: ${error.message}" }
     }
