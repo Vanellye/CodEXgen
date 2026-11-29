@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/orchid-chronoglyph-transient-compat
+      - fix/orchid-fold7-ime-stability-20261128
       - feature/orchid-fold7-keyboard-refinement
     paths:
       - 'app/**'
