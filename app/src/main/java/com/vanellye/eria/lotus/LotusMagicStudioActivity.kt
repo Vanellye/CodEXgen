@@ -100,6 +100,7 @@ class LotusMagicStudioActivity : Activity() {
         val utilityRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         utilityRow.addView(actionButton("Copy code") { copyCode() }, weighted())
         utilityRow.addView(actionButton("Share code") { shareCode() }, weighted())
+        utilityRow.addView(actionButton("Recall transient") { recallTransient() }, weighted())
         utilityRow.addView(actionButton("Clear session") { clearSession() }, weighted())
         root.addView(utilityRow)
 
@@ -167,6 +168,8 @@ class LotusMagicStudioActivity : Activity() {
             .onSuccess { packed ->
                 code.setText(packed)
                 transientKey = vault.put(packed, 5 * 60 * 1000L)
+                LotusTransientSession.lastKey = transientKey
+                input.text?.clear()
                 result.text = "LMC1 packed ${atoms.size} ordered atoms. SHA-256 integrity is embedded. A memory-only transient copy is held for 5 minutes; it is not written to disk."
                 refreshSummary()
             }
@@ -213,12 +216,24 @@ class LotusMagicStudioActivity : Activity() {
         }, "Share Lotus Magic Code"))
     }
 
+    private fun recallTransient() {
+        val key = transientKey ?: LotusTransientSession.lastKey
+        val restored = key?.let { vault.get(it) }
+        if (restored == null) {
+            result.text = "No active transient code. It may have expired or the app process may have ended."
+            return
+        }
+        code.setText(restored)
+        result.text = "Transient LMC1 restored from memory. Integrity will be checked when you expand it."
+    }
+
     private fun clearSession() {
         atoms.clear()
         input.text?.clear()
         code.text?.clear()
         vault.clear()
         transientKey = null
+        LotusTransientSession.lastKey = null
         refreshSummary()
         result.text = "Transient session cleared from memory."
     }
@@ -248,4 +263,5 @@ class LotusMagicStudioActivity : Activity() {
 
 private object LotusTransientSession {
     val vault = LotusTransientVault()
+    var lastKey: String? = null
 }
