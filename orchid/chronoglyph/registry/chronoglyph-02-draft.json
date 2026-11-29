@@ -5,8 +5,8 @@
   "version": "0.1.0-draft",
   "status": "PROPOSAL",
   "governance": {
-    "pons_dependency": "NONE_WITHIN_ORCHID",
-    "pons_scope_note": "No deletion or disabling of PONS outside ORCHID is authorized by this specification.",
+    "external_governance_runtime": false,
+    "core_operations_require_external_approval_service": false,
     "human_review_for_shared_release": true,
     "append_only_release_history": true,
     "silent_semantic_overwrite": false
