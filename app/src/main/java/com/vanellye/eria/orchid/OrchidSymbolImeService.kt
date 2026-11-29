@@ -16,6 +16,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -39,7 +40,7 @@ class OrchidSymbolImeService : InputMethodService() {
     private var panelColor = Color.rgb(22, 24, 29)
     private var accentColor = Color.rgb(128, 111, 210)
 
-    private data class Entry(val id: String, val name: String, val glyph: String, val meaning: String, val kind: String, val origin: String)
+    private data class Entry(val id: String, val name: String, val glyph: String, val portableGlyph: String, val visualAsset: String, val meaning: String, val kind: String, val origin: String)
 
     override fun onCreate() {
         super.onCreate()
@@ -95,7 +96,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
         val categoryScroller = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val categories = listOf("Quantum", "Core", "Favorites", "Time", "Emoji", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
+        val categories = listOf("Quantum", "Core", "Favorites", "Time", "4D Visual", "4D Text", "4D Merged", "Emoji", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
         categories.forEach { category ->
             categoryRow.addView(categoryButton(category) {
                 selectedCategory = category
@@ -135,12 +136,32 @@ class OrchidSymbolImeService : InputMethodService() {
                         setPadding(dp(2), dp(2), dp(2), dp(2))
                         background = rounded(Color.rgb(35, 38, 45), 9)
                     }
-                    val glyphButton = keyButton(entry.glyph, "${entry.name}, ${entry.meaning}") {
-                        currentInputConnection?.commitText(entry.glyph, 1)
+                    val insertEmoji = {
+                        currentInputConnection?.commitText(entry.portableGlyph.ifBlank { entry.glyph }, 1)
                         registry.recordRecent(entry.id)
                         root.announceForAccessibility("${entry.name} inserted")
-                    }.apply { textSize = if (entry.glyph.length > 3) 18f else 24f }
-                    tile.addView(glyphButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42)))
+                    }
+                    val visualMode = selectedCategory == "Emoji" || selectedCategory == "4D Visual" || selectedCategory == "4D Merged"
+                    val textMode = selectedCategory == "4D Text"
+                    if (visualMode && entry.visualAsset.isNotBlank()) {
+                        val drawableId = resources.getIdentifier(entry.visualAsset, "drawable", packageName)
+                        if (drawableId != 0) {
+                            tile.addView(ImageView(this).apply {
+                                setImageResource(drawableId)
+                                contentDescription = "${entry.name} visual emoji"
+                                scaleType = ImageView.ScaleType.FIT_CENTER
+                                setOnClickListener { insertEmoji() }
+                            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)))
+                        }
+                    }
+                    if (textMode || !visualMode || selectedCategory == "4D Merged" || selectedCategory == "Emoji") {
+                        val glyphButton = keyButton(entry.portableGlyph.ifBlank { entry.glyph }, "${entry.name}, ${entry.meaning}") {
+                            insertEmoji()
+                        }.apply { textSize = if (entry.portableGlyph.length > 3) 18f else 24f }
+                        tile.addView(glyphButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(34)))
+                    } else {
+                        tile.setOnClickListener { insertEmoji() }
+                    }
                     val meta = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
                     meta.addView(TextView(this).apply {
                         text = entry.name.take(10)
@@ -258,11 +279,11 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun matchingEntries(query: String): List<Entry> {
         val databaseEntries = database.all().map {
-            Entry(it.id, it.name, it.glyph, it.meaning, it.kind, "CANONICAL")
+            Entry(it.id, it.name, it.glyph, it.portableGlyph, it.visualAsset, it.meaning, it.kind, "CANONICAL")
         }
         val privateEntries = registry.all()
             .filter { it.origin == "LOCAL_PRIVATE" || it.origin == "IMPORTED_PRIVATE" }
-            .map { Entry(it.id, it.name, it.glyph, it.meaning, "private", it.origin) }
+            .map { Entry(it.id, it.name, it.glyph, it.glyph, "", it.meaning, "private", it.origin) }
         val all = (databaseEntries + privateEntries).distinctBy { it.id }
         val recentIds = registry.recent()
         val favoriteIds = registry.favorites()
@@ -270,7 +291,7 @@ class OrchidSymbolImeService : InputMethodService() {
             "Quantum" -> all.filter { it.kind == "quantum-layer" }
             "Core" -> all.filter { it.kind == "core-layer" }
             "Time" -> all.filter { it.kind == "time-layer" || it.kind == "chronoglyph" }
-            "Emoji" -> all.filter { it.kind == "orchid-emoji" }
+            "Emoji", "4D Visual", "4D Text", "4D Merged" -> all.filter { it.kind == "orchid-emoji" }
             "Recent" -> all.filter { it.id in recentIds }.sortedBy { recentIds.indexOf(it.id) }
             "Favorites" -> all.filter { it.id in favoriteIds }
             "Chrono" -> all.filter { it.kind.contains("chrono", true) || it.id.startsWith("ORC-CG") }
@@ -284,7 +305,7 @@ class OrchidSymbolImeService : InputMethodService() {
         if (query.isBlank()) return categoryEntries
         val needle = query.lowercase()
         return categoryEntries.filter { entry ->
-            sequenceOf(entry.name, entry.glyph, entry.meaning, entry.id, entry.origin)
+            sequenceOf(entry.name, entry.glyph, entry.portableGlyph, entry.meaning, entry.id, entry.origin)
                 .any { it.lowercase().contains(needle) } ||
                 database.search(query).any { it.id == entry.id }
         }
