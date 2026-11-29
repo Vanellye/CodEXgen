@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-    version="1.0" encoding="utf-8"?>
-    <!-- LOTUS DEPTH: atmosphere and contact shadow -->
-    <path android:fillColor="#FF123D28" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
-    <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
-
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+
     <!-- LOTUS DEPTH: atmosphere and contact shadow -->
     <path android:fillColor="#352D6528" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
     <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
