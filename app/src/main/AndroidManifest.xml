@@ -23,7 +23,7 @@
             android:exported="false" />
         <activity
             android:name=".lotus.LotusMagicStudioActivity"
-            android:label="Lotus • GOD & Magic Code"
+            android:label="Lotus • GOD &amp; Magic Code"
             android:exported="false" />
     <service
             android:name=".orchid.OrchidSymbolImeService"
