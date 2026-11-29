@@ -1,7 +1,7 @@
 {
   "format": "ORCHID_SYMBOL_DATABASE",
   "schemaVersion": "1.0.0",
-  "databaseId": "ORCHID-KEYWORD-DB-001",
+  "databaseId": "ORCHID_SYMBOL_DATABASE_V1_EMOJI_EXPANSION",
   "createdAt": "2026-11-27",
   "encoding": {
     "text": "UTF-8",
@@ -1899,6 +1899,358 @@
         "math",
         "principles",
         "stage:principles"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-001",
+      "kind": "orchid-emoji",
+      "name": "SPARKSEED",
+      "glyph": "✨🌱",
+      "meaning": "A new idea beginning to grow",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "spark",
+        "idea",
+        "growth",
+        "beginning"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-002",
+      "kind": "orchid-emoji",
+      "name": "MOONWEAVE",
+      "glyph": "🌙🧵",
+      "meaning": "A quiet connection woven through changing phases",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "moon",
+        "connection",
+        "phases",
+        "night"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-003",
+      "kind": "orchid-emoji",
+      "name": "PHOENIX LOOP",
+      "glyph": "🔥🪽",
+      "meaning": "Renewal after an ending; a new cycle",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "renewal",
+        "rebirth",
+        "cycle",
+        "fire"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-004",
+      "kind": "orchid-emoji",
+      "name": "TIDAL HEART",
+      "glyph": "🌊💗",
+      "meaning": "Care that moves with changing tides",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "care",
+        "emotion",
+        "flow",
+        "water"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-005",
+      "kind": "orchid-emoji",
+      "name": "STARBRIDGE",
+      "glyph": "🌟🌉",
+      "meaning": "A guiding light connecting distant places",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "guidance",
+        "connection",
+        "distance",
+        "stars"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-006",
+      "kind": "orchid-emoji",
+      "name": "DREAM ORBIT",
+      "glyph": "💭🪐",
+      "meaning": "An idea circling toward possibility",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "dream",
+        "possibility",
+        "orbit",
+        "imagination"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-007",
+      "kind": "orchid-emoji",
+      "name": "ROOTLIGHT",
+      "glyph": "🌳💡",
+      "meaning": "Grounded insight and steady learning",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "wisdom",
+        "learning",
+        "grounded",
+        "insight"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-008",
+      "kind": "orchid-emoji",
+      "name": "AURORA KEY",
+      "glyph": "🌌🔑",
+      "meaning": "A discovery that opens a new perspective",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "discovery",
+        "unlock",
+        "perspective",
+        "aurora"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-009",
+      "kind": "orchid-emoji",
+      "name": "MINDBLOOM",
+      "glyph": "🧠🌸",
+      "meaning": "Thought opening into creativity",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "thought",
+        "creativity",
+        "mind",
+        "flower"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-010",
+      "kind": "orchid-emoji",
+      "name": "TIME BLOSSOM",
+      "glyph": "⏳🌺",
+      "meaning": "Growth unfolding over time",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "time",
+        "growth",
+        "patience",
+        "blossom"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-011",
+      "kind": "orchid-emoji",
+      "name": "QUIET SIGNAL",
+      "glyph": "🕊️📡",
+      "meaning": "A calm message sent with care",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "peace",
+        "message",
+        "signal",
+        "calm"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-012",
+      "kind": "orchid-emoji",
+      "name": "UNITY FLAME",
+      "glyph": "🫶🔥",
+      "meaning": "Shared purpose strengthened by compassion",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "unity",
+        "compassion",
+        "purpose",
+        "warmth"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-013",
+      "kind": "orchid-emoji",
+      "name": "WAVE RIDER",
+      "glyph": "🏄🌊",
+      "meaning": "Adaptability while moving through change",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "adaptability",
+        "change",
+        "motion",
+        "wave"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-014",
+      "kind": "orchid-emoji",
+      "name": "NOVA NEST",
+      "glyph": "💫🪺",
+      "meaning": "A safe place for a bright new beginning",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "safety",
+        "beginning",
+        "creation",
+        "home"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-015",
+      "kind": "orchid-emoji",
+      "name": "COSMIC COMPASS",
+      "glyph": "🧭🌠",
+      "meaning": "Finding direction while exploring the unknown",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "direction",
+        "exploration",
+        "unknown",
+        "space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-016",
+      "kind": "orchid-emoji",
+      "name": "EVERWEAVE",
+      "glyph": "🌀🪡",
+      "meaning": "Many paths joined into an ongoing pattern",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-composite-emoji; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "continuity",
+        "paths",
+        "weaving",
+        "cycle"
       ],
       "lineage": {
         "parent": null,
