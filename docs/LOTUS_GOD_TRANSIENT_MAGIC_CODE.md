@@ -2,15 +2,15 @@
 
 ## LMC1 many-to-one / one-to-many
 
-The Lotus Magic Code envelope uses the `LMC1` prefix and contains a URL-safe Base64 payload plus a SHA-256 digest. The payload stores an ordered list of expression atoms. Each atom retains its unique ID, kind, exact UTF-8 text, and optional source reference and translation.
+The Lotus Magic Code envelope uses the `LMC1` prefix and contains the established hexadecimal payload plus CRC32 checksum. The payload stores an ordered list of expression atoms. Each atom retains its unique ID, kind, exact UTF-8 text, and optional source reference and translation.
 
 The encoder/decoder preserves:
 - atom order and duplicate atoms;
 - exact Unicode text and embedded line breaks;
 - scripture source references and translation labels;
-- an integrity digest verified before expansion.
+- the established CRC32 checksum verified before expansion.
 
-The checksum detects accidental corruption; it is not encryption or authentication. Do not treat an LMC1 string as secret or tamper-proof against a deliberate attacker.
+The CRC32 checksum detects accidental corruption; it is not encryption or authentication. LMC1 is not a secret or tamper-proof against a deliberate attacker. Do not treat an LMC1 string as secret or tamper-proof against a deliberate attacker.
 
 ## GOD / LOGOS data layer
 
