@@ -95,7 +95,7 @@ class OrchidSymbolImeService : InputMethodService() {
 
         val categoryScroller = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val categories = listOf("Quantum", "Core", "Favorites", "Time", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
+        val categories = listOf("Quantum", "Core", "Favorites", "Time", "Emoji", "All", "Recent", "Chrono", "Words", "Operators", "Living", "Concepts", "Private")
         categories.forEach { category ->
             categoryRow.addView(categoryButton(category) {
                 selectedCategory = category
@@ -270,6 +270,7 @@ class OrchidSymbolImeService : InputMethodService() {
             "Quantum" -> all.filter { it.kind == "quantum-layer" }
             "Core" -> all.filter { it.kind == "core-layer" }
             "Time" -> all.filter { it.kind == "time-layer" || it.kind == "chronoglyph" }
+            "Emoji" -> all.filter { it.kind == "orchid-emoji" }
             "Recent" -> all.filter { it.id in recentIds }.sortedBy { recentIds.indexOf(it.id) }
             "Favorites" -> all.filter { it.id in favoriteIds }
             "Chrono" -> all.filter { it.kind.contains("chrono", true) || it.id.startsWith("ORC-CG") }
