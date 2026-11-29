@@ -33,12 +33,12 @@ class OrchidSymbolManagerActivity : Activity() {
             setBackgroundColor(Color.rgb(18, 20, 25))
         }
         root.addView(TextView(this).apply {
-            text = "ORCHID tools"
+            text = "Lotus Studio"
             textSize = 26f
             setTextColor(Color.WHITE)
         })
         root.addView(TextView(this).apply {
-            text = "Keyboard settings · symbol library · private studio"
+            text = "4D emoji keyboard · symbol library · private studio"
             textSize = 13f
             setTextColor(Color.LTGRAY)
             setPadding(0, dp(4), 0, dp(16))
