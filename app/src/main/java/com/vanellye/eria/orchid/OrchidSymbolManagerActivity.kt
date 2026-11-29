@@ -44,6 +44,38 @@ class OrchidSymbolManagerActivity : Activity() {
             setPadding(0, dp(4), 0, dp(16))
         })
 
+        root.addView(sectionTitle("Lotus Magic Code · many become one / one becomes many"))
+        root.addView(TextView(this).apply {
+            text = "Combine several lines into one portable LMC1 code, then expand that single code back into the exact ordered lines. Unicode, duplicates, and embedded line breaks are preserved."
+            textSize = 12f
+            setTextColor(Color.LTGRAY)
+            setPadding(dp(4), 0, dp(4), dp(8))
+        })
+        val magicInput = multiLineField("Enter one item per line, or paste an LMC1 code…")
+        val magicOutput = multiLineField("Magic code or expanded items appear here…").apply { isFocusable = false }
+        root.addView(magicInput)
+        root.addView(actionButton("Many → One · Create magic code") {
+            runCatching {
+                val items = magicInput.text.toString().lineSequence().filter { it.isNotEmpty() }.toList()
+                api.combineMagicCode(items)
+            }.onSuccess { magicOutput.setText(it) }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not combine items", Toast.LENGTH_LONG).show() }
+        })
+        root.addView(actionButton("One → Many · Expand magic code") {
+            runCatching { api.expandMagicCode(magicInput.text.toString().trim()) }
+                .onSuccess { magicOutput.setText(it.joinToString("\\n")) }
+                .onFailure { Toast.makeText(this, it.message ?: "Could not expand code", Toast.LENGTH_LONG).show() }
+        })
+        root.addView(magicOutput)
+        root.addView(actionButton("Copy result") {
+            val value = magicOutput.text.toString()
+            if (value.isNotBlank()) {
+                val clipboard = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Lotus Magic Code", value))
+                Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
+            }
+        })
+
         root.addView(sectionTitle("Keyboard setup"))
         root.addView(actionButton("Enable ORCHID keyboard") {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
@@ -124,6 +156,21 @@ class OrchidSymbolManagerActivity : Activity() {
             val payload = intent.getStringExtra(Intent.EXTRA_TEXT)
             if (!payload.isNullOrBlank()) runCatching { api.importPrivatePack(payload) }.onSuccess { refresh() }
         }
+    }
+
+    private fun multiLineField(hintText: String) = EditText(this).apply {
+        hint = hintText
+        textSize = 13f
+        setTextColor(Color.WHITE)
+        setHintTextColor(Color.LTGRAY)
+        setPadding(dp(12), dp(10), dp(12), dp(10))
+        minLines = 3
+        maxLines = 7
+        gravity = android.view.Gravity.TOP or android.view.Gravity.START
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or
+            android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+            android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        background = rounded(Color.rgb(39, 41, 48))
     }
 
     private fun choiceRow(options: List<Pair<String, String>>, key: String, default: String): LinearLayout {
