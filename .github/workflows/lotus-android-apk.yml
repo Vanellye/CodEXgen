@@ -11,6 +11,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/lotus-standalone-4d-emoji-apk
     paths:
       - 'app/**'
       - '.github/workflows/lotus-android-apk.yml'
