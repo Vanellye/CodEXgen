@@ -1,7 +1,7 @@
 {
   "format": "ORCHID_SYMBOL_DATABASE",
   "schemaVersion": "1.0.0",
-  "databaseId": "ORCHID_SYMBOL_DATABASE_V1_EMOJI_EXPANSION",
+  "databaseId": "ORCHID_SYMBOL_DATABASE_V1_4D_EMOJI_ENGINE",
   "createdAt": "2026-11-27",
   "encoding": {
     "text": "UTF-8",
@@ -1912,20 +1912,23 @@
       "glyph": "✨🌱",
       "meaning": "A new idea beginning to grow",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "spark",
         "idea",
         "growth",
-        "beginning"
+        "seed"
       ],
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "✦🌱",
+      "visualAsset": "orchid_4d_sparkseed"
     },
     {
       "id": "ORC-EMJ-002",
@@ -1934,20 +1937,23 @@
       "glyph": "🌙🧵",
       "meaning": "A quiet connection woven through changing phases",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "moon",
         "connection",
         "phases",
-        "night"
+        "weave"
       ],
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "☾⋈",
+      "visualAsset": "orchid_4d_moonweave"
     },
     {
       "id": "ORC-EMJ-003",
@@ -1956,11 +1962,12 @@
       "glyph": "🔥🪽",
       "meaning": "Renewal after an ending; a new cycle",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "renewal",
         "rebirth",
         "cycle",
@@ -1969,7 +1976,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "∞🔥🪽",
+      "visualAsset": "orchid_4d_phoenix_loop"
     },
     {
       "id": "ORC-EMJ-004",
@@ -1978,11 +1987,12 @@
       "glyph": "🌊💗",
       "meaning": "Care that moves with changing tides",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "care",
         "emotion",
         "flow",
@@ -1991,7 +2001,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "≋♡≋",
+      "visualAsset": "orchid_4d_tidal_heart"
     },
     {
       "id": "ORC-EMJ-005",
@@ -2000,20 +2012,23 @@
       "glyph": "🌟🌉",
       "meaning": "A guiding light connecting distant places",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "guidance",
         "connection",
-        "distance",
-        "stars"
+        "stars",
+        "bridge"
       ],
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "✧⋈",
+      "visualAsset": "orchid_4d_starbridge"
     },
     {
       "id": "ORC-EMJ-006",
@@ -2022,11 +2037,12 @@
       "glyph": "💭🪐",
       "meaning": "An idea circling toward possibility",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "dream",
         "possibility",
         "orbit",
@@ -2035,7 +2051,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "◌🪐",
+      "visualAsset": "orchid_4d_dream_orbit"
     },
     {
       "id": "ORC-EMJ-007",
@@ -2044,20 +2062,23 @@
       "glyph": "🌳💡",
       "meaning": "Grounded insight and steady learning",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "wisdom",
         "learning",
         "grounded",
-        "insight"
+        "tree"
       ],
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "🌳✧",
+      "visualAsset": "orchid_4d_rootlight"
     },
     {
       "id": "ORC-EMJ-008",
@@ -2066,11 +2087,12 @@
       "glyph": "🌌🔑",
       "meaning": "A discovery that opens a new perspective",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "discovery",
         "unlock",
         "perspective",
@@ -2079,7 +2101,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "✧🗝️",
+      "visualAsset": "orchid_4d_aurora_key"
     },
     {
       "id": "ORC-EMJ-009",
@@ -2088,11 +2112,12 @@
       "glyph": "🧠🌸",
       "meaning": "Thought opening into creativity",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "thought",
         "creativity",
         "mind",
@@ -2101,7 +2126,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "🧠✿",
+      "visualAsset": "orchid_4d_mindbloom"
     },
     {
       "id": "ORC-EMJ-010",
@@ -2110,11 +2137,12 @@
       "glyph": "⏳🌺",
       "meaning": "Growth unfolding over time",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "time",
         "growth",
         "patience",
@@ -2123,7 +2151,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "⧖✿",
+      "visualAsset": "orchid_4d_time_blossom"
     },
     {
       "id": "ORC-EMJ-011",
@@ -2132,11 +2162,12 @@
       "glyph": "🕊️📡",
       "meaning": "A calm message sent with care",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "peace",
         "message",
         "signal",
@@ -2145,7 +2176,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "🕊️⌁",
+      "visualAsset": "orchid_4d_quiet_signal"
     },
     {
       "id": "ORC-EMJ-012",
@@ -2154,11 +2187,12 @@
       "glyph": "🫶🔥",
       "meaning": "Shared purpose strengthened by compassion",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "unity",
         "compassion",
         "purpose",
@@ -2167,7 +2201,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "♡∞🔥",
+      "visualAsset": "orchid_4d_unity_flame"
     },
     {
       "id": "ORC-EMJ-013",
@@ -2176,11 +2212,12 @@
       "glyph": "🏄🌊",
       "meaning": "Adaptability while moving through change",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "adaptability",
         "change",
         "motion",
@@ -2189,7 +2226,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "≋🏄",
+      "visualAsset": "orchid_4d_wave_rider"
     },
     {
       "id": "ORC-EMJ-014",
@@ -2198,11 +2237,12 @@
       "glyph": "💫🪺",
       "meaning": "A safe place for a bright new beginning",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "safety",
         "beginning",
         "creation",
@@ -2211,7 +2251,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "✧🪺",
+      "visualAsset": "orchid_4d_nova_nest"
     },
     {
       "id": "ORC-EMJ-015",
@@ -2220,11 +2262,12 @@
       "glyph": "🧭🌠",
       "meaning": "Finding direction while exploring the unknown",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "direction",
         "exploration",
         "unknown",
@@ -2233,7 +2276,9 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "✧🧭",
+      "visualAsset": "orchid_4d_cosmic_compass"
     },
     {
       "id": "ORC-EMJ-016",
@@ -2242,11 +2287,12 @@
       "glyph": "🌀🪡",
       "meaning": "Many paths joined into an ongoing pattern",
       "origin": "ORCHID_EMOJI_SET_V1",
-      "status": "experimental-composite-emoji; human-reviewable",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
       "keywords": [
         "emoji",
         "orchid",
+        "4d",
         "continuity",
         "paths",
         "weaving",
@@ -2255,7 +2301,59 @@
       "lineage": {
         "parent": null,
         "successor": null
-      }
+      },
+      "portableGlyph": "∞🪡",
+      "visualAsset": "orchid_4d_everweave"
+    },
+    {
+      "id": "ORC-EMJ-017",
+      "kind": "orchid-emoji",
+      "name": "RETURNING LINK",
+      "glyph": "🔁∞",
+      "meaning": "A connection that returns stronger with each cycle",
+      "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "return",
+        "connection",
+        "cycle",
+        "continuity"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🔗∞",
+      "visualAsset": "orchid_4d_returning_link"
+    },
+    {
+      "id": "ORC-EMJ-018",
+      "kind": "orchid-emoji",
+      "name": "ORCHID CORE",
+      "glyph": "❀✧",
+      "meaning": "The central source from which the ORCHID language grows",
+      "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
+      "status": "experimental-4d-visual-text-merged; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "orchid",
+        "core",
+        "origin",
+        "flower"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "❀✦",
+      "visualAsset": "orchid_4d_orchid_core"
     }
   ],
   "keywordRecords": [
