@@ -1935,7 +1935,7 @@
       "kind": "orchid-emoji",
       "name": "MOONWEAVE",
       "glyph": "🌙🧵",
-      "meaning": "A quiet connection woven through changing phases",
+      "meaning": "A luminous moon-phase connection woven through changing cycles",
       "origin": "ORCHID_EMOJI_SET_V1",
       "status": "experimental-4d-visual-text-merged; human-reviewable",
       "aliases": [],
@@ -1952,8 +1952,20 @@
         "parent": null,
         "successor": null
       },
-      "portableGlyph": "☾⋈",
-      "visualAsset": "orchid_4d_moonweave"
+      "portableGlyph": "☾⋈✧",
+      "visualAsset": "orchid_4d_moonweave",
+      "textRepresentation": "☾⋈✧",
+      "renderingNotes": {
+        "depth": "layered crescent, interlaced ribbon, offset shadow and inset highlights",
+        "palette": [
+          "midnight-indigo",
+          "#8D7BFF",
+          "#65E5FF",
+          "#F7D98A"
+        ],
+        "textFallback": "☾⋈✧",
+        "transport": "Unicode UTF-8 plain text; no custom font or image required"
+      }
     },
     {
       "id": "ORC-EMJ-003",
