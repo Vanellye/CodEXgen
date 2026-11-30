@@ -18,10 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vanellye.eria.orchid.OrchidSymbolManagerActivity
 import com.vanellye.eria.pet.PetPresenceService
+import com.vanellye.eria.pet.PetRegistry
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val registeredPets = PetRegistry.all(this)
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
@@ -30,14 +32,20 @@ class MainActivity : ComponentActivity() {
                             onClick = { startActivity(Intent(this@MainActivity, OrchidSymbolManagerActivity::class.java)) },
                             modifier = Modifier.padding(12.dp)
                         ) { Text("ORCHID • Private Symbols & Keyboard") }
+                        Text(
+                            text = "DIG • Embedded companions\n" + registeredPets.joinToString("\n") {
+                                "✧ ${it.name} — ${it.species}"
+                            },
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        )
                         Button(
                             onClick = { startPetPresence() },
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                        ) { Text("DIG • Show floating pet") }
+                        ) { Text("DIG • Show floating pets") }
                         Button(
                             onClick = { stopService(Intent(this@MainActivity, PetPresenceService::class.java)) },
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                        ) { Text("DIG • Hide floating pet") }
+                        ) { Text("DIG • Hide floating pets") }
                         CodeGenRoute()
                     }
                 }
