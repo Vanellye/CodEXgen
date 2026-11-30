@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/lotus-godmagic-sim-bluetooth
+  pull_request:
+    branches:
+      - feature/lotus-standalone-4d-emoji-apk
   workflow_dispatch:
 
 permissions:
