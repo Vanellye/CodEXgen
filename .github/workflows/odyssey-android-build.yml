@@ -3,10 +3,10 @@ name: Odyssey Android build
 on:
   push:
     branches:
-      - ci/odyssey-build-harness
+      - ci/odyssey-build-harness-v2
   pull_request:
     branches:
-      - ci/odyssey-build-harness
+      - ci/odyssey-build-harness-v2
   workflow_dispatch:
 
 permissions:
