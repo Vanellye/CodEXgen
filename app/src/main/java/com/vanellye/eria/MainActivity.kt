@@ -51,6 +51,12 @@ class MainActivity : ComponentActivity() {
                                     },
                                     modifier = Modifier.padding(horizontal = 12.dp)
                                 ) { Text("Lotus • GOD & Magic Code") }
+                                Button(
+                                    onClick = {
+                                        startActivity(Intent(this@MainActivity, com.vanellye.eria.lotus.LotusBroadcastConsoleActivity::class.java))
+                                    },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                ) { Text("Lotus • GODmagic Broadcaster") }
                             }
                             Button(
                                 onClick = { showCodeGenerator = true },
