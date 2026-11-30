@@ -6,25 +6,64 @@ import android.bluetooth.le.AdvertiseData
 import android.bluetooth.le.AdvertiseSettings
 import android.bluetooth.le.BluetoothLeAdvertiser
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.ParcelUuid
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID
 import org.json.JSONObject
 import java.util.concurrent.Executors
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Cellular transport uses the handset's ordinary carrier data connection through Android's
  * network stack. It does not access SIM secrets, alter carrier provisioning, or control RF power.
  */
-class LotusCellularTransport {
+class LotusCellularTransport(private val context: Context) {
+    private val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     private val executor = Executors.newSingleThreadExecutor()
+
+    private val activeCallbacks = ThreadLocal<ConnectivityManager.NetworkCallback?>()
+
+    private fun acquireCellularNetwork(): Network {
+        val latch = CountDownLatch(1)
+        val result = AtomicReference<Network?>()
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                result.set(network)
+                latch.countDown()
+            }
+            override fun onUnavailable() { latch.countDown() }
+        }
+        val request = NetworkRequest.Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR)
+            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .build()
+        connectivity.requestNetwork(request, callback, 20_000)
+        activeCallbacks.set(callback)
+        check(latch.await(25, TimeUnit.SECONDS)) { "Timed out waiting for the SIM cellular network." }
+        return result.get() ?: run {
+            releaseCellularNetwork()
+            error("No usable SIM cellular data network is available.")
+        }
+    }
+
+    private fun releaseCellularNetwork() {
+        activeCallbacks.get()?.let { runCatching { connectivity.unregisterNetworkCallback(it) } }
+        activeCallbacks.remove()
+    }
 
     fun fetch(httpsEndpoint: String, callback: (Result<ByteArray>) -> Unit) {
         require(httpsEndpoint.startsWith("https://", ignoreCase = true)) { "Only HTTPS endpoints are permitted." }
         executor.execute {
             val result = runCatching {
-                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {
+                val network = acquireCellularNetwork()
+                val connection = (network.openConnection(URL(httpsEndpoint)) as HttpURLConnection).apply {
                     requestMethod = "GET"; connectTimeout = 15_000; readTimeout = 20_000
                     setRequestProperty("Accept", "application/json")
                     setRequestProperty("X-Lotus-Protocol", "LOTUS-GODMAGIC-1")
@@ -43,7 +82,7 @@ class LotusCellularTransport {
                         ivBase64 = obj.getString("iv")
                     )
                     GodMagicProtocol.open(envelope)
-                } finally { connection.disconnect() }
+                } finally { connection.disconnect(); releaseCellularNetwork() }
             }
             callback(result)
         }
@@ -109,6 +148,7 @@ class LotusCellularTransport {
                     status
                 } finally {
                     connection.disconnect()
+                    releaseCellularNetwork()
                 }
             }
             callback(result)
