@@ -136,7 +136,8 @@ class LotusCellularTransport(private val context: Context) {
         }
         executor.execute {
             val result = runCatching {
-                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {
+                val network = acquireCellularNetwork()
+                val connection = (network.openConnection(URL(httpsEndpoint)) as HttpURLConnection).apply {
                     requestMethod = "POST"
                     connectTimeout = 15_000
                     readTimeout = 20_000
