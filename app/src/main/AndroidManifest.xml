@@ -30,11 +30,11 @@
             android:exported="false" />
         <activity
             android:name=".lotus.LotusMagicStudioActivity"
-            android:label="Lotus • GOD &amp; Magic Code"
+            android:label="Odyssey • GOD &amp; Magic Code"
             android:exported="false" />
         <activity
             android:name=".lotus.LotusBroadcastConsoleActivity"
-            android:label="Lotus • GODmagic Broadcast"
+            android:label="Odyssey • GODmagic Broadcast"
             android:exported="false" />
         <service
             android:name=".orchid.OrchidSymbolImeService"
