@@ -21,7 +21,36 @@ import java.util.concurrent.Executors
 class LotusCellularTransport {
     private val executor = Executors.newSingleThreadExecutor()
 
-    fun fetch(httpsEndpoint: String, callback: (Result<ByteArray>) -> Unit) {\n        require(httpsEndpoint.startsWith("https://", ignoreCase = true)) { "Only HTTPS endpoints are permitted." }\n        executor.execute {\n            val result = runCatching {\n                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {\n                    requestMethod = "GET"; connectTimeout = 15_000; readTimeout = 20_000\n                    setRequestProperty("Accept", "application/json")\n                    setRequestProperty("X-Lotus-Protocol", "LOTUS-GODMAGIC-1")\n                }\n                try {\n                    val status = connection.responseCode\n                    if (status !in 200..299) error("HTTPS endpoint returned HTTP $status")\n                    val json = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }\n                    val obj = JSONObject(json)\n                    val envelope = GodMagicEnvelope(\n                        envelopeId = obj.getString("envelopeId"),\n                        createdAtEpochMs = obj.getLong("createdAtEpochMs"),\n                        atomCount = obj.getInt("atomCount"),\n                        sha256 = obj.getString("sha256"),\n                        encryptedPayloadBase64 = obj.getString("payload"),\n                        ivBase64 = obj.getString("iv")\n                    )\n                    GodMagicProtocol.open(envelope)\n                } finally { connection.disconnect() }\n            }\n            callback(result)\n        }\n    }\n\n    fun post(envelope: GodMagicEnvelope, httpsEndpoint: String, callback: (Result<Int>) -> Unit) {
+    fun fetch(httpsEndpoint: String, callback: (Result<ByteArray>) -> Unit) {
+        require(httpsEndpoint.startsWith("https://", ignoreCase = true)) { "Only HTTPS endpoints are permitted." }
+        executor.execute {
+            val result = runCatching {
+                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"; connectTimeout = 15_000; readTimeout = 20_000
+                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("X-Lotus-Protocol", "LOTUS-GODMAGIC-1")
+                }
+                try {
+                    val status = connection.responseCode
+                    if (status !in 200..299) error("HTTPS endpoint returned HTTP $status")
+                    val json = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    val obj = JSONObject(json)
+                    val envelope = GodMagicEnvelope(
+                        envelopeId = obj.getString("envelopeId"),
+                        createdAtEpochMs = obj.getLong("createdAtEpochMs"),
+                        atomCount = obj.getInt("atomCount"),
+                        sha256 = obj.getString("sha256"),
+                        encryptedPayloadBase64 = obj.getString("payload"),
+                        ivBase64 = obj.getString("iv")
+                    )
+                    GodMagicProtocol.open(envelope)
+                } finally { connection.disconnect() }
+            }
+            callback(result)
+        }
+    }
+
+    fun post(envelope: GodMagicEnvelope, httpsEndpoint: String, callback: (Result<Int>) -> Unit) {
         require(httpsEndpoint.startsWith("https://", ignoreCase = true)) {
             "Only HTTPS endpoints are permitted."
         }
