@@ -22,7 +22,7 @@ class LotusBroadcastConsoleActivity : Activity() {
     private lateinit var status: TextView
     private val cellular = LotusCellularTransport()
     private val beacon by lazy { LotusBluetoothBeacon(this) }
-    private var activeEnvelopeId: String? = null
+    private var preparedEnvelope: GodMagicEnvelope? = null
     private val permissionRequest = 7204
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,6 +59,10 @@ class LotusBroadcastConsoleActivity : Activity() {
             setOnClickListener { broadcast() }
         })
         root.addView(Button(this).apply {
+            text = "Receive from cellular endpoint"
+            setOnClickListener { receive() }
+        })
+        root.addView(Button(this).apply {
             text = "Stop BLE beacon"
             setOnClickListener {
                 beacon.stop()
@@ -78,19 +82,21 @@ class LotusBroadcastConsoleActivity : Activity() {
     private fun prepareEnvelope() {
         val text = payload.text?.toString().orEmpty()
         if (text.isBlank()) {
-            status.text = "Enter payload text first."
+            status.text = "Enter one or more lines first; each nonblank line becomes a source atom."
             return
         }
         runCatching {
-            val envelope = GodMagicProtocol.seal(listOf(GodMagicAtom("local-device", text)))
-            activeEnvelopeId = envelope.envelopeId
-            status.text = "Prepared envelope ${envelope.envelopeId}\nSHA-256: ${envelope.sha256}\nEncrypted locally with Android Keystore AES-256-GCM."
+            val atoms = text.lineSequence().filter { it.isNotBlank() }
+                .mapIndexed { index, line -> GodMagicAtom("local-device-$index", line) }.toList()
+            val envelope = GodMagicProtocol.seal(atoms)
+            preparedEnvelope = envelope
+            status.text = "Prepared ${atoms.size} source atoms in envelope ${envelope.envelopeId}\nSHA-256: ${envelope.sha256}\nEncrypted locally with Android Keystore AES-256-GCM."
         }.onFailure { status.text = "Preparation failed: ${it.message}" }
     }
 
     private fun broadcast() {
-        val envelopeId = activeEnvelopeId
-        if (envelopeId == null) {
+        val envelope = preparedEnvelope
+        if (envelope == null) {
             status.text = "Prepare an envelope before broadcasting."
             return
         }
@@ -98,13 +104,6 @@ class LotusBroadcastConsoleActivity : Activity() {
             requestBlePermissions()
             return
         }
-        val envelope = runCatching {
-            GodMagicProtocol.seal(listOf(GodMagicAtom("local-device", payload.text.toString())))
-        }.getOrElse {
-            status.text = "Encryption failed: ${it.message}"
-            return
-        }
-        activeEnvelopeId = envelope.envelopeId
         val url = endpoint.text?.toString().orEmpty().trim()
         if (url.isBlank()) {
             status.text = "Enter an HTTPS receiver endpoint to use cellular delivery."
@@ -120,6 +119,22 @@ class LotusBroadcastConsoleActivity : Activity() {
                         result.isSuccess -> "\nCellular HTTPS accepted: HTTP ${result.getOrThrow()}."
                         else -> "\nCellular HTTPS failed: ${result.exceptionOrNull()?.message}"
                     }
+                )
+            }
+        }
+    }
+
+    private fun receive() {
+        val url = endpoint.text?.toString().orEmpty().trim()
+        if (url.isBlank()) {
+            status.text = "Enter an HTTPS receiver endpoint first."
+            return
+        }
+        cellular.fetch(url) { result ->
+            runOnUiThread {
+                status.text = result.fold(
+                    onSuccess = { bytes -> "Cellular receive verified. Decrypted payload:\n" + bytes.toString(Charsets.UTF_8) },
+                    onFailure = { error -> "Cellular receive failed: ${error.message}" }
                 )
             }
         }
