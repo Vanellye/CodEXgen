@@ -7,7 +7,6 @@ import android.bluetooth.le.AdvertiseSettings
 import android.bluetooth.le.BluetoothLeAdvertiser
 import android.content.Context
 import android.os.ParcelUuid
-import android.util.Base64
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID
@@ -80,9 +79,8 @@ class LotusCellularTransport {
 }
 
 /**
- * BLE advertises only a compact, non-sensitive discovery beacon containing the envelope ID
- * fingerprint. Bulk encrypted payload delivery uses the HTTPS cellular transport; BLE is not
- * misrepresented as a high-throughput data pipe.
+ * BLE advertises a compact, non-sensitive service-discovery beacon. The encrypted payload
+ * and envelope fingerprint travel over HTTPS; BLE is not a high-throughput payload channel.
  */
 class LotusBluetoothBeacon(context: Context) {
     private val appContext = context.applicationContext
@@ -101,10 +99,6 @@ class LotusBluetoothBeacon(context: Context) {
             onStatus("This device does not support BLE advertising.")
             return false
         }
-        val fingerprint = Base64.encodeToString(
-            envelopeId.toByteArray(Charsets.UTF_8).take(8).toByteArray(),
-            Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
-        ).take(8)
         // A UUID-only beacon fits the BLE advertising packet budget. The encrypted
         // payload and envelope fingerprint travel over the HTTPS cellular channel.
         val data = AdvertiseData.Builder()
