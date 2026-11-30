@@ -21,7 +21,7 @@ class LotusBroadcastConsoleActivity : Activity() {
     private lateinit var payload: EditText
     private lateinit var recipients: EditText
     private lateinit var status: TextView
-    private val cellular = LotusCellularTransport()
+    private val cellular by lazy { LotusCellularTransport(this) }
     private val beacon by lazy { LotusBluetoothBeacon(this) }
     private var preparedEnvelope: GodMagicEnvelope? = null
     private val permissionRequest = 7204
