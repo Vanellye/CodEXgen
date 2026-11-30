@@ -1,0 +1,153 @@
+package com.vanellye.eria.lotus
+
+import android.Manifest
+import android.app.Activity
+import android.bluetooth.BluetoothAdapter
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+
+/** User-controlled Lotus cellular + BLE broadcast console. */
+class LotusBroadcastConsoleActivity : Activity() {
+    private lateinit var endpoint: EditText
+    private lateinit var payload: EditText
+    private lateinit var status: TextView
+    private val cellular = LotusCellularTransport()
+    private val beacon by lazy { LotusBluetoothBeacon(this) }
+    private var activeEnvelopeId: String? = null
+    private val permissionRequest = 7204
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(36, 28, 36, 36)
+        }
+        root.addView(TextView(this).apply {
+            text = "LOTUS GODmagic BROADCAST"
+            textSize = 22f
+        })
+        root.addView(TextView(this).apply {
+            text = "Many → One → Many · Cellular HTTPS + Bluetooth LE discovery"
+            textSize = 13f
+        })
+        endpoint = EditText(this).apply {
+            hint = "Your HTTPS receiver endpoint"
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_URI
+        }
+        root.addView(endpoint, match())
+        payload = EditText(this).apply {
+            hint = "Payload to converge and broadcast"
+            minLines = 4
+            gravity = android.view.Gravity.TOP
+        }
+        root.addView(payload, match())
+        root.addView(Button(this).apply {
+            text = "Prepare encrypted envelope"
+            setOnClickListener { prepareEnvelope() }
+        })
+        root.addView(Button(this).apply {
+            text = "Broadcast over cellular + BLE"
+            setOnClickListener { broadcast() }
+        })
+        root.addView(Button(this).apply {
+            text = "Stop BLE beacon"
+            setOnClickListener {
+                beacon.stop()
+                status.text = "BLE beacon stopped."
+            }
+        })
+        status = TextView(this).apply {
+            text = "Idle. No data is transmitted until you press Broadcast."
+            textSize = 14f
+            setPadding(0, 24, 0, 0)
+        }
+        root.addView(status)
+        val scroll = ScrollView(this).apply { addView(root) }
+        setContentView(scroll)
+    }
+
+    private fun prepareEnvelope() {
+        val text = payload.text?.toString().orEmpty()
+        if (text.isBlank()) {
+            status.text = "Enter payload text first."
+            return
+        }
+        runCatching {
+            val envelope = GodMagicProtocol.seal(listOf(GodMagicAtom("local-device", text)))
+            activeEnvelopeId = envelope.envelopeId
+            status.text = "Prepared envelope ${envelope.envelopeId}\nSHA-256: ${envelope.sha256}\nEncrypted locally with Android Keystore AES-256-GCM."
+        }.onFailure { status.text = "Preparation failed: ${it.message}" }
+    }
+
+    private fun broadcast() {
+        val envelopeId = activeEnvelopeId
+        if (envelopeId == null) {
+            status.text = "Prepare an envelope before broadcasting."
+            return
+        }
+        if (!hasBlePermissions()) {
+            requestBlePermissions()
+            return
+        }
+        val envelope = runCatching {
+            GodMagicProtocol.seal(listOf(GodMagicAtom("local-device", payload.text.toString())))
+        }.getOrElse {
+            status.text = "Encryption failed: ${it.message}"
+            return
+        }
+        activeEnvelopeId = envelope.envelopeId
+        val url = endpoint.text?.toString().orEmpty().trim()
+        if (url.isBlank()) {
+            status.text = "Enter an HTTPS receiver endpoint to use cellular delivery."
+            return
+        }
+        runCatching {
+            beacon.start(envelope.envelopeId) { message -> runOnUiThread { status.append("\n$message") } }
+        }.onFailure { status.append("\nBLE: ${it.message}") }
+        cellular.post(envelope, url) { result ->
+            runOnUiThread {
+                status.append(
+                    when {
+                        result.isSuccess -> "\nCellular HTTPS accepted: HTTP ${result.getOrThrow()}."
+                        else -> "\nCellular HTTPS failed: ${result.exceptionOrNull()?.message}"
+                    }
+                )
+            }
+        }
+    }
+
+    private fun hasBlePermissions(): Boolean {
+        if (Build.VERSION.SDK_INT < 31) return true
+        return listOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT)
+            .all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
+    }
+
+    private fun requestBlePermissions() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT),
+                permissionRequest
+            )
+        }
+    }
+
+    override fun onDestroy() {
+        beacon.stop()
+        super.onDestroy()
+    }
+
+    private fun match() = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+    ).apply { bottomMargin = 16 }
+}
