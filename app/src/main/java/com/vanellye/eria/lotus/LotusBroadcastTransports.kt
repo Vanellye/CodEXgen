@@ -75,10 +75,11 @@ class LotusBluetoothBeacon(context: Context) {
             envelopeId.toByteArray(Charsets.UTF_8).take(8).toByteArray(),
             Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
         ).take(8)
+        // A UUID-only beacon fits the BLE advertising packet budget. The encrypted
+        // payload and envelope fingerprint travel over the HTTPS cellular channel.
         val data = AdvertiseData.Builder()
             .setIncludeDeviceName(false)
             .addServiceUuid(serviceUuid)
-            .addServiceData(serviceUuid, fingerprint.toByteArray(Charsets.US_ASCII))
             .build()
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_POWER)
