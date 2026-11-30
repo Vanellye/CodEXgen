@@ -46,7 +46,10 @@ class LotusCellularTransport(private val context: Context) {
             .build()
         connectivity.requestNetwork(request, callback, 20_000)
         activeCallbacks.set(callback)
-        check(latch.await(25, TimeUnit.SECONDS)) { "Timed out waiting for the SIM cellular network." }
+        if (!latch.await(25, TimeUnit.SECONDS)) {
+            releaseCellularNetwork()
+            error("Timed out waiting for the SIM cellular network.")
+        }
         return result.get() ?: run {
             releaseCellularNetwork()
             error("No usable SIM cellular data network is available.")
@@ -106,7 +109,8 @@ class LotusCellularTransport(private val context: Context) {
                     .put("direction", "ONE_TO_MANY")
                     .put("recipientIds", org.json.JSONArray(recipientIds.distinct()))
                     .put("envelope", envelope.toJson())
-                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {
+                val network = acquireCellularNetwork()
+                val connection = (network.openConnection(URL(httpsEndpoint)) as HttpURLConnection).apply {
                     requestMethod = "POST"
                     connectTimeout = 15_000
                     readTimeout = 20_000
@@ -120,7 +124,7 @@ class LotusCellularTransport(private val context: Context) {
                     val status = connection.responseCode
                     if (status !in 200..299) error("HTTPS endpoint returned HTTP $status")
                     status
-                } finally { connection.disconnect() }
+                } finally { connection.disconnect(); releaseCellularNetwork() }
             }
             callback(result)
         }
