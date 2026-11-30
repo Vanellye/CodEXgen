@@ -44,7 +44,7 @@ class LotusCellularTransport(private val context: Context) {
             .addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR)
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .build()
-        connectivity.requestNetwork(request, callback, 20_000)
+        connectivity.requestNetwork(request, callback)
         activeCallbacks.set(callback)
         if (!latch.await(25, TimeUnit.SECONDS)) {
             releaseCellularNetwork()
