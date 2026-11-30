@@ -16,7 +16,6 @@ android {
         versionName = "1.5.0"
     }
 
-
     flavorDimensions += "edition"
     productFlavors {
         create("orchid") {
@@ -68,6 +67,7 @@ dependencies {
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
+    implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material:material")
