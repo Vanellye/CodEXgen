@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat
 class LotusBroadcastConsoleActivity : Activity() {
     private lateinit var endpoint: EditText
     private lateinit var payload: EditText
+    private lateinit var recipients: EditText
     private lateinit var status: TextView
     private val cellular = LotusCellularTransport()
     private val beacon by lazy { LotusBluetoothBeacon(this) }
@@ -32,11 +33,11 @@ class LotusBroadcastConsoleActivity : Activity() {
             setPadding(36, 28, 36, 36)
         }
         root.addView(TextView(this).apply {
-            text = "LOTUS GODmagic BROADCAST"
+            text = "ODYSSEY GODmagic BROADCAST"
             textSize = 22f
         })
         root.addView(TextView(this).apply {
-            text = "Many → One → Many · Cellular HTTPS + Bluetooth LE discovery"
+            text = "Many → One → Many · Carrier HTTPS + Bluetooth LE discovery"
             textSize = 13f
         })
         endpoint = EditText(this).apply {
@@ -50,6 +51,11 @@ class LotusBroadcastConsoleActivity : Activity() {
             gravity = android.view.Gravity.TOP
         }
         root.addView(payload, match())
+        recipients = EditText(this).apply {
+            hint = "Recipient IDs, comma-separated (optional)"
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+        }
+        root.addView(recipients, match())
         root.addView(Button(this).apply {
             text = "Prepare encrypted envelope"
             setOnClickListener { prepareEnvelope() }
@@ -112,11 +118,13 @@ class LotusBroadcastConsoleActivity : Activity() {
         runCatching {
             beacon.start(envelope.envelopeId) { message -> runOnUiThread { status.append("\n$message") } }
         }.onFailure { status.append("\nBLE: ${it.message}") }
-        cellular.post(envelope, url) { result ->
+        val recipientIds = recipients.text?.toString().orEmpty()
+            .split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        cellular.postToRecipients(envelope, url, recipientIds) { result ->
             runOnUiThread {
                 status.append(
                     when {
-                        result.isSuccess -> "\nCellular HTTPS accepted: HTTP ${result.getOrThrow()}."
+                        result.isSuccess -> "\nCarrier HTTPS accepted: HTTP ${result.getOrThrow()}."
                         else -> "\nCellular HTTPS failed: ${result.exceptionOrNull()?.message}"
                     }
                 )
