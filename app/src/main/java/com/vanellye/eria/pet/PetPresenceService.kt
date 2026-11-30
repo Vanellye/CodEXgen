@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -16,7 +17,6 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.content.pm.ServiceInfo
 
 class PetPresenceService : Service() {
     private var petView: View? = null
@@ -45,7 +45,9 @@ class PetPresenceService : Service() {
     }
 
     private fun showPetOverlay() {
-        val pet = PetRegistry.all(this).firstOrNull() ?: return
+        val pets = PetRegistry.all(this)
+        if (pets.isEmpty()) return
+
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(18, 14, 18, 14)
@@ -56,20 +58,26 @@ class PetPresenceService : Service() {
             }
         }
         val title = TextView(this).apply {
-            text = "✦ ${pet.name}  ·  DIG"
+            text = "✦ DIG · ${pets.size} companion${if (pets.size == 1) "" else "s"}"
             textSize = 16f
             setTextColor(0xFFFFE7A6.toInt())
+            setPadding(2, 4, 2, 10)
         }
         val details = TextView(this).apply {
-            text = "${pet.species}\n${pet.firstDream}"
+            text = pets.joinToString("\n\n") { pet ->
+                "✧ ${pet.name} — ${pet.species}\n${pet.firstDream}"
+            }
             textSize = 12f
             setTextColor(0xFFE8E3FF.toInt())
             visibility = View.GONE
         }
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val explore = Button(this).apply {
-            text = "Dream"
-            setOnClickListener { details.visibility = if (details.visibility == View.VISIBLE) View.GONE else View.VISIBLE }
+            text = "Show pets"
+            setOnClickListener {
+                details.visibility = if (details.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+                text = if (details.visibility == View.VISIBLE) "Hide pets" else "Show pets"
+            }
         }
         val close = Button(this).apply {
             text = "×"
@@ -84,8 +92,7 @@ class PetPresenceService : Service() {
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
-            if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-            else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE,
+            overlayWindowType(),
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
@@ -94,7 +101,7 @@ class PetPresenceService : Service() {
             y = 140
         }
 
-        panel.setOnTouchListener(object : View.OnTouchListener {
+        title.setOnTouchListener(object : View.OnTouchListener {
             private var startX = 0
             private var startY = 0
             private var touchX = 0f
@@ -114,6 +121,7 @@ class PetPresenceService : Service() {
                         windowManager.updateViewLayout(panel, params)
                         return true
                     }
+                    MotionEvent.ACTION_UP -> return true
                 }
                 return false
             }
@@ -121,6 +129,11 @@ class PetPresenceService : Service() {
         windowManager.addView(panel, params)
         petView = panel
     }
+
+    @Suppress("DEPRECATION")
+    private fun overlayWindowType(): Int =
+        if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        else WindowManager.LayoutParams.TYPE_PHONE
 
     override fun onDestroy() {
         petView?.let { runCatching { windowManager.removeView(it) } }
