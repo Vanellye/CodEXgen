@@ -49,6 +49,44 @@ class LotusCellularTransport {
         }
     }
 
+    /** Sends one encrypted envelope plus a recipient routing manifest to a fan-out endpoint. */
+    fun postToRecipients(
+        envelope: GodMagicEnvelope,
+        httpsEndpoint: String,
+        recipientIds: List<String>,
+        callback: (Result<Int>) -> Unit
+    ) {
+        require(httpsEndpoint.startsWith("https://", ignoreCase = true)) {
+            "Only HTTPS endpoints are permitted."
+        }
+        require(recipientIds.all { it.isNotBlank() }) { "Recipient IDs cannot be blank." }
+        executor.execute {
+            val result = runCatching {
+                val body = JSONObject()
+                    .put("protocol", "LOTUS-GODMAGIC-1")
+                    .put("direction", "ONE_TO_MANY")
+                    .put("recipientIds", org.json.JSONArray(recipientIds.distinct()))
+                    .put("envelope", envelope.toJson())
+                val connection = (URL(httpsEndpoint).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    connectTimeout = 15_000
+                    readTimeout = 20_000
+                    doOutput = true
+                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("X-Lotus-Protocol", "LOTUS-GODMAGIC-1")
+                }
+                try {
+                    connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+                    val status = connection.responseCode
+                    if (status !in 200..299) error("HTTPS endpoint returned HTTP $status")
+                    status
+                } finally { connection.disconnect() }
+            }
+            callback(result)
+        }
+    }
+
     fun post(envelope: GodMagicEnvelope, httpsEndpoint: String, callback: (Result<Int>) -> Unit) {
         require(httpsEndpoint.startsWith("https://", ignoreCase = true)) {
             "Only HTTPS endpoints are permitted."
