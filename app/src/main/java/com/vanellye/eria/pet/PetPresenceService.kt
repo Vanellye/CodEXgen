@@ -34,11 +34,11 @@ class PetPresenceService : Service() {
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun buildNotification(): Notification {
         val builder = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(this, CHANNEL_ID)
         } else {
-            @Suppress("DEPRECATION")
             Notification.Builder(this).setPriority(Notification.PRIORITY_LOW)
         }
         return builder
