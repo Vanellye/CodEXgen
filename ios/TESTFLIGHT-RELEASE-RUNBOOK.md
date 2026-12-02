@@ -13,7 +13,7 @@
 ## Work rounds
 1. Foundation — SwiftUI ERIA container and ORCHID custom keyboard extension.
 2. Tester experience — in-app keyboard installation guide, symbol preview, and privacy disclosure.
-3. Source validation — parse Swift, validate invitation evidence tool, generate Xcode project, and build both simulator targets.
+3. Source validation — parse Swift, validate invitation evidence tool, generate Xcode project, and build ERIA, ORCHID, and LOTUS simulator targets.
 4. Distribution archive — sign with Apple Developer team, export App Store Connect IPA, verify app/extension metadata, and calculate SHA-256.
 5. Artifact preservation — upload signed IPA and checksum as a GitHub Actions artifact.
 6. TestFlight — upload using protected App Store Connect API credentials and verify Apple's processing state.
