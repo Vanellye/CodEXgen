@@ -1,41 +1,48 @@
 # ERIA iOS / TestFlight release runbook
 
+## Current candidate
+- ERIA SwiftUI host with Home, ORCHID setup, and Privacy tabs.
+- ORCHID custom keyboard extension with local symbol insertion and Full Access disabled.
+- iOS deployment target: 16.0.
+- App bundle ID: `com.vanellye.eria.ios`.
+- Keyboard bundle ID: `com.vanellye.eria.ios.orchid-keyboard`.
+- Version: `1.0`; TestFlight build number is set from the GitHub Actions run number.
+
 ## Work rounds
 1. Foundation — SwiftUI ERIA container and ORCHID custom keyboard extension.
-2. Simulator validation — generate the Xcode project with XcodeGen and build both targets without signing.
-3. Device validation — install on a physical iPhone, enable the keyboard, verify symbol insertion, keyboard switching, rotation, and accessibility.
-4. Release identity — confirm the final bundle identifier, App Store Connect app record, privacy disclosures, icons, screenshots, age rating, and export compliance.
-5. Signing — configure Apple Distribution certificate and App Store provisioning profiles in protected CI secrets; never commit certificates, profiles, or API keys.
-6. TestFlight — archive, export an IPA, upload using an App Store Connect API key, wait for Apple processing, then assign internal testers.
+2. Tester experience — in-app keyboard installation guide, symbol preview, and privacy disclosure.
+3. Simulator validation — generate the Xcode project with XcodeGen and build both targets without signing.
+4. Distribution archive — sign with the Apple Developer team, export an App Store Connect IPA, verify bundle metadata, and calculate SHA-256.
+5. Artifact preservation — upload the signed IPA and checksum as a GitHub Actions artifact with 14-day retention.
+6. TestFlight — upload using an App Store Connect API key, wait for Apple processing, then assign internal testers.
+7. Device validation — install on a physical iPhone; test symbol insertion, keyboard switching, rotation, accessibility, and expected restrictions in secure fields.
 
-## Current implementation boundary
-The initial ORCHID extension inserts a small local symbol set. It requests no Full Access and contains no network or keystroke collection code. The current SwiftUI host is a minimal shell, not a feature-complete ERIA port.
+## Privacy boundary
+The ORCHID extension requests no Full Access and the current extension contains no network or keystroke collection code. The host app's privacy screen describes this implementation boundary. Reassess disclosures if future versions add networking, analytics, storage, or other data handling.
 
 ## Secure CI prerequisites
-- IOS_TEAM_ID
-- Distribution signing certificate and password, stored as protected secrets or supplied by a dedicated signing service
-- App Store Connect API key ID, issuer ID, and private key, stored as protected secrets
-- An App Store Connect app record whose bundle ID matches com.vanellye.eria.ios
+Configure these protected secrets in the GitHub Actions environment named `testflight-release`:
+- `IOS_TEAM_ID`
+- `APP_STORE_CONNECT_API_KEY_ID`
+- `APP_STORE_CONNECT_ISSUER_ID`
+- `APP_STORE_CONNECT_API_PRIVATE_KEY`
 
-Do not paste secrets into chat or commit them to the repository. The bundle identifier is a proposed initial identifier and must be confirmed in the Apple Developer account before provisioning.
+The Apple Developer team must have access to both bundle identifiers and the App Store Connect app record for `com.vanellye.eria.ios`. Confirm the identifiers are available before signing. Never paste secrets into chat or commit certificates, profiles, or API keys.
 
 ## Dispatching the guarded upload
-1. In GitHub repository settings, create the Actions environment named testflight-release.
-2. Add the four protected environment secrets listed above.
-3. Confirm the Apple Developer team has access to the app identifier and both bundle identifiers:
-   - com.vanellye.eria.ios
-   - com.vanellye.eria.ios.orchid-keyboard
-4. Confirm an App Store Connect app record exists for com.vanellye.eria.ios.
-5. Run the ERIA TestFlight upload workflow manually and set confirm_upload to true only after reviewing the candidate.
-6. Verify the uploaded build in App Store Connect after Apple processing; upload acceptance alone does not mean testers can install it.
-
-The upload workflow is deliberately manual and approval-gated. It archives with automatic signing, exports an App Store IPA, then uploads using Fastlane and the App Store Connect API key. If the secrets, identifiers, or Apple account permissions are missing, it stops rather than bypassing signing.
+1. Open the ERIA TestFlight upload workflow in GitHub Actions.
+2. Select branch `feature/ios-testflight-admin-eria`.
+3. Set `confirm_upload` to `true` only after reviewing and approving the candidate.
+4. The workflow archives, exports an IPA, verifies its presence and bundle metadata, calculates SHA-256, preserves the IPA and checksum as a 14-day Actions artifact, then uploads it to TestFlight.
+5. Verify the upload in App Store Connect and wait for Apple processing. Upload acceptance alone does not mean testers can install it.
+6. Add the intended Apple ID as an internal tester, accept the invitation, and install through Apple's TestFlight app.
 
 ## Release gates
 - Simulator build and unit/UI tests pass.
-- Physical-device keyboard extension test passes.
-- Signing identity and provisioning profile match the app and extension identifiers.
-- Privacy, export compliance, metadata, and human release approval are complete.
+- Signing identity and provisioning match the app and keyboard extension identifiers.
+- App Store Connect app record and Apple team permissions are confirmed.
+- Privacy, export compliance, metadata, icon, screenshots, age rating, and human release approval are complete.
+- Signed IPA artifact and checksum are available.
 - Upload success and Apple processing are independently verified before claiming TestFlight availability.
 
-No upload is triggered by this runbook.
+The upload workflow is manual and approval-gated. No upload is triggered by this runbook.
