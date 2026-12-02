@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * Cellular transport uses the handset's ordinary carrier data connection through Android's
+ * Odyssey cellular transport uses the handset's ordinary carrier data connection through Android's
  * network stack. It does not access SIM secrets, alter carrier provisioning, or control RF power.
  */
 class OdysseyCellularTransport(private val context: Context) {
@@ -69,7 +69,7 @@ class OdysseyCellularTransport(private val context: Context) {
                 val connection = (network.openConnection(URL(httpsEndpoint)) as HttpURLConnection).apply {
                     requestMethod = "GET"; connectTimeout = 15_000; readTimeout = 20_000
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("X-Lotus-Protocol", "ODYSSEY-GODMAGIC-1")
+                    setRequestProperty("X-Odyssey-Protocol", "ODYSSEY-GODMAGIC-1")
                 }
                 try {
                     val status = connection.responseCode
@@ -117,7 +117,7 @@ class OdysseyCellularTransport(private val context: Context) {
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("X-Lotus-Protocol", "ODYSSEY-GODMAGIC-1")
+                    setRequestProperty("X-Odyssey-Protocol", "ODYSSEY-GODMAGIC-1")
                 }
                 try {
                     connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
@@ -144,7 +144,7 @@ class OdysseyCellularTransport(private val context: Context) {
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("X-Lotus-Protocol", "ODYSSEY-GODMAGIC-1")
+                    setRequestProperty("X-Odyssey-Protocol", "ODYSSEY-GODMAGIC-1")
                 }
                 try {
                     connection.outputStream.use { it.write(envelope.toJson().toString().toByteArray(Charsets.UTF_8)) }
@@ -166,7 +166,6 @@ class OdysseyCellularTransport(private val context: Context) {
  * and envelope fingerprint travel over HTTPS; BLE is not a high-throughput payload channel.
  */
 class OdysseyBluetoothBeacon(context: Context) {
-    private val appContext = context.applicationContext
     private val serviceUuid = ParcelUuid(UUID.fromString("9f7a1001-7c6d-4e31-9c41-4c4f54555331"))
     private var advertiser: BluetoothLeAdvertiser? = null
     private var callback: AdvertiseCallback? = null
