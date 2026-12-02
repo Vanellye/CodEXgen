@@ -36,11 +36,23 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO build
-      - name: Upload unsigned simulator app artifact
+      - name: Build LOTUS for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/ERIA.xcodeproj \\
+            -scheme LOTUS \\
+            -sdk iphonesimulator \\
+            -configuration Debug \\
+            -destination 'generic/platform=iOS Simulator' \\
+            -derivedDataPath build/DerivedData \\
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Upload unsigned simulator app artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ERIA-iOS-Simulator
-          path: build/DerivedData/Build/Products/Debug-iphonesimulator/ERIA.app
+          name: ERIA-ORCHID-LOTUS-iOS-Simulator
+          path: |
+            build/DerivedData/Build/Products/Debug-iphonesimulator/ERIA.app
+            build/DerivedData/Build/Products/Debug-iphonesimulator/LOTUS.app
           if-no-files-found: error
           retention-days: 30
       - name: Record Xcode version
