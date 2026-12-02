@@ -16,7 +16,8 @@ class TransientStreamAnalyzerTest {
         assertEquals(listOf(10L, 11L, 12L), result.orderedPoints.map { it.eventIndex })
         assertEquals(2, result.windows.size)
         assertEquals(1.0, result.windows.first().slopePerSecond!!, 1e-9)
-        assertEquals(2.0, result.windows.last().netChange, 1e-9)
+        assertEquals(4.0, result.windows.last().mean, 1e-9)
+        assertEquals(0.0, result.windows.last().netChange, 1e-9)
         assertEquals(EvidenceClass.DERIVED, result.evidenceClass)
     }
 
