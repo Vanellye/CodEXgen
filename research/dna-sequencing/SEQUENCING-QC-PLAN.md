@@ -92,7 +92,7 @@ This is an evidence-validation boundary, not a process launcher. It does not cal
 - [ ] Alignment process runner and pinned tool selection.
 - [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
 - [ ] Independently verified reference selection for a specific dataset.
-- [ ] Alignment execution, BAM/CRAM binary QC/index/coverage validation, and independent VCF semantic/reference validation.
+- [ ] Alignment execution and BAM/CRAM binary decoding/index/coverage validation.\n- [ ] Independent VCF allele/reference normalization, depth/quality filters, annotation and caller-provenance validation.
 
 The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
 
