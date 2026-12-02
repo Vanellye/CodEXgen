@@ -80,11 +80,15 @@ class OdysseyBroadcastConsoleActivity : Activity() {
             setOnClickListener { prepareOneToMany() }
         })
         root.addView(Button(this).apply {
-            text = "Transmit prepared envelope over SIM"
+            text = "Run next alternating SIM step (send ↔ receive)"
+            setOnClickListener { runNextPipelineStep() }
+        })
+        root.addView(Button(this).apply {
+            text = "Transmit prepared envelope over SIM (manual step)"
             setOnClickListener { transmit() }
         })
         root.addView(Button(this).apply {
-            text = "Receive and verify from SIM endpoint"
+            text = "Receive and verify from SIM endpoint (manual step)"
             setOnClickListener { receive() }
         })
         root.addView(Button(this).apply {
