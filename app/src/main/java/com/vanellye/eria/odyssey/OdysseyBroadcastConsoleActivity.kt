@@ -155,6 +155,12 @@ class OdysseyBroadcastConsoleActivity : Activity() {
             OdysseyDirection.INBOUND -> receive()
         }
     }
+
+    private fun transmit() {
+        runCatching { pipeline.requireNext(OdysseyDirection.OUTBOUND) }.onFailure {
+            status.text = it.message ?: "Pipeline direction mismatch."
+            return
+        }
         val plan = preparedPlan
         if (plan == null) {
             status.text = "Populate many-to-one before transmitting."
