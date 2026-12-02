@@ -30,6 +30,18 @@ class TransientStreamAnalyzerTest {
         assertNull(result.windows.single().slopePerSecond)
     }
 
+    @Test fun mixedSourceEvidenceRemainsExplicitWhileOutputIsDerived() {
+        val result = TransientStreamAnalyzer.analyze(
+            listOf(
+                point(1, 0, 1.0),
+                point(2, 1_000_000_000, 2.0).copy(evidenceClass = EvidenceClass.SIMULATED)
+            ),
+            windowSize = 2
+        )
+        assertEquals(EvidenceClass.DERIVED, result.evidenceClass)
+        assertEquals(setOf(EvidenceClass.MEASURED, EvidenceClass.SIMULATED), result.sourceEvidenceClasses.toSet())
+    }
+
     @Test fun rejectsMixedUnits() {
         try {
             TransientStreamAnalyzer.analyze(listOf(point(1, 0, 1.0), point(2, 1, 2.0, "GHz")), 2)
