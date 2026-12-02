@@ -2,7 +2,9 @@
 
 ## Current candidate
 - ERIA SwiftUI host with Home, ORCHID setup, and Privacy tabs.
-- ORCHID custom keyboard extension with local symbol insertion and Full Access disabled.\n- LOTUS standalone emoji garden app with category browsing, search, favorites, copy, and share.\n- Proposed LOTUS bundle ID: `com.vanellye.lotus.ios` (must be registered and verified separately in Apple Developer / App Store Connect).
+- ORCHID custom keyboard extension with local symbol insertion and Full Access disabled.
+- LOTUS standalone emoji garden app with category browsing, search, favorites, copy, and share.
+- Proposed LOTUS bundle ID: `com.vanellye.lotus.ios` (must be registered and verified separately in Apple Developer / App Store Connect).
 - iOS deployment target: 16.0.
 - App bundle ID: `com.vanellye.eria.ios`.
 - Keyboard extension bundle ID: `com.vanellye.eria.ios.orchid-keyboard`.
