@@ -43,6 +43,22 @@ class TransientStreamAnalyzerTest {
         assertEquals(setOf(EvidenceClass.MEASURED, EvidenceClass.SIMULATED), result.sourceEvidenceClasses.toSet())
     }
 
+    @Test fun computesSlopeAcrossLongTimestampRangeWithoutOverflow() {
+        val result = TransientStreamAnalyzer.analyze(
+            listOf(point(1, Long.MIN_VALUE, 1.0), point(2, Long.MAX_VALUE, 3.0)),
+            windowSize = 2
+        )
+        assertNotNull(result.windows.single().slopePerSecond)
+        assertTrue(result.windows.single().slopePerSecond!! > 0.0)
+    }
+
+    @Test fun rejectsEmptyStream() {
+        try {
+            TransientStreamAnalyzer.analyze(emptyList(), 2)
+            fail("Expected empty stream rejection")
+        } catch (_: StreamValidationException) { }
+    }
+
     @Test fun rejectsMixedUnits() {
         try {
             TransientStreamAnalyzer.analyze(listOf(point(1, 0, 1.0), point(2, 1, 2.0, "GHz")), 2)
