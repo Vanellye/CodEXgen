@@ -8,6 +8,7 @@ on:
       - "app/src/main/java/com/vanellye/eria/research/**"
       - "app/src/test/java/com/vanellye/eria/research/**"
       - "research/dna-transient/**"
+      - "research/dna-sequencing/**"
       - "tools/dig/**"
       - ".github/workflows/eria-transient-stream.yml"
       - "app/build.gradle.kts"
