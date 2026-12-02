@@ -13,10 +13,10 @@ class VcfQcTest {
     private val valid = """##fileformat=VCFv4.3
 ##contig=<ID=chr1,length=1000>
 ##contig=<ID=chr2,length=2000>
-#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\tS2
-chr1\t10\t.\tA\tG\t40\tPASS\t.\tGT:DP\t0/1:20\t./.:0
-chr2\t200\trs1\tC\tT\t.\tq10\t.\tGT:DP\t1|1:8\t0/0:12
-"""
+#CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO\\tFORMAT\\tS1\\tS2
+chr1\\t10\\t.\\tA\\tG\\t40\\tPASS\\t.\\tGT:DP\\t0/1:20\\t./.:0
+chr2\\t200\\trs1\\tC\\tT\\t.\\tq10\\t.\\tGT:DP\\t1|1:8\\t0/0:12
+""".replace("\\\\t", "\\t")
 
     @Test
     fun summarizesRecordsFiltersAndGenotypeMissingness() {
@@ -45,7 +45,9 @@ chr2\t200\trs1\tC\tT\t.\tq10\t.\tGT:DP\t1|1:8\t0/0:12
 
     @Test
     fun rejectsMissingHeaderUndeclaredContigAndOutOfBoundsPosition() {
-        assertThrows(VcfValidationException::class.java) { parse("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t1\t.\tA\tC\t.\tPASS\t.\n") }
+        assertThrows(VcfValidationException::class.java) {
+            parse("#CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO\\nchr1\\t1\\t.\\tA\\tC\\t.\\tPASS\\t.\\n")
+        }
         assertThrows(VcfValidationException::class.java) {
             parse(valid.replace("chr1\\t10", "chr3\\t10"))
         }
@@ -71,9 +73,9 @@ chr2\t200\trs1\tC\tT\t.\tq10\t.\tGT:DP\t1|1:8\t0/0:12
     fun handlesRecordsWithoutSampleColumns() {
         val text = """##fileformat=VCFv4.2
 ##contig=<ID=ctg,length=20>
-#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO
-ctg\t3\t.\tA\tC\t10\t.\t.
-"""
+#CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO
+ctg\\t3\\t.\\tA\\tC\\t10\\t.\\t.
+""".replace("\\\\t", "\\t")
         val result = parse(text)
         assertEquals(emptyList<String>(), result.samples)
         assertEquals(0L, result.genotypeCalls)
