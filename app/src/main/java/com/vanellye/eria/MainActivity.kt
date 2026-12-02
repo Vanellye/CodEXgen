@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
                             Button(
                                 onClick = { showCodeGenerator = false },
                                 modifier = Modifier.padding(12.dp)
-                            ) { Text("Back to ERIA tools") }
+                            ) { Text("Back to Odyssey tools") }
                             CodeGenRoute(modifier = Modifier.weight(1f))
                         } else {
                             Button(
@@ -44,13 +44,27 @@ class MainActivity : ComponentActivity() {
                                 },
                                 modifier = Modifier.padding(12.dp)
                             ) { Text("ORCHID • Private Symbols & Keyboard") }
+                            if (packageName == "com.vanellye.odyssey") {
+                                Button(
+                                    onClick = {
+                                        startActivity(Intent(this@MainActivity, com.vanellye.eria.odyssey.OdysseyBroadcastConsoleActivity::class.java))
+                                    },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                ) { Text("Odyssey • SIM Broadcaster") }
+                            }
                             if (packageName == "com.vanellye.lotus") {
                                 Button(
                                     onClick = {
                                         startActivity(Intent(this@MainActivity, com.vanellye.eria.lotus.LotusMagicStudioActivity::class.java))
                                     },
                                     modifier = Modifier.padding(horizontal = 12.dp)
-                                ) { Text("Lotus • GOD & Magic Code") }
+                                ) { Text("Odyssey • GOD & Magic Code") }
+                                Button(
+                                    onClick = {
+                                        startActivity(Intent(this@MainActivity, com.vanellye.eria.lotus.LotusBroadcastConsoleActivity::class.java))
+                                    },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                ) { Text("Odyssey • GODmagic Broadcaster") }
                             }
                             Button(
                                 onClick = { showCodeGenerator = true },
