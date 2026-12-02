@@ -15,7 +15,7 @@ import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
-/** User-controlled Lotus cellular + BLE broadcast console. */
+/** User-controlled Odyssey SIM cellular + BLE broadcast console. */
 class OdysseyBroadcastConsoleActivity : Activity() {
     private lateinit var endpoint: EditText
     private lateinit var payload: EditText
