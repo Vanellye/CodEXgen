@@ -1,5 +1,6 @@
 import http from "node:http";
 import crypto from "node:crypto";
+import { pathToFileURL } from "node:url";
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 64 * 1024;
@@ -138,7 +139,9 @@ export function createServer() {
   });
 }
 
-if (process.env.NODE_ENV !== "test") {
+// Importing this module for tests or embedding must never start a listener.
+// Start the HTTP service only when this file is the process entry point.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = createServer();
   server.listen(PORT, "0.0.0.0", () => console.log("DIG transient gateway listening on :" + PORT));
 }
