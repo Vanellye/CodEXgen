@@ -9,6 +9,7 @@ on:
         default: false
 permissions:
   contents: read
+  actions: read
 jobs:
   upload:
     if: inputs.confirm_upload == true
@@ -98,6 +99,22 @@ jobs:
             -exportPath "$RUNNER_TEMP/export" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -allowProvisioningUpdates
+      - name: Verify IPA and calculate checksum
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/export/ERIA.ipa"
+          /usr/bin/shasum -a 256 "$RUNNER_TEMP/export/ERIA.ipa" | tee "$RUNNER_TEMP/export/ERIA.ipa.sha256"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$RUNNER_TEMP/ERIA.xcarchive/Products/Applications/ERIA.app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$RUNNER_TEMP/ERIA.xcarchive/Products/Applications/ERIA.app/Info.plist"
+      - name: Preserve signed IPA as a downloadable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ERIA-TestFlight-IPA
+          path: |
+            ${{ runner.temp }}/export/ERIA.ipa
+            ${{ runner.temp }}/export/ERIA.ipa.sha256
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload build to TestFlight
         run: |
           fastlane pilot upload \
