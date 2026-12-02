@@ -19,6 +19,18 @@ The initial ORCHID extension inserts a small local symbol set. It requests no Fu
 
 Do not paste secrets into chat or commit them to the repository. The bundle identifier is a proposed initial identifier and must be confirmed in the Apple Developer account before provisioning.
 
+## Dispatching the guarded upload
+1. In GitHub repository settings, create the Actions environment named testflight-release.
+2. Add the four protected environment secrets listed above.
+3. Confirm the Apple Developer team has access to the app identifier and both bundle identifiers:
+   - com.vanellye.eria.ios
+   - com.vanellye.eria.ios.orchid-keyboard
+4. Confirm an App Store Connect app record exists for com.vanellye.eria.ios.
+5. Run the ERIA TestFlight upload workflow manually and set confirm_upload to true only after reviewing the candidate.
+6. Verify the uploaded build in App Store Connect after Apple processing; upload acceptance alone does not mean testers can install it.
+
+The upload workflow is deliberately manual and approval-gated. It archives with automatic signing, exports an App Store IPA, then uploads using Fastlane and the App Store Connect API key. If the secrets, identifiers, or Apple account permissions are missing, it stops rather than bypassing signing.
+
 ## Release gates
 - Simulator build and unit/UI tests pass.
 - Physical-device keyboard extension test passes.
