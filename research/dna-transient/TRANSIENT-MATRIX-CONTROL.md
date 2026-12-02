@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin stream and paired-asymmetry analyzers committed; 13 JUnit test methods are covered by successful Gradle/Android CI. Official RCSB coordinates and wwPDB validation reports for three reference entries were retrieved, checksum-verified, and retained as workflow artifacts. Latest full verification: workflow run `46813826118` on commit `9c7766954df28db05a15a37864d5bc389cd8a9c7` — all three jobs passed.
+**Status:** Kotlin stream, paired-asymmetry, and lossless-ingress contract code committed; 19 JUnit test methods are present. The DIG.tool static inspection gate has passed; Gradle/Android CI for the new ingress tests is running. Official RCSB coordinates and wwPDB validation reports for three reference entries were retrieved, checksum-verified, and retained as workflow artifacts. Latest full verification: workflow run `46813826118` on commit `9c7766954df28db05a15a37864d5bc389cd8a9c7` — all three jobs passed.
 
 ## Purpose and boundary
 
@@ -66,6 +66,10 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Preliminary structural-quality review recorded: clashscore / bond RMSZ — 1ZF0 6.29 / 0.28; 339D 7.78 / 0.47; 1ZNA 56.00 / 0.99. 1ZNA also reports one centric diffraction outlier; treat it as a quality caveat, not a clean reference.
 - [x] Paired-stream asymmetry analyzer added with signed and normalized differences, strict event alignment, unit checks, source digests, and declared timestamp tolerance; symmetric/mirrored fixtures added.
 - [x] Latest full workflow run `46813826118` passed all three jobs: Kotlin/Android unit tests, RCSB coordinate retrieval, and wwPDB validation-report retrieval. The paired-asymmetry code/test commit `59f0f01b9f7b54df6d23f156d050559a44581cfe` was also tested successfully in run `46813803361`.
+- [x] Lossless ingress contract and six regression tests added; gap/backpressure, failed-write retry, idempotent replay, conflicting duplicate protection, cursor restore, and provenance validation are covered by fake-journal tests.
+- [x] DIG.tool static inspection script and dedicated workflow job added; initial inspection step completed successfully in run `46815277240`.
+- [ ] Gradle/JUnit and all retrieval jobs complete successfully for the lossless-ingress commits.
+- [ ] Implement and test a concrete append-only durable journal adapter before claiming production zero-droppage.
 - [ ] Independent scientific review of construct comparability and any future biological association claim.
 - [ ] Add a reproducible structural-reference comparison layer only after construct metadata, chain mapping, missing-residue coverage, and validation outliers are reviewed; do not pool unlike A-, B-, and Z-DNA constructs as if they were interchangeable.
 
@@ -81,3 +85,13 @@ Workflow run `46813826118` completed successfully on `feature/eria-dna-transient
 - Coordinate artifact: `eria-dna-reference-coordinates`, artifact ID `15572750339`, GitHub SHA-256 digest `d85bf608d4cc5e77b07a5859c17f75811603fd6c5ff23b58207952ddc579db97`, expires 2027-01-01. [Download from workflow run](https://github.com/Vanellye/CodEXgen/actions/runs/46813826118/artifacts/15572750339).
 - Validation artifact: `eria-wwpdb-validation-reports`, artifact ID `15572029492`, GitHub SHA-256 digest `31eabe1dcbd7c071ff20756b3d77324fb7ba84b7d3f43bcd476a52877ed60fa0`, expires 2027-01-01. [Download from workflow run](https://github.com/Vanellye/CodEXgen/actions/runs/46813826118/artifacts/15572029492).
 - These are immutable workflow outputs; artifact digests are the values reported by GitHub Actions. Earlier report artifact `15571098909` was independently downloaded and its manifest checksums verified.
+
+
+## Zero-droppage ingress and DIG.tool gate
+
+The new `LosslessTransientIngress` is a synchronous sequencing gate over a `TransientAppendOnlyJournal` storage interface. It applies backpressure when an event index is missing, rejects regressions, accepts an identical retry idempotently, rejects conflicting duplicates, validates provenance and finite values, and advances its cursor only after `appendAndSync` returns successfully.
+
+**Important implementation boundary:** this is a journal contract and ingress gate, not yet a concrete durable storage adapter. Production zero-droppage cannot be claimed until an append-only journal implementation is added and tested against actual storage durability, crash/restart recovery, partial writes, concurrent producers, disk-full behavior, and power-loss conditions. The current fake journal validates the interface semantics only. No event should be acknowledged upstream merely because it entered an in-memory queue.
+
+DIG.tool is used as an inspection/verification workflow, not device execution. Its static gate checks the append-only journal boundary, contiguous sequencing, retry/idempotency tests, cursor recovery, and provenance guards. A DIG static pass is not a substitute for Gradle/JUnit or storage-adapter tests.
+
