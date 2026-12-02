@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/odyssey-standalone-sim-broadcaster
+  pull_request:
+    branches:
+      - ci/odyssey-build-harness-v2
   workflow_dispatch:
 
 permissions:
