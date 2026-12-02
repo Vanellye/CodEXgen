@@ -34,7 +34,15 @@ jobs:
             -sdk iphonesimulator \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO build
+      - name: Upload unsigned simulator app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ERIA-iOS-Simulator
+          path: build/DerivedData/Build/Products/Debug-iphonesimulator/ERIA.app
+          if-no-files-found: error
+          retention-days: 30
       - name: Record Xcode version
         if: always()
         run: xcodebuild -version
