@@ -70,6 +70,7 @@ class OdysseyCellularTransport(private val context: Context) {
                     requestMethod = "GET"; connectTimeout = 15_000; readTimeout = 20_000
                     setRequestProperty("Accept", "application/json")
                     setRequestProperty("X-Odyssey-Protocol", "ODYSSEY-GODMAGIC-1")
+                    setRequestProperty("X-Odyssey-Direction", "INBOUND")
                 }
                 try {
                     val status = connection.responseCode
@@ -119,6 +120,7 @@ class OdysseyCellularTransport(private val context: Context) {
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
                     setRequestProperty("Accept", "application/json")
                     setRequestProperty("X-Odyssey-Protocol", "ODYSSEY-GODMAGIC-1")
+                    setRequestProperty("X-Odyssey-Direction", "OUTBOUND")
                 }
                 try {
                     connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
