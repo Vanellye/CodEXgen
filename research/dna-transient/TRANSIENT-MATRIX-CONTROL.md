@@ -3,91 +3,59 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Design specification; runtime implementation and tests pending.
+**Status:** Kotlin core and unit-test source committed; execution in this environment remains pending.
 
-## Purpose
+## Purpose and boundary
 
-Provide a provenance-preserving, read-only software pipeline for ordering, segmenting, comparing, and auditing transient molecular-research observations and model-derived features. "Matrix breaking" means partitioning an analytical data matrix into bounded, inspectable blocks. It does not mean breaking, modifying, stimulating, or exposing biological material.
+A provenance-preserving, read-only software pipeline for time-indexing, segmenting, comparing, and auditing transient molecular-research observations and model-derived features. "Matrix breaking" means partitioning analytical matrices into bounded, inspectable blocks. It does not mean breaking, modifying, stimulating, or exposing biological material.
 
-## Evidence boundary
+The proposed innovative biological question is a **hypothesis only**: whether reproducible time-dependent signatures in an authorized molecular measurement stream are associated with independently observed structural-state changes. The software computes temporal descriptors; it does not induce, validate, or claim a biological effect.
 
-- Input DNA structures are reference records from RCSB PDB, not live biological samples.
-- Every input and output is classified as `measured`, `derived`, `simulated`, `literature`, or `hypothesis`.
-- A structural model does not establish a universal DNA resonance frequency.
-- No external energy source, biological exposure, genome editing, or intervention is controlled by this module.
-- Imported files are untrusted data. The module is read-only and must never execute source content from a dataset.
+## Time-indexed stream contract
+
+Each point carries:
+- strictly ascending `eventIndex` (authoritative acquisition/order key);
+- source timestamp in nanoseconds (retained as metadata; clock regressions are flagged, never silently reordered);
+- finite numeric value and explicit unit;
+- evidence class, source reference, and SHA-256 provenance digest.
+
+The Kotlin analyzer:
+1. rejects empty streams, non-finite values, missing provenance, invalid SHA-256 values, non-ascending event indices, and mixed units;
+2. preserves event order even when source clocks regress;
+3. segments the stream into declared fixed-size windows;
+4. emits mean, minimum, maximum, net change, and endpoint slope where elapsed time is valid;
+5. retains source digests and labels output as derived, with an explicit non-causality interpretation.
+
+A future extension may add preregistered change-point detection, lagged cross-correlation, and uncertainty propagation. These must be benchmarked against shuffled-order, mirrored/symmetric, duplicate-input, missingness, and unit-mismatch controls before use.
 
 ## Data flow
 
-`CAPTURE → VALIDATE → ORDER → SEGMENT → COMPARE → AUDIT → REVIEW`
+`CAPTURE → VALIDATE → ORDER → SEGMENT → DERIVE → AUDIT → REVIEW`
 
-1. **CAPTURE:** retain source bytes or immutable source reference, accession, retrieval time, source version, and digest.
-2. **VALIDATE:** check schema, units, timestamps, finite numeric values, required provenance, and evidence class. Reject malformed records; do not silently repair them.
-3. **ORDER:** use source sequence/order plus monotonic event index. Wall-clock timestamps are metadata and must not silently reorder tied or clock-skewed events.
-4. **SEGMENT:** partition a matrix into bounded windows using pre-registered window size and/or a declared change-point rule. Store exact row ranges and parent digest.
-5. **COMPARE:** compare declared left/right or paired channels only when they share compatible units, sampling definitions, and calibration. Report raw values and derived deltas together.
-6. **AUDIT:** append transformation name/version, parameters, input/output digests, exclusions, and software version.
-7. **REVIEW:** keep outputs in pending status until independent review and validation are complete.
+- CAPTURE: retain immutable source bytes or reference, accession, retrieval time, source version, and digest.
+- VALIDATE: check schema, units, timestamps, finite values, required provenance, and evidence class.
+- ORDER: event index is authoritative; timestamps are descriptive and clock anomalies are surfaced.
+- SEGMENT: fixed-size windows are explicit and reproducible.
+- DERIVE: calculate transparent descriptive features only.
+- AUDIT: record transformation/version, parameters, input/output digests, exclusions, and software version.
+- REVIEW: pending until independent review and validation.
 
-## Transient state machine
+## Evidence classes
 
-| State | Entry condition | Permitted action |
-|---|---|---|
-| RECEIVED | Input package arrived | Preserve original and compute digest |
-| VALIDATED | Schema/provenance checks pass | Read-only analysis |
-| QUARANTINED | Invalid, incomplete, or conflicting input | Preserve and report; no analysis |
-| SEGMENTED | Declared partition rule applied | Emit derived block references |
-| COMPARED | Compatible inputs compared | Emit derived metrics with uncertainty |
-| REVIEW_REQUIRED | Analysis complete | Independent inspection |
-| RELEASED | Reviewer approval recorded | Export reviewed package |
-| EXPIRED | Ephemeral session ends | Report unpersisted artifacts; never claim archival |
+`measured`, `derived`, `simulated`, `literature`, `hypothesis`. Never promote simulated or hypothesis results to measured. A numerical transient or asymmetry is a property of the data, not evidence of molecular coupling, causation, or biological influence.
 
-Transitions are append-only events. No state can authorize biological exposure or intervention.
+## Safe operating boundary
 
-## Asymmetry and transient metrics
+Read-only ingestion of appropriately authorized external data and in-silico/literature analysis only. No biological exposure instructions, stimulation hardware controls, interventions, genome editing, or automated biological actuation are supported. Simulations do not validate biological effects.
 
-For paired channels (L_i) and (R_i), only after unit and acquisition compatibility checks:
+## Verification status
 
-- Raw difference: `delta_i = L_i - R_i`.
-- Optional normalized difference: `a_i = (L_i - R_i) / (abs(L_i) + abs(R_i) + epsilon)`.
-- `epsilon`, thresholds, window length, and missing-data policy must be declared before analysis and recorded. No default threshold may be interpreted as a biological boundary.
-- Retain both channels, the derived value, units, uncertainty, and source row IDs.
-- Report missingness, outliers, clock gaps, calibration status, and sensitivity to the declared parameters.
-- A numerical asymmetry is a data property; it does not by itself establish molecular coupling, causation, or biological influence.
+- [x] Existing control contract and three public structural reference records fetched from the feature branch.
+- [x] Kotlin implementation and JUnit test source added to the isolated feature branch.
+- [ ] Gradle/JUnit execution in a build environment.
+- [ ] Official RCSB coordinate downloads, immutable local copies, SHA-256 digests, and wwPDB validation reports.
+- [ ] Independent evidence review of any future biological association claim.
 
-## Required controls
+## Literature basis
 
-1. **Reference control:** compare against an independently sourced structure or dataset of the same declared observable.
-2. **Negative computational control:** shuffled event order or a null/reference matrix, with the shuffle seed and method recorded.
-3. **Symmetry control:** a declared equal-channel or mirrored synthetic fixture to verify that the asymmetry calculation returns the expected null result.
-4. **Pipeline control:** duplicate the same input and verify deterministic output digests for deterministic operations.
-5. **Missingness control:** remove a known subset of rows and verify that the module reports missingness rather than imputing silently.
-6. **Unit-mismatch control:** provide incompatible units and verify rejection/quarantine.
-7. **Provenance control:** alter one byte in a fixture and verify digest mismatch detection.
-
-These are software/data controls. They do not involve exposing organisms, cells, or samples to energy or other agents.
-
-## Uncertainty and evidence
-
-- Keep measurement uncertainty distinct from numerical precision and model uncertainty.
-- For derived quantities, document propagation method and assumptions.
-- For simulated features, retain model, software version, parameters, convergence status, and reference comparison.
-- For literature structures, retain PDB accession/revision, experimental method, resolution, validation report, construct sequence, and crystal context.
-- Preserve failed, null, and contradictory results.
-- Never promote `hypothesis` or `simulated` to `measured` without a separately sourced measurement record.
-
-## Acceptance criteria
-
-- Original inputs remain unchanged and are content-addressed.
-- Every derived block resolves to a source digest and exact row range.
-- Input order and tie handling are deterministic.
-- Unit mismatch and missing provenance fail closed.
-- Symmetry fixture produces the declared null result within a pre-registered tolerance.
-- Repeat runs reproduce digests when the operation is deterministic.
-- Transient mode clearly reports volatile, non-persisted output.
-- No network fetch, write, actuation, exposure, or biological modification occurs inside the analysis module.
-- Tests cover valid, invalid, null, asymmetric, shuffled, duplicated, and missing-data cases.
-
-## Current limitations
-
-This commit registers public reference structures and defines the control contract. It does **not** download coordinate files, verify their local checksums, compute molecular dynamics, infer a resonance frequency, or validate a biological effect. Those remain separate, evidence-bearing steps.
+DNA molecular-dynamics trajectories provide time-resolved structural information, but enhanced sampling is needed for some slow conformational transitions; see the 2024 review, DOI `10.1002/wcms.1712`. Time-resolved IR methods cover broad timescales and require careful synchronization and sample-context reporting. These support time-aware analysis, not an inference that a software-generated stream changes biology.
