@@ -2,7 +2,6 @@ import http from "node:http";
 import crypto from "node:crypto";
 
 const PORT = Number(process.env.PORT || 8787);
-const TOKEN = process.env.DIG_MCP_BEARER_TOKEN || "";
 const MAX_BODY = 64 * 1024;
 const TTL_MS = Math.min(Math.max(Number(process.env.DIG_TRANSIENT_TTL_MS || 300000), 30000), 900000);
 const PROTOCOL = "2025-03-26";
@@ -32,10 +31,11 @@ function rpc(id, result) { return { jsonrpc: "2.0", id, result }; }
 function rpcError(id, code, message) { return { jsonrpc: "2.0", id, error: { code, message } }; }
 function toolText(value) { return { content: [{ type: "text", text: JSON.stringify(value, null, 2) }] }; }
 function authorized(req) {
-  if (!TOKEN) return false;
+  const token = process.env.DIG_MCP_BEARER_TOKEN || "";
+  if (!token) return false;
   const h = req.headers.authorization || "";
   const candidate = Buffer.from(h.startsWith("Bearer ") ? h.slice(7) : "");
-  const expected = Buffer.from(TOKEN);
+  const expected = Buffer.from(token);
   return candidate.length === expected.length && crypto.timingSafeEqual(candidate, expected);
 }
 async function readBody(req) {
