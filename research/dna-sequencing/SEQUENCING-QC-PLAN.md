@@ -57,6 +57,12 @@ No alignment has been run. Do not proceed until a real authorized read dataset a
 
 This remains a declaration/validation gate: it does not read files, calculate source digests, prove source authenticity, or infer sample identity. The caller must hash the exact original bytes and ensure the QC summary was produced from those same bytes before admission.
 
+## Phase 7: pinned alignment execution evidence gate
+
+`PinnedAlignmentTool` requires an explicit aligner name/version, executable SHA-256, runtime-image SHA-256, and source reference. `AlignmentExecutionEvidence` binds a completed run to the admitted sample, input-manifest digest, exact reference-sequence digest, argv vector, output format, output digest, stdout/stderr/combined-log digests, exit status, UTC start/finish times, and authorization evidence. The validator rejects sample/reference mismatches, invalid input/reference declarations, unpinned tool/runtime digests, missing artifact digests, unsupported formats, nonzero exit status, invalid/reversed timestamps, and missing authorization.
+
+This is an evidence-validation boundary, not a process launcher. It does not calculate any digest, execute a tool, prove that the declared executable/runtime produced the artifacts, or validate SAM/BAM/CRAM contents. A production runner must invoke a fixed, independently verified executable without shell interpolation and durably preserve all evidence.
+
 ## Next sequencing stages
 
 1. **Alignment execution adapter:** select a pinned aligner/version only after dataset/reference declaration; run with explicit argv, retain stdout/stderr, exit status, tool/container digest, and input/output digests.
@@ -80,7 +86,7 @@ This remains a declaration/validation gate: it does not read files, calculate so
 - [x] Streaming multiline FASTA QC parser and tests.
 - [x] GenBank accession/annotation intake parser and tests.
 - [x] Explicit reference manifest validator and tests.
-- [x] Alignment run provenance contract and tests added; CI passed on commit d048d73.\n- [x] Alignment input layout/provenance/QC gate and tests added; latest CI pending.
+- [x] Alignment run provenance contract and tests added; CI passed on commit d048d73.\n- [x] Alignment input layout/provenance/QC gate and tests added; CI passed on commit 4be2be9.
 - [ ] Alignment execution adapter and pinned tool selection.
 - [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
 - [ ] Independently verified reference selection for a specific dataset.
