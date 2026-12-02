@@ -9,6 +9,7 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Append-only, SHA-256-framed file journal.
@@ -75,7 +76,7 @@ class FileTransientAppendOnlyJournal(file: File) : TransientAppendOnlyJournal {
     }
 
     private fun <T> withLockedFile(block: (RandomAccessFile) -> T): T =
-        synchronized(pathLocks.getOrPut(lockKey) { Any() }) {
+        synchronized(pathLocks.computeIfAbsent(lockKey) { Any() }) {
             RandomAccessFile(journalFile, "rw").use { raf ->
                 raf.channel.lock().use { block(raf) }
             }
@@ -155,6 +156,6 @@ class FileTransientAppendOnlyJournal(file: File) : TransientAppendOnlyJournal {
         private const val VERSION = 1
         private const val SHA256_BYTES = 32
         private const val MAX_PAYLOAD_BYTES = 1_048_576
-        private val pathLocks = mutableMapOf<String, Any>()
+        private val pathLocks = ConcurrentHashMap<String, Any>()
     }
 }
