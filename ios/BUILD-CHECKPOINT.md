@@ -1,6 +1,6 @@
 # iOS build checkpoint — 2026-12-02
 
-Scope: ERIA host app + ORCHID keyboard extension, simulator-only validation.
+Scope: ERIA host app + ORCHID keyboard extension + standalone LOTUS emoji app, simulator-only validation.
 
 - Source branch: `feature/ios-testflight-admin-eria`
 - Workflow: `.github/workflows/ios-testflight-readiness.yml`
