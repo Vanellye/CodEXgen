@@ -1,43 +1,40 @@
-name: iOS readiness inspection
+name: iOS build and TestFlight readiness
 on:
   push:
     branches: [feature/ios-testflight-admin-eria]
     paths:
       - 'ios/**'
-      - '*.xcodeproj/**'
-      - '*.xcworkspace/**'
       - '.github/workflows/ios-testflight-readiness.yml'
   pull_request:
     branches: [main]
     paths:
       - 'ios/**'
-      - '*.xcodeproj/**'
-      - '*.xcworkspace/**'
       - '.github/workflows/ios-testflight-readiness.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  inspect:
+  simulator-build:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Detect Xcode projects and workspaces
-        shell: bash
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml
+      - name: List schemes
+        run: xcodebuild -list -project ios/ERIA.xcodeproj
+      - name: Build ERIA and ORCHID for iOS Simulator
         run: |
-          set -euo pipefail
-          find . -maxdepth 6 -name '*.xcodeproj' -print -o -name '*.xcworkspace' -print > /tmp/ios-projects.txt
-          if [ ! -s /tmp/ios-projects.txt ]; then
-            echo "::notice::No Xcode app project/workspace found. This repository is currently a bridge or non-iOS app source."
-            exit 0
-          fi
-          while IFS= read -r project; do
-            case "$project" in
-              *.xcworkspace) xcodebuild -list -workspace "$project" ;;
-              *.xcodeproj) xcodebuild -list -project "$project" ;;
-            esac
-          done < /tmp/ios-projects.txt
+          set -o pipefail
+          xcodebuild -project ios/ERIA.xcodeproj \
+            -scheme ERIA \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
       - name: Record Xcode version
+        if: always()
         run: xcodebuild -version
