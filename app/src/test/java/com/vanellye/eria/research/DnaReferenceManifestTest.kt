@@ -58,6 +58,9 @@ class DnaReferenceManifestTest {
             ReferenceManifestValidator.validate(validManifest().copy(retrievedAtUtc = "yesterday"))
         }
         assertThrows(ReferenceManifestValidationException::class.java) {
+            ReferenceManifestValidator.validate(validManifest().copy(retrievedAtUtc = "2026-02-30T05:00:00Z"))
+        }
+        assertThrows(ReferenceManifestValidationException::class.java) {
             ReferenceManifestValidator.validate(validManifest().copy(authorized = false))
         }
         assertThrows(ReferenceManifestValidationException::class.java) {
