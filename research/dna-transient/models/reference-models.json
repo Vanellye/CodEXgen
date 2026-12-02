@@ -1,9 +1,15 @@
 {
   "schema_version": "1.0.0",
   "study_id": "ERIA-DNA-TRANSIENT-001",
-  "status": "reference_models_registered_pending_local_ingestion",
+  "status": "coordinates_downloaded_checksums_verified_artifact_retained_validation_review_pending",
   "evidence_policy": {
-    "classes": ["measured", "derived", "simulated", "literature", "hypothesis"],
+    "classes": [
+      "measured",
+      "derived",
+      "simulated",
+      "literature",
+      "hypothesis"
+    ],
     "rule": "A deposited crystallographic structure is a literature-sourced experimental model; it is not evidence for a universal resonance frequency or biological response to an external signal."
   },
   "models": [
@@ -14,11 +20,19 @@
       "accession": "1ZF0",
       "url": "https://www.rcsb.org/structure/1ZF0",
       "method": "X-ray diffraction",
-      "resolution_angstrom": 1.50,
+      "resolution_angstrom": 1.5,
       "released": "2005-05-10",
       "evidence_class": "literature",
-      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
-      "limitations": ["Crystallographic construct and conditions are specific to this entry.", "Does not establish a universal DNA mode or external-frequency coupling."]
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Crystallographic construct and conditions are specific to this entry.",
+        "Does not establish a universal DNA mode or external-frequency coupling."
+      ],
+      "coordinate_file": "reference-models/1zf0.cif",
+      "coordinate_sha256": "bcd8f46f4ff095092e5175264eb3a38accce3b44fc42013149c60cf9a6e642ff",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/1zf0.cif",
+      "validation_report_status": "not_yet_retrieved_or_reviewed"
     },
     {
       "model_id": "RCSB-PDB-339D",
@@ -27,11 +41,19 @@
       "accession": "339D",
       "url": "https://www.rcsb.org/structure/339D",
       "method": "X-ray diffraction",
-      "resolution_angstrom": 2.20,
+      "resolution_angstrom": 2.2,
       "released": "1997-07-21",
       "evidence_class": "literature",
-      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
-      "limitations": ["Eight-residue crystallographic construct; sequence and crystal conditions constrain interpretation.", "Not directly interchangeable with B-DNA or Z-DNA measurements."]
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Eight-residue crystallographic construct; sequence and crystal conditions constrain interpretation.",
+        "Not directly interchangeable with B-DNA or Z-DNA measurements."
+      ],
+      "coordinate_file": "reference-models/339d.cif",
+      "coordinate_sha256": "632c9c4067540d91d7297210673a7dc8a6a88e342c71c4584f7dcb3ca7faf7e4",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/339d.cif",
+      "validation_report_status": "not_yet_retrieved_or_reviewed"
     },
     {
       "model_id": "RCSB-PDB-1ZNA",
@@ -40,18 +62,35 @@
       "accession": "1ZNA",
       "url": "https://www.rcsb.org/structure/1ZNA",
       "method": "X-ray diffraction",
-      "resolution_angstrom": 1.50,
+      "resolution_angstrom": 1.5,
       "released": "1981-03-18",
       "evidence_class": "literature",
-      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
-      "limitations": ["Tetramer crystal model; sequence and crystal conditions constrain interpretation.", "Not directly interchangeable with B-DNA or A-DNA measurements."]
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Tetramer crystal model; sequence and crystal conditions constrain interpretation.",
+        "Not directly interchangeable with B-DNA or A-DNA measurements."
+      ],
+      "coordinate_file": "reference-models/1zna.cif",
+      "coordinate_sha256": "d3c4d746fbd0b61662e445b9c87607afc31bf6d7255ead4ad6addc32989ae4de",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/1zna.cif",
+      "validation_report_status": "not_yet_retrieved_or_reviewed"
     }
   ],
   "next_ingestion_requirements": [
-    "Download coordinate files from the linked RCSB entry pages or official RCSB file service.",
-    "Record exact file URL, retrieval timestamp, byte size, SHA-256 digest, PDB revision, and wwPDB validation report.",
+    "Retrieve official wwPDB validation reports for each accession and record exact report URLs and digests.",
+    "Review validation metrics and report date/version before structural comparison.",
     "Preserve the downloaded source file unchanged; derived coordinate selections must be separate artifacts.",
     "Record construct sequence, chain identifiers, ligands, crystal conditions, resolution, and missing atoms/residues where reported.",
     "Use independent reference structures for any comparative analysis."
-  ]
+  ],
+  "artifact": {
+    "workflow_run_id": 46813230312,
+    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813230312",
+    "artifact_id": 15572200798,
+    "artifact_name": "eria-dna-reference-coordinates",
+    "artifact_sha256": "bae5f6a4b02fee53f329305611633d7e6ef9207e77415dac92ea8ced40ca5706",
+    "expires_at": "2027-01-01T04:54:40Z",
+    "manifest": "INGESTION-MANIFEST.txt"
+  }
 }
