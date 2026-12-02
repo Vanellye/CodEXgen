@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "ERIA-DNA-TRANSIENT-001",
+  "status": "reference_models_registered_pending_local_ingestion",
+  "evidence_policy": {
+    "classes": ["measured", "derived", "simulated", "literature", "hypothesis"],
+    "rule": "A deposited crystallographic structure is a literature-sourced experimental model; it is not evidence for a universal resonance frequency or biological response to an external signal."
+  },
+  "models": [
+    {
+      "model_id": "RCSB-PDB-1ZF0",
+      "conformation": "B-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "1ZF0",
+      "url": "https://www.rcsb.org/structure/1ZF0",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 1.50,
+      "released": "2005-05-10",
+      "evidence_class": "literature",
+      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
+      "limitations": ["Crystallographic construct and conditions are specific to this entry.", "Does not establish a universal DNA mode or external-frequency coupling."]
+    },
+    {
+      "model_id": "RCSB-PDB-339D",
+      "conformation": "A-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "339D",
+      "url": "https://www.rcsb.org/structure/339D",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 2.20,
+      "released": "1997-07-21",
+      "evidence_class": "literature",
+      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
+      "limitations": ["Eight-residue crystallographic construct; sequence and crystal conditions constrain interpretation.", "Not directly interchangeable with B-DNA or Z-DNA measurements."]
+    },
+    {
+      "model_id": "RCSB-PDB-1ZNA",
+      "conformation": "Z-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "1ZNA",
+      "url": "https://www.rcsb.org/structure/1ZNA",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 1.50,
+      "released": "1981-03-18",
+      "evidence_class": "literature",
+      "provenance_status": "source_record_identified_not_yet_downloaded_or_checksum_verified",
+      "limitations": ["Tetramer crystal model; sequence and crystal conditions constrain interpretation.", "Not directly interchangeable with B-DNA or A-DNA measurements."]
+    }
+  ],
+  "next_ingestion_requirements": [
+    "Download coordinate files from the linked RCSB entry pages or official RCSB file service.",
+    "Record exact file URL, retrieval timestamp, byte size, SHA-256 digest, PDB revision, and wwPDB validation report.",
+    "Preserve the downloaded source file unchanged; derived coordinate selections must be separate artifacts.",
+    "Record construct sequence, chain identifiers, ligands, crystal conditions, resolution, and missing atoms/residues where reported.",
+    "Use independent reference structures for any comparative analysis."
+  ]
+}
