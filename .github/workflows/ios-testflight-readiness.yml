@@ -1,0 +1,43 @@
+name: iOS TestFlight readiness
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '*.xcodeproj/**'
+      - '*.xcworkspace/**'
+      - '.github/workflows/ios-testflight-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-ios-source:
+    # This is a source/readiness check, not a signing or distribution workflow.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect Xcode project or workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -maxdepth 5 \\( -name '*.xcodeproj' -o -name '*.xcworkspace' \\) -print > /tmp/ios-projects.txt
+          if [ -s /tmp/ios-projects.txt ]; then
+            echo 'Found Xcode project/workspace candidates:'
+            cat /tmp/ios-projects.txt
+          else
+            echo 'No Xcode project/workspace found. This source may be a bridge/library, not a complete app.'
+          fi
+      - name: Report Xcode toolchain
+        run: xcodebuild -version
+      - name: List available schemes when a project/workspace exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r project; do
+            case "$project" in
+              *.xcworkspace) xcodebuild -list -workspace "$project" ;;
+              *.xcodeproj) xcodebuild -list -project "$project" ;;
+            esac
+          done < /tmp/ios-projects.txt
