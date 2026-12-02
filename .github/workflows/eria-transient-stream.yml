@@ -1,0 +1,70 @@
+name: ERIA transient stream verification
+
+on:
+  push:
+    branches:
+      - feature/eria-dna-transient-matrix
+    paths:
+      - "app/src/main/java/com/vanellye/eria/research/**"
+      - "app/src/test/java/com/vanellye/eria/research/**"
+      - "research/dna-transient/**"
+      - ".github/workflows/eria-transient-stream.yml"
+      - "app/build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-unit-tests:
+    name: Kotlin / Android unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/eria-dna-transient-matrix
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Run ERIA unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+  reference-coordinate-ingestion:
+    name: Fetch and checksum public PDB references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch official RCSB mmCIF coordinate files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reference-models
+          for id in 1zf0 339d 1zna; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              "https://files.rcsb.org/download/${id}.cif" \
+              --output "reference-models/${id}.cif"
+            test -s "reference-models/${id}.cif"
+            grep -q "^data_" "reference-models/${id}.cif"
+            grep -q "_atom_site\." "reference-models/${id}.cif"
+          done
+          sha256sum reference-models/*.cif | sort -k2 > reference-models/SHA256SUMS
+          {
+            echo "retrieved_at_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "source: https://files.rcsb.org/download/{1zf0,339d,1zna}.cif"
+            echo "format: PDBx/mmCIF"
+            echo
+            cat reference-models/SHA256SUMS
+          } > reference-models/INGESTION-MANIFEST.txt
+      - name: Upload immutable retrieval artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eria-dna-reference-coordinates
+          path: reference-models/
+          if-no-files-found: error
+          retention-days: 30
