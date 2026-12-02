@@ -1,5 +1,12 @@
 name: iOS TestFlight readiness
 on:
+  push:
+    branches: [feature/ios-testflight-admin-eria]
+    paths:
+      - 'ios/**'
+      - '*.xcodeproj/**'
+      - '*.xcworkspace/**'
+      - '.github/workflows/ios-testflight-readiness.yml'
   pull_request:
     branches: [main]
     paths:
