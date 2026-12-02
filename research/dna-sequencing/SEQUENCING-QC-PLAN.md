@@ -31,14 +31,25 @@ A reference must be explicitly pinned by organism/taxon, accession, assembly/ver
 
 The parser does not support wrapped/multiline FASTQ records or alternate quality encodings. These must be identified and normalized by a separately documented, lossless adapter before intake; never guess an encoding. The caller must preserve and hash the original input bytes independently. Aggregate QC output is derived evidence and must retain a link to that source digest.
 
-## Next sequencing stages (not yet implemented)
+## Phase 2 implemented: streaming FASTA reference QC
 
-1. **Intake manifest:** immutable sample/library metadata, file digests, reference accession/version, tool versions, and authorization record.
-2. **Read QC expansion:** adapter/contaminant screening only against declared, versioned screening references; report exclusions and parameters.
-3. **Alignment:** use a pinned, validated reference and versioned aligner configuration; retain command line, logs, mapping statistics, and output digests.
-4. **BAM/CRAM QC:** verify sort/index integrity, coverage distribution, depth, mapping quality, duplicate rate, clipping, and unmapped fraction. CRAM decoding must identify its exact reference.
-5. **Variant review:** validate VCF schema/reference compatibility, genotype missingness, depth/quality filters, annotation release, and provenance. No variant is interpreted without its sample and reference context.
-6. **Research interpretation:** evolutionary and telomere-related summaries only where the chosen organism, assay, coverage, and annotation make the analysis valid. Distinguish observed sequence evidence from literature, derived metrics, and hypotheses.
+`FastaQc` reads multiline FASTA records without retaining sequence strings. It validates non-empty headers and records, requires sequence data to follow a header, checks IUPAC DNA symbols, and reports record count, total/minimum/maximum lengths, N50, A/C/G/T and ambiguous-base counts, and canonical-base GC fraction. It retains per-record lengths for N50 but not full sequence content. The parser does not infer organism, accession, assembly, chromosome identity, or annotation.
+
+The FASTA tests cover multiline records, base composition, N50, IUPAC ambiguity, no-canonical-base GC handling, empty input, sequence-before-header, empty headers/records, and invalid symbols. DIG.tool statically checks this intake boundary; Gradle tests remain the executable verification gate.
+
+## Phase 3 implemented: GenBank accession and annotation intake
+
+`GenBankQc` reads GenBank flat-file records incrementally. It requires LOCUS, ACCESSION, VERSION, FEATURES, ORIGIN, and an explicit `//` record terminator. It validates IUPAC DNA symbols in ORIGIN, computes a normalized-sequence SHA-256 digest and aggregate base counts, and keeps each record's accession/version separate. It rejects missing identity fields, missing sections, empty sequence records, malformed ORIGIN symbols, and unterminated records.
+
+The parser reports the sequence digest, not a digest of the original file bytes. The caller must independently preserve and hash the exact original source bytes and retain source provenance. The parser does not infer organism, taxon, assembly, chromosome identity, annotation release, or biological function from record text. Gradle tests cover record identity, digest/base composition, multiple records, missing fields/sections, invalid sequence symbols, empty input, and missing terminators.
+
+## Updated sequence of work
+
+1. **FASTA/FASTQ/GenBank intake QC:** parsers implemented; latest CI must pass before merge.
+2. **Immutable reference manifest:** pin declared taxon, accession.version, assembly, sequence digest, annotation release, original-file digest, and provenance; no organism inference.
+3. **Read-to-reference alignment:** only after a specific dataset and reference are declared; use a pinned aligner and record exact versions/parameters.
+4. **BAM/CRAM QC:** validate sort/index, mapping, coverage/depth, duplicates, clipping, and unmapped fractions. CRAM decoding must identify its exact reference.
+5. **VCF validation and exploratory evolutionary/telomere summaries:** only with compatible sample/reference metadata and independent review.
 
 ## Release gates
 
@@ -53,27 +64,15 @@ The parser does not support wrapped/multiline FASTQ records or alternate quality
 ## Current status
 
 - [x] Streaming strict four-line FASTQ/Phred+33 QC parser added.
-- [x] Unit tests added for counts, GC calculation, quality summaries, IUPAC ambiguity, truncation, malformed records, invalid bases, and invalid quality characters.
-- [ ] Latest CI execution of the new FASTQ tests.
+- [x] Streaming multiline FASTA QC parser added.
+- [x] Streaming GenBank accession/annotation intake parser added.
+- [x] Unit tests added for FASTQ, FASTA, and GenBank parser contracts.
+- [ ] Latest CI verification of the corrected FASTQ test and new GenBank parser/tests.
+- [ ] Immutable reference manifest implementation.
 - [ ] Actual FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
-- [ ] Reference selection for the specific dataset.
+- [ ] Reference selection for a specific dataset.
 - [ ] Alignment and downstream QC/variant stages.
 
 The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or a sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
 
-## Phase 2 implemented: streaming FASTA reference QC
-
-`FastaQc` reads multiline FASTA records without retaining sequence strings. It validates non-empty headers and records, requires sequence data to follow a header, checks IUPAC DNA symbols, and reports record count, total/minimum/maximum lengths, N50, A/C/G/T and ambiguous-base counts, and canonical-base GC fraction. It retains per-record lengths for N50 but not full sequence content. The parser does not infer organism, accession, assembly, chromosome identity, or annotation.
-
-The FASTA tests cover multiline records, base composition, N50, IUPAC ambiguity, no-canonical-base GC handling, empty input, sequence-before-header, empty headers/records, and invalid symbols. DIG.tool statically checks this intake boundary; Gradle tests remain the executable verification gate.
-
-## Updated sequence of work
-
-1. **FASTA/FASTQ QC:** implemented for strict four-line Phred+33 FASTQ and multiline IUPAC DNA FASTA.
-2. **GenBank accession and annotation intake:** next; parse LOCUS/ACCESSION/VERSION/FEATURES/ORIGIN with explicit record boundaries, preserving source bytes and rejecting malformed records.
-3. **Reference manifest:** pin taxon, accession.version, assembly, sequence digest, annotation release, and provenance; do not infer organism.
-4. **Read-to-reference alignment:** only after a specific dataset and reference are declared; use a pinned aligner and record exact versions/parameters.
-5. **BAM/CRAM QC:** validate sort/index, mapping, coverage/depth, duplicates, clipping, and unmapped fractions.
-6. **VCF validation and exploratory evolutionary/telomere summaries:** only with compatible sample/reference metadata and independent review.
-
-The FASTA and FASTQ parsers are QC components, not an end-to-end sequencer, aligner, variant caller, or biological interpretation engine.
+The FASTA, FASTQ, and GenBank parsers are QC components, not an end-to-end sequencer, aligner, variant caller, or biological interpretation engine.
