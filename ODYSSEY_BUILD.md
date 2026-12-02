@@ -4,6 +4,7 @@ Odyssey is a separate Android application identity and product flavor, not a Lot
 
 - Application ID: `com.vanellye.odyssey`
 - Product flavor: `odyssey`
+- Launcher label: `Odyssey • SIM Broadcaster`
 - Version name: `1.0.0`
 - Version code: `1`
 - Minimum Android SDK: `24`
