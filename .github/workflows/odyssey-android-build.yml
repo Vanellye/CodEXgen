@@ -3,7 +3,7 @@ name: Odyssey Android build
 on:
   push:
     branches:
-      - ci/odyssey-build-harness-v2
+      - feature/odyssey-standalone-sim-broadcaster
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
@@ -13,15 +13,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: odyssey-android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lotus-debug:
-    name: Build and verify Odyssey APK
+  odyssey-debug:
+    name: Build and verify standalone Odyssey APK
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Odyssey feature branch
+      - name: Check out PR merge commit or pushed branch
         uses: actions/checkout@v4
-        with:
-          ref: feature/lotus-godmagic-sim-bluetooth
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -29,37 +31,40 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Lotus debug APK and run unit tests
+      - name: Run Odyssey unit tests
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon clean :app:assembleLotusDebug :app:testLotusDebugUnitTest
+          ./gradlew --no-daemon --max-workers=2 :app:testOdysseyDebugUnitTest
 
-      - name: Verify APK package, version, and signature
+      - name: Assemble Odyssey debug APK
+        run: ./gradlew --no-daemon --max-workers=2 :app:assembleOdysseyDebug
+
+      - name: Verify package, version, and APK signature
         shell: bash
         run: |
           set -euo pipefail
-          APK="$(find app/build/outputs/apk -type f -name '*.apk' -path '*lotus*debug*' | head -n 1)"
-          test -n "$APK"
-          test -f "$APK"
-          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
-          test -x "$APKSIGNER"
-          test -x "$AAPT"
-          "$APKSIGNER" verify --verbose "$APK"
-          "$AAPT" dump badging "$APK" | tee apk-badging.txt
-          grep -q "package: name='com.vanellye.lotus' versionCode='3' versionName='1.2.0'" apk-badging.txt
+          APK="app/build/outputs/apk/odyssey/debug/app-odyssey-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee apk-badging.txt
+          grep -F "package: name='com.vanellye.odyssey' versionCode='1' versionName='1.0.0'" apk-badging.txt
           sha256sum "$APK" | tee apk-sha256.txt
           mkdir -p verified
-          cp "$APK" verified/Odyssey-1.2.0-debug.apk
+          cp "$APK" verified/Odyssey-1.0.0-debug.apk
           cp apk-badging.txt apk-sha256.txt verified/
 
       - name: Upload verified Odyssey APK
         uses: actions/upload-artifact@v4
         with:
-          name: Odyssey-1.2.0-debug
+          name: Odyssey-1.0.0-debug
           path: verified/
           if-no-files-found: error
           retention-days: 30
