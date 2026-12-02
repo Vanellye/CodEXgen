@@ -55,7 +55,10 @@ jobs:
           }
           with open("/tmp/app_store_connect_api_key.json", "w") as f:
               json.dump(data, f)
+          with open("/tmp/AuthKey.p8", "w") as f:
+              f.write(os.environ["PRIVATE_KEY"])
           os.chmod("/tmp/app_store_connect_api_key.json", 0o600)
+          os.chmod("/tmp/AuthKey.p8", 0o600)
           PY
       - name: Archive ERIA for distribution
         env:
