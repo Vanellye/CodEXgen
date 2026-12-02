@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin stream, paired-asymmetry, and lossless-ingress contract code committed; 19 JUnit test methods are present. The DIG.tool static inspection gate has passed; Gradle/Android CI for the new ingress tests is running. Official RCSB coordinates and wwPDB validation reports for three reference entries were retrieved, checksum-verified, and retained as workflow artifacts. Latest full verification: workflow run `46813826118` on commit `9c7766954df28db05a15a37864d5bc389cd8a9c7` — all three jobs passed.
+**Status:** Kotlin stream, paired-asymmetry, lossless-ingress, and SHA-256-framed append-only file journal code committed. 22 JUnit test methods are present. DIG.tool inspection and Gradle/Android CI are being run against the latest commits; target-device power-loss validation remains outstanding. Official RCSB coordinates and wwPDB validation reports for three reference entries were retrieved, checksum-verified, and retained as workflow artifacts. Latest full verification: workflow run `46813826118` on commit `9c7766954df28db05a15a37864d5bc389cd8a9c7` — all three jobs passed.
 
 ## Purpose and boundary
 
@@ -67,9 +67,11 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Paired-stream asymmetry analyzer added with signed and normalized differences, strict event alignment, unit checks, source digests, and declared timestamp tolerance; symmetric/mirrored fixtures added.
 - [x] Latest full workflow run `46813826118` passed all three jobs: Kotlin/Android unit tests, RCSB coordinate retrieval, and wwPDB validation-report retrieval. The paired-asymmetry code/test commit `59f0f01b9f7b54df6d23f156d050559a44581cfe` was also tested successfully in run `46813803361`.
 - [x] Lossless ingress contract and six regression tests added; gap/backpressure, failed-write retry, idempotent replay, conflicting duplicate protection, cursor restore, and provenance validation are covered by fake-journal tests.
-- [x] DIG.tool static inspection script and dedicated workflow job added; initial inspection step completed successfully in run `46815277240`.
-- [ ] Gradle/JUnit and all retrieval jobs complete successfully for the lossless-ingress commits.
-- [ ] Implement and test a concrete append-only durable journal adapter before claiming production zero-droppage.
+- [x] SHA-256-framed append-only file journal added with `FileChannel.force(true)`, strict sequence checks, idempotent replay, checksum verification, and fail-closed truncated/corrupt-tail handling.
+- [x] Three file-journal regression tests added for restart/replay, gap and duplicate protection, and truncated-tail detection.
+- [x] DIG.tool static inspection script and dedicated workflow job added; inspection step passed in run `46815317836`; updated inspection includes file-journal integrity checks.
+- [ ] Latest Gradle/JUnit and DIG.tool workflow run completes successfully for all 22 test methods.
+- [ ] Validate on target Android hardware under process kill, power loss, disk-full, and storage error conditions before making a production zero-droppage claim.
 - [ ] Independent scientific review of construct comparability and any future biological association claim.
 - [ ] Add a reproducible structural-reference comparison layer only after construct metadata, chain mapping, missing-residue coverage, and validation outliers are reviewed; do not pool unlike A-, B-, and Z-DNA constructs as if they were interchangeable.
 
@@ -95,3 +97,6 @@ The new `LosslessTransientIngress` is a synchronous sequencing gate over a `Tran
 
 DIG.tool is used as an inspection/verification workflow, not device execution. Its static gate checks the append-only journal boundary, contiguous sequencing, retry/idempotency tests, cursor recovery, and provenance guards. A DIG static pass is not a substitute for Gradle/JUnit or storage-adapter tests.
 
+
+
+**Storage note:** `FileChannel.force(true)` is a best-effort durable-file boundary governed by the underlying Android filesystem and hardware. This implementation does not yet fsync the parent directory after first-time journal creation, and it deliberately refuses to auto-repair a partial tail. Those behaviors must be exercised and resolved on the target device before production deployment.
