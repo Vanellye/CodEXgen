@@ -61,28 +61,14 @@ jobs:
           os.chmod("/tmp/app_store_connect_api_key.json", 0o600)
           os.chmod("/tmp/AuthKey.p8", 0o600)
           PY
-      - name: Archive ERIA for distribution
+      - name: Archive and export ERIA and LOTUS
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: |
-          set -o pipefail
-          xcodebuild archive \
-            -project ios/ERIA.xcodeproj \
-            -scheme ERIA \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/ERIA.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath /tmp/AuthKey.p8 \
-            -authenticationKeyID "${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}" \
-            -authenticationKeyIssuerID "${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}" \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
-            MARKETING_VERSION=1.0 \
-            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
-      - name: Export App Store IPA
-        env:
-          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
-        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/export"
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -94,18 +80,38 @@ jobs:
           <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/ERIA.xcarchive" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -allowProvisioningUpdates
-      - name: Verify IPA and calculate checksum
+          for APP in ERIA LOTUS; do
+            xcodebuild archive \
+              -project ios/ERIA.xcodeproj \
+              -scheme "$APP" \
+              -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/$APP.xcarchive" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath /tmp/AuthKey.p8 \
+              -authenticationKeyID "$KEY_ID" \
+              -authenticationKeyIssuerID "$ISSUER_ID" \
+              DEVELOPMENT_TEAM="$TEAM_ID" \
+              CODE_SIGN_STYLE=Automatic \
+              MARKETING_VERSION=1.0 \
+              CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/$APP.xcarchive" \
+              -exportPath "$RUNNER_TEMP/export/$APP" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+              -allowProvisioningUpdates
+            IPA_PATH="$(find "$RUNNER_TEMP/export/$APP" -maxdepth 1 -name '*.ipa' -print -quit)"
+            test -n "$IPA_PATH"
+            mv "$IPA_PATH" "$RUNNER_TEMP/export/$APP.ipa"
+          done
+      - name: Verify signed IPAs and calculate checksums
         run: |
           set -euo pipefail
-          test -s "$RUNNER_TEMP/export/ERIA.ipa"
-          /usr/bin/shasum -a 256 "$RUNNER_TEMP/export/ERIA.ipa" | tee "$RUNNER_TEMP/export/ERIA.ipa.sha256"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$RUNNER_TEMP/ERIA.xcarchive/Products/Applications/ERIA.app/Info.plist"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$RUNNER_TEMP/ERIA.xcarchive/Products/Applications/ERIA.app/Info.plist"
+          for APP in ERIA LOTUS; do
+            test -s "$RUNNER_TEMP/export/$APP.ipa"
+            /usr/bin/shasum -a 256 "$RUNNER_TEMP/export/$APP.ipa" | tee "$RUNNER_TEMP/export/$APP.ipa.sha256"
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$RUNNER_TEMP/$APP.xcarchive/Products/Applications/$APP.app/Info.plist"
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$RUNNER_TEMP/$APP.xcarchive/Products/Applications/$APP.app/Info.plist"
+          done
       - name: Preserve signed IPA as a downloadable build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -113,14 +119,19 @@ jobs:
           path: |
             ${{ runner.temp }}/export/ERIA.ipa
             ${{ runner.temp }}/export/ERIA.ipa.sha256
+            ${{ runner.temp }}/export/LOTUS.ipa
+            ${{ runner.temp }}/export/LOTUS.ipa.sha256
           if-no-files-found: error
           retention-days: 14
-      - name: Upload build to TestFlight
+      - name: Upload ERIA and LOTUS builds to TestFlight
         run: |
-          fastlane pilot upload \
-            --api_key_path /tmp/app_store_connect_api_key.json \
-            --ipa "$RUNNER_TEMP/export/ERIA.ipa" \
-            --skip_waiting_for_build_processing
+          set -euo pipefail
+          for APP in ERIA LOTUS; do
+            fastlane pilot upload \
+              --api_key_path /tmp/app_store_connect_api_key.json \
+              --ipa "$RUNNER_TEMP/export/$APP.ipa" \
+              --skip_waiting_for_build_processing
+          done
       - name: Clean up signing material
         if: always()
         run: rm -f /tmp/AuthKey.p8 /tmp/app_store_connect_api_key.json
