@@ -29,7 +29,7 @@ private enum LotusLibrary {
         .init(symbol: "💚", name: "Green heart", category: "Hearts"),
         .init(symbol: "💙", name: "Blue heart", category: "Hearts"),
         .init(symbol: "💜", name: "Purple heart", category: "Hearts"),
-        .init(symbol: "🩷", name: "Pink heart", category: "Hearts"),
+        .init(symbol: "💕", name: "Two hearts", category: "Hearts"),
         .init(symbol: "❤️", name: "Red heart", category: "Hearts"),
         .init(symbol: "🫶", name: "Heart hands", category: "Hearts"),
         .init(symbol: "✨", name: "Sparkles", category: "Magic"),
@@ -37,7 +37,7 @@ private enum LotusLibrary {
         .init(symbol: "🔮", name: "Crystal ball", category: "Magic"),
         .init(symbol: "⭐️", name: "Star", category: "Magic"),
         .init(symbol: "🧿", name: "Nazar amulet", category: "Magic"),
-        .init(symbol: "🪽", name: "Wing", category: "Magic"),
+        .init(symbol: "🪶", name: "Feather", category: "Magic"),
         .init(symbol: "🕊️", name: "Dove", category: "Magic"),
         .init(symbol: "😊", name: "Smiling face", category: "Faces"),
         .init(symbol: "🥹", name: "Holding back tears", category: "Faces"),
@@ -129,7 +129,7 @@ private struct LotusHomeView: View {
                                         toggleFavorite(item.symbol)
                                     } label: {
                                         Image(systemName: favorites.contains(item.symbol) ? "heart.fill" : "heart")
-                                            .foregroundStyle(favorites.contains(item.symbol) ? .pink : .secondary)
+                                            .foregroundStyle(favorites.contains(item.symbol) ? Color.pink : Color.secondary)
                                     }
                                     ShareLink(item: item.symbol) {
                                         Image(systemName: "square.and.arrow.up").foregroundStyle(.secondary)
