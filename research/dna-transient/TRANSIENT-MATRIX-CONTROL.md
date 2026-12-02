@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin core, unit-test source, and CI workflow committed; local Kotlin compile and isolated test harness passed; repository Gradle/CI execution and reference ingestion remain pending.
+**Status:** Kotlin core and CI workflow committed; repository Gradle/JUnit test task has passed on the preceding code commit; three official RCSB coordinate files have been downloaded, checksummed, parsed, and retained as a workflow artifact. Latest branch-head CI and wwPDB report review remain pending.
 
 ## Purpose and boundary
 
@@ -55,9 +55,12 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Kotlin source compiled with `kotlinc`; eight repository test methods executed successfully in an isolated local harness using JUnit-compatible assertion stubs.
 - [x] Edge cases include partial final windows, timestamp regressions, signed-Long timestamp-span overflow, evidence separation, empty streams, mixed units, duplicate event indices, invalid digests, and non-finite values.
 - [x] GitHub Actions workflow added for the real Gradle unit-test task and official RCSB mmCIF download/checksum artifact.
-- [ ] GitHub Actions / repository Gradle test result (workflow run not yet confirmed).
-- [ ] Official RCSB coordinate downloads, immutable artifact retrieval, SHA-256 digests, and wwPDB validation reports.
-- [ ] Official RCSB coordinate downloads, immutable local copies, SHA-256 digests, and wwPDB validation reports.
+- [x] Repository Gradle/JUnit task passed in workflow run `46813230312` on commit `24399887888c16fc808295113d31c9be6b285b9c`.
+- [x] Official RCSB coordinate files for 1ZF0, 339D, and 1ZNA downloaded successfully; all three SHA-256 checksums independently re-verified after artifact download.
+- [x] All three files passed mmCIF parsing with Biopython; atom-site records were found (570, 178, and 242 respectively).
+- [x] Retrieval artifact `eria-dna-reference-coordinates` retained in GitHub Actions run `46813230312`; artifact ID `15572200798`, expires 2027-01-01.
+- [ ] Latest branch-head Gradle/JUnit workflow run completion.
+- [ ] Official wwPDB validation reports retrieved, checksummed, and reviewed.
 - [ ] Independent evidence review of any future biological association claim.
 
 ## Literature basis
