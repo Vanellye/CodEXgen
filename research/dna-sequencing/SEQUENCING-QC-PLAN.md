@@ -17,62 +17,69 @@ Planned inputs:
 - BAM/CRAM for aligned reads;
 - VCF for called variants.
 
-For every supplied dataset, retain the original bytes or a durable source reference, SHA-256 digest, file size, acquisition/source, retrieval time, declared sample/library identifiers, instrument and library metadata when supplied, and consent/authorization status. Do not infer missing metadata. Preserve the original files unchanged.
+For every supplied dataset, retain the original bytes or a durable source reference, SHA-256 digest, file size, acquisition/source, retrieval time, declared sample/library identifiers, instrument and library metadata when supplied, and consent/authorization status. Do not infer missing metadata. Preserve original files unchanged.
 
-A reference must be explicitly pinned by organism/taxon, accession, assembly/version, sequence digest, and annotation release. The user's previously selected organism profile is “Other”; therefore no human reference or assembly is presumed. Telomere and aging are research interests, not a reason to infer species, diagnosis, or phenotype.
+A reference must be explicitly pinned by organism/taxon, accession.version, assembly/version, sequence digest, and annotation release. No organism, taxon, assembly, or reference is presumed. Telomere and aging are research interests, not a reason to infer species, diagnosis, or phenotype.
 
-## Phase 1 implemented: streaming FASTQ QC
+## Phase 1: streaming FASTQ QC
 
-`FastqQc` is a read-only, streaming parser for the strict four-line FASTQ subset with Phred+33 quality encoding. It:
-- processes records incrementally and retains aggregate counts only;
-- checks headers, separators, non-empty sequences, sequence/quality length equality, IUPAC DNA symbols, and Phred+33 character range;
-- reports read count, total bases, A/C/G/T counts, ambiguous-base count, canonical-base GC fraction, and mean/minimum/maximum Phred score;
-- rejects empty, truncated, malformed, or invalid records rather than silently skipping them.
+`FastqQc` is a read-only streaming parser for strict four-line FASTQ with Phred+33 quality encoding. It checks headers, separators, non-empty sequences, sequence/quality length equality, IUPAC DNA symbols, and quality-character range. It reports read/base counts, canonical-base GC fraction, and mean/minimum/maximum Phred score. It rejects empty, truncated, malformed, or invalid records rather than silently skipping them.
 
-The parser does not support wrapped/multiline FASTQ records or alternate quality encodings. These must be identified and normalized by a separately documented, lossless adapter before intake; never guess an encoding. The caller must preserve and hash the original input bytes independently. Aggregate QC output is derived evidence and must retain a link to that source digest.
+Wrapped/multiline FASTQ and alternate quality encodings are not supported. Never guess an encoding. The caller must preserve and hash original bytes independently and link derived QC output to that digest.
 
-## Phase 2 implemented: streaming FASTA reference QC
+## Phase 2: streaming FASTA QC
 
-`FastaQc` reads multiline FASTA records without retaining sequence strings. It validates non-empty headers and records, requires sequence data to follow a header, checks IUPAC DNA symbols, and reports record count, total/minimum/maximum lengths, N50, A/C/G/T and ambiguous-base counts, and canonical-base GC fraction. It retains per-record lengths for N50 but not full sequence content. The parser does not infer organism, accession, assembly, chromosome identity, or annotation.
+`FastaQc` reads multiline FASTA without retaining sequence strings. It validates non-empty headers/records and IUPAC DNA symbols, then reports record count, total/minimum/maximum lengths, N50, base counts, ambiguous-base count, and canonical-base GC fraction. It does not infer organism, accession, assembly, chromosome identity, or annotation.
 
-The FASTA tests cover multiline records, base composition, N50, IUPAC ambiguity, no-canonical-base GC handling, empty input, sequence-before-header, empty headers/records, and invalid symbols. DIG.tool statically checks this intake boundary; Gradle tests remain the executable verification gate.
+## Phase 3: GenBank accession and annotation intake
 
-## Phase 3 implemented: GenBank accession and annotation intake
+`GenBankQc` reads GenBank flat-file records incrementally. It requires LOCUS, ACCESSION, VERSION, FEATURES, ORIGIN, and an explicit `//` terminator. It validates IUPAC DNA symbols in ORIGIN and computes a normalized-sequence SHA-256 digest and base counts for each record. It rejects missing identity fields/sections, empty sequence records, malformed ORIGIN symbols, and unterminated records.
 
-`GenBankQc` reads GenBank flat-file records incrementally. It requires LOCUS, ACCESSION, VERSION, FEATURES, ORIGIN, and an explicit `//` record terminator. It validates IUPAC DNA symbols in ORIGIN, computes a normalized-sequence SHA-256 digest and aggregate base counts, and keeps each record's accession/version separate. It rejects missing identity fields, missing sections, empty sequence records, malformed ORIGIN symbols, and unterminated records.
+The sequence digest is not the digest of original file bytes. The caller must independently preserve and hash the exact source bytes and retain source provenance. The parser does not infer taxon, assembly, chromosome identity, annotation release, or biological function.
 
-The parser reports the sequence digest, not a digest of the original file bytes. The caller must independently preserve and hash the exact original source bytes and retain source provenance. The parser does not infer organism, taxon, assembly, chromosome identity, annotation release, or biological function from record text. Gradle tests cover record identity, digest/base composition, multiple records, missing fields/sections, invalid sequence symbols, empty input, and missing terminators.
+## Phase 4: explicit reference manifest validation
 
-## Updated sequence of work
+`DnaReferenceManifest` and `ReferenceManifestValidator` require taxon ID/label, accession.version, assembly, sequence digest, annotation release, source reference, original-source digest and size, UTC retrieval timestamp, and authorization evidence. The validator rejects missing metadata, unversioned accessions, malformed digests, negative file sizes, invalid UTC calendar timestamps, and absent authorization. It supplies no defaults and does not choose an organism or reference.
 
-1. **FASTA/FASTQ/GenBank intake QC:** parsers implemented; latest CI must pass before merge.
-2. **Immutable reference manifest:** pin declared taxon, accession.version, assembly, sequence digest, annotation release, original-file digest, and provenance; no organism inference.
-3. **Read-to-reference alignment:** only after a specific dataset and reference are declared; use a pinned aligner and record exact versions/parameters.
-4. **BAM/CRAM QC:** validate sort/index, mapping, coverage/depth, duplicates, clipping, and unmapped fractions. CRAM decoding must identify its exact reference.
-5. **VCF validation and exploratory evolutionary/telomere summaries:** only with compatible sample/reference metadata and independent review.
+This is a validated declaration, not proof that the external accession, sequence digest, assembly, or authorization evidence is authentic. Those must be independently verified against the source before use.
+
+## Phase 5: alignment run provenance contract
+
+`AlignmentRunManifest` and `AlignmentRunManifestValidator` define the evidence required to describe a reproducible alignment invocation: sample identifier, one single-end or two paired-end input read digests and source references, validated pinned reference manifest, aligner name/version, exact argument vector, output format (SAM/BAM/CRAM), output digest, execution-log digest, run environment, UTC execution timestamp, and authorization evidence.
+
+The validator rejects missing read/source pairs, malformed digests, missing tool/version/arguments, unsupported output formats, invalid timestamps, and missing authorization. The contract is declarative only: it does not invoke an aligner, verify that a declared binary produced an output, validate alignment semantics, or certify container/runtime identity. The recorded command arguments are an argument vector, not a shell string; execution adapters must avoid shell interpolation and preserve exact logs and tool/container digests.
+
+No alignment has been run. Do not proceed until a real authorized read dataset and independently verified reference manifest are supplied.
+
+## Next sequencing stages
+
+1. **Alignment execution adapter:** select a pinned aligner/version only after dataset/reference declaration; run with explicit argv, retain stdout/stderr, exit status, tool/container digest, and input/output digests.
+2. **BAM/CRAM QC:** validate format, sort/index integrity, mapping statistics, coverage/depth, mapping quality, duplicates, clipping, and unmapped fractions. CRAM decoding must use the exact pinned reference.
+3. **VCF validation:** validate schema, sample/reference compatibility, contig names/lengths, genotype missingness, depth/quality filters, annotation release, and provenance.
+4. **Exploratory interpretation:** evolutionary and telomere-related summaries only where organism, assay, coverage, and annotation support them; independent review before conclusions.
 
 ## Release gates
 
 - No dataset processing until input provenance and authorization are recorded.
-- No alignment until organism, reference accession/build, and reference digest are fixed.
+- No alignment until taxon, accession.version, assembly, and reference digest are fixed and independently checked.
 - No cross-sample comparison until sample identity, assay/library compatibility, and batch effects are reviewed.
 - No silent record drops, implicit file conversion, guessed quality encoding, or automatic reference substitution.
 - Report all exclusions, warnings, missingness, and uncertainty.
-- Reproducibility requires exact tool versions, parameters, commands, logs, and input/output SHA-256 digests.
+- Reproducibility requires exact tool versions, arguments, environment/container identity, logs, and input/output SHA-256 digests.
 - Independent review is required before promoting findings beyond exploratory analysis.
 
 ## Current status
 
-- [x] Streaming strict four-line FASTQ/Phred+33 QC parser added.
-- [x] Streaming multiline FASTA QC parser added.
-- [x] Streaming GenBank accession/annotation intake parser added.
-- [x] Unit tests added for FASTQ, FASTA, and GenBank parser contracts.
-- [ ] Latest CI verification of the corrected FASTQ test and new GenBank parser/tests.
-- [ ] Immutable reference manifest implementation.
-- [ ] Actual FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
-- [ ] Reference selection for a specific dataset.
-- [ ] Alignment and downstream QC/variant stages.
+- [x] Streaming strict four-line FASTQ/Phred+33 QC parser and tests.
+- [x] Streaming multiline FASTA QC parser and tests.
+- [x] GenBank accession/annotation intake parser and tests.
+- [x] Explicit reference manifest validator and tests.
+- [x] Alignment run provenance contract and tests added; latest CI pending.
+- [ ] Alignment execution adapter and pinned tool selection.
+- [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
+- [ ] Independently verified reference selection for a specific dataset.
+- [ ] Alignment execution, BAM/CRAM QC, and VCF validation.
 
-The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or a sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
+The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
 
-The FASTA, FASTQ, and GenBank parsers are QC components, not an end-to-end sequencer, aligner, variant caller, or biological interpretation engine.
+These parsers and manifest validators are QC/provenance components, not an end-to-end sequencer, aligner, variant caller, or biological interpretation engine.
