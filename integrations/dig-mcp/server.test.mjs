@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createServer } from "./server.mjs";
 
 const token = "test-only-token";
@@ -80,4 +81,9 @@ test("rejects unsupported content negotiation", async () => {
 test("unknown MCP methods return method-not-found", async () => {
   const result = await rpc({ jsonrpc: "2.0", id: 11, method: "resources/list" });
   assert.equal(result.body.error.code, -32601);
+});
+test("importing the gateway module exits without opening a listener", () => {
+  const child = spawnSync(process.execPath, ["--input-type=module", "-e", "await import('./server.mjs')"], { cwd: process.cwd(), timeout: 3000, encoding: "utf8" });
+  assert.equal(child.error, undefined, child.error?.message);
+  assert.equal(child.status, 0, child.stderr);
 });
