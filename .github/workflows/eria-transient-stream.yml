@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           mkdir -p validation-reports
           for id in 1zf0 339d 1zna; do
-            shard="${id:2:2}"
+            shard="${id:1:2}"
             base="https://files.rcsb.org/pub/pdb/validation_reports/${shard}/${id}"
             out="validation-reports/${id}"
             mkdir -p "$out"
