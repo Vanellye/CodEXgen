@@ -45,6 +45,15 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
+      - name: Build LOTUS for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/ERIA.xcodeproj \\
+            -scheme LOTUS \\
+            -sdk iphonesimulator \\
+            -configuration Debug \\
+            -destination 'generic/platform=iOS Simulator' \\
+            CODE_SIGNING_ALLOWED=NO build
       - name: Record toolchain
         if: always()
         run: xcodebuild -version
