@@ -25,6 +25,7 @@ data class GodMagicEnvelope(
     val envelopeId: String,
     val createdAtEpochMs: Long,
     val atomCount: Int,
+    val channel: String,
     val sha256: String,
     val encryptedPayloadBase64: String,
     val ivBase64: String
@@ -34,6 +35,7 @@ data class GodMagicEnvelope(
         .put("envelopeId", envelopeId)
         .put("createdAtEpochMs", createdAtEpochMs)
         .put("atomCount", atomCount)
+        .put("channel", channel)
         .put("sha256", sha256)
         .put("cipher", "AES-256-GCM")
         .put("iv", ivBase64)
@@ -45,10 +47,11 @@ object GodMagicProtocol {
     private const val ANDROID_KEYSTORE = "AndroidKeyStore"
 
     /** Many-to-one: preserve each input atom and its source identity in one envelope. */
-    fun converge(atoms: List<GodMagicAtom>): ByteArray {
+    fun converge(atoms: List<GodMagicAtom>, channel: String = "GODMAGIC"): ByteArray {
         require(atoms.isNotEmpty()) { "At least one source atom is required." }
         val json = JSONObject()
             .put("protocol", "ODYSSEY-GODMAGIC-1")
+            .put("channel", channel)
             .put("direction", "MANY_TO_ONE")
             .put("atoms", JSONArray().also { array ->
                 atoms.forEach { atom ->
@@ -60,13 +63,14 @@ object GodMagicProtocol {
     }
 
     /** One-to-many: fan one verified envelope payload out into recipient-specific copies. */
-    fun expand(payload: ByteArray, recipientIds: List<String>): Map<String, ByteArray> {
+    fun expand(payload: ByteArray, recipientIds: List<String>, channel: String = "GODMAGIC"): Map<String, ByteArray> {
         require(recipientIds.isNotEmpty()) { "At least one recipient is required." }
         require(recipientIds.all { it.isNotBlank() }) { "Recipient IDs cannot be blank." }
         val uniqueRecipients = recipientIds.distinct()
         return uniqueRecipients.associateWith { recipient ->
             JSONObject()
                 .put("protocol", "ODYSSEY-GODMAGIC-1")
+                .put("channel", channel)
                 .put("direction", "ONE_TO_MANY")
                 .put("recipientId", recipient)
                 .put("payload", Base64.encodeToString(payload, Base64.NO_WRAP))
@@ -74,8 +78,8 @@ object GodMagicProtocol {
         }
     }
 
-    fun seal(atoms: List<GodMagicAtom>): GodMagicEnvelope {
-        val clear = converge(atoms)
+    fun seal(atoms: List<GodMagicAtom>, channel: String = "GODMAGIC"): GodMagicEnvelope {
+        val clear = converge(atoms, channel)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
         val encrypted = cipher.doFinal(clear)
@@ -85,6 +89,7 @@ object GodMagicProtocol {
             envelopeId = java.util.UUID.randomUUID().toString(),
             createdAtEpochMs = System.currentTimeMillis(),
             atomCount = atoms.size,
+            channel = channel,
             sha256 = digest,
             encryptedPayloadBase64 = Base64.encodeToString(encrypted, Base64.NO_WRAP),
             ivBase64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
