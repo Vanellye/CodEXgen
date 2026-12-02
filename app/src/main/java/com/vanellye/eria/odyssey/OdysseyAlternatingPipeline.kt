@@ -26,6 +26,7 @@ class OdysseyAlternatingPipeline {
     @Synchronized
     fun complete(direction: OdysseyDirection, envelopeId: String): OdysseyPipelineEvent {
         requireNext(direction)
+        require(envelopeId.isNotBlank()) { "Envelope ID cannot be blank." }
         val event = OdysseyPipelineEvent(nextSequence++, direction, envelopeId)
         mutableEvents += event
         nextDirection = if (direction == OdysseyDirection.OUTBOUND) {
