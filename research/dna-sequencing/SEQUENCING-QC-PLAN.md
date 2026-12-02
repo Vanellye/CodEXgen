@@ -60,3 +60,20 @@ The parser does not support wrapped/multiline FASTQ records or alternate quality
 - [ ] Alignment and downstream QC/variant stages.
 
 The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or a sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
+
+## Phase 2 implemented: streaming FASTA reference QC
+
+`FastaQc` reads multiline FASTA records without retaining sequence strings. It validates non-empty headers and records, requires sequence data to follow a header, checks IUPAC DNA symbols, and reports record count, total/minimum/maximum lengths, N50, A/C/G/T and ambiguous-base counts, and canonical-base GC fraction. It retains per-record lengths for N50 but not full sequence content. The parser does not infer organism, accession, assembly, chromosome identity, or annotation.
+
+The FASTA tests cover multiline records, base composition, N50, IUPAC ambiguity, no-canonical-base GC handling, empty input, sequence-before-header, empty headers/records, and invalid symbols. DIG.tool statically checks this intake boundary; Gradle tests remain the executable verification gate.
+
+## Updated sequence of work
+
+1. **FASTA/FASTQ QC:** implemented for strict four-line Phred+33 FASTQ and multiline IUPAC DNA FASTA.
+2. **GenBank accession and annotation intake:** next; parse LOCUS/ACCESSION/VERSION/FEATURES/ORIGIN with explicit record boundaries, preserving source bytes and rejecting malformed records.
+3. **Reference manifest:** pin taxon, accession.version, assembly, sequence digest, annotation release, and provenance; do not infer organism.
+4. **Read-to-reference alignment:** only after a specific dataset and reference are declared; use a pinned aligner and record exact versions/parameters.
+5. **BAM/CRAM QC:** validate sort/index, mapping, coverage/depth, duplicates, clipping, and unmapped fractions.
+6. **VCF validation and exploratory evolutionary/telomere summaries:** only with compatible sample/reference metadata and independent review.
+
+The FASTA and FASTQ parsers are QC components, not an end-to-end sequencer, aligner, variant caller, or biological interpretation engine.
