@@ -149,7 +149,12 @@ class OdysseyBroadcastConsoleActivity : Activity() {
         }.onFailure { status.text = "One-to-many preparation failed: ${it.message}" }
     }
 
-    private fun runNextPipelineStep() {\n        when (pipeline.nextDirection) {\n            OdysseyDirection.OUTBOUND -> transmit()\n            OdysseyDirection.INBOUND -> receive()\n        }\n    }\n\n    private fun transmit() {\n        runCatching { pipeline.requireNext(OdysseyDirection.OUTBOUND) }.onFailure {\n            status.text = it.message ?: "Pipeline direction mismatch."\n            return\n        }
+    private fun runNextPipelineStep() {
+        when (pipeline.nextDirection) {
+            OdysseyDirection.OUTBOUND -> transmit()
+            OdysseyDirection.INBOUND -> receive()
+        }
+    }
         val plan = preparedPlan
         if (plan == null) {
             status.text = "Populate many-to-one before transmitting."
@@ -180,7 +185,8 @@ class OdysseyBroadcastConsoleActivity : Activity() {
             runOnUiThread {
                 status.text = result.fold(
                     onSuccess = { code ->
-                        "Carrier HTTPS accepted the envelope: HTTP $code\nChannel: ${plan.mode.wireName}\nRecipients: ${recipientIds.size}\nThis confirms endpoint acceptance, not recipient decryption or delivery."
+                        val event = pipeline.complete(OdysseyDirection.OUTBOUND, plan.envelope.envelopeId)
+                        "Outbound step #${event.sequence} accepted: HTTP $code\nChannel: ${plan.mode.wireName}\nRecipients: ${recipientIds.size}\n${pipeline.status()}\nEndpoint acceptance is not proof of recipient delivery."
                     },
                     onFailure = { error -> "Cellular transmission failed: ${error.message}" }
                 )
@@ -188,7 +194,11 @@ class OdysseyBroadcastConsoleActivity : Activity() {
         }
     }
 
-    private fun receive() {\n        runCatching { pipeline.requireNext(OdysseyDirection.INBOUND) }.onFailure {\n            status.text = it.message ?: "Pipeline direction mismatch."\n            return\n        }
+    private fun receive() {
+        runCatching { pipeline.requireNext(OdysseyDirection.INBOUND) }.onFailure {
+            status.text = it.message ?: "Pipeline direction mismatch."
+            return
+        }
         val url = endpoint.text?.toString().orEmpty().trim()
         if (!url.startsWith("https://", ignoreCase = true)) {
             status.text = "Enter a valid HTTPS receiver endpoint first."
@@ -197,7 +207,11 @@ class OdysseyBroadcastConsoleActivity : Activity() {
         cellular.fetch(url) { result ->
             runOnUiThread {
                 status.text = result.fold(
-                    onSuccess = { bytes -> "Cellular envelope decrypted and hash-verified locally:\n" + bytes.toString(Charsets.UTF_8) },
+                    onSuccess = { bytes ->
+                        val envelopeId = "received-${System.currentTimeMillis()}"
+                        val event = pipeline.complete(OdysseyDirection.INBOUND, envelopeId)
+                        "Inbound step #${event.sequence} decrypted and hash-verified locally:\n" + bytes.toString(Charsets.UTF_8) + "\n\n${pipeline.status()}"
+                    },
                     onFailure = { error -> "Cellular receive failed: ${error.message}" }
                 )
             }
