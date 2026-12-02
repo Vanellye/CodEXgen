@@ -1,26 +1,31 @@
-# Odyssey Android build
+# Odyssey — standalone SIM broadcaster
 
-Odyssey is the Lotus edition of ERIA.
+Odyssey is a separate Android application identity and product flavor, not a Lotus rename.
 
-- Application ID: `com.vanellye.lotus`
-- Version name: `1.2.0`
-- Version code: `3`
+- Application ID: `com.vanellye.odyssey`
+- Product flavor: `odyssey`
+- Version name: `1.0.0`
+- Version code: `1`
 - Minimum Android SDK: `24`
+- Lotus remains a separate application ID: `com.vanellye.lotus`
 
 ## Build and test
 
 ```bash
-./gradlew --no-daemon clean :app:assembleLotusDebug :app:testLotusDebugUnitTest
+./gradlew --no-daemon clean :app:assembleOdysseyDebug :app:testOdysseyDebugUnitTest
 ```
 
-The debug APK is produced under `app/build/outputs/apk/lotus/debug/`.
+The debug APK is produced under `app/build/outputs/apk/odyssey/debug/`.
 
-## Broadcast model
+## SIM and broadcast behavior
 
-- Many-to-one: non-empty input lines become source atoms inside one authenticated encrypted envelope.
-- One-to-many: an HTTPS endpoint receives the envelope plus an optional recipient routing manifest.
-- Cellular: requests explicitly select an Android cellular network; carrier service and mobile data must be enabled.
-- Bluetooth LE: the current implementation advertises a discovery beacon only. It does not send the encrypted payload over BLE.
-- Security: AES-GCM keys are currently device-local in Android Keystore. Cross-device delivery requires a separately implemented and user-approved key-pairing/provisioning flow.
+- Cellular delivery uses Android's normal carrier-provided mobile-data network. It does not read SIM secrets, clone a SIM, bypass carrier controls, or change radio power.
+- Many-to-one: separate text lines become source atoms inside one authenticated encrypted envelope.
+- One-to-many: an HTTPS receiver gets the envelope and recipient routing manifest.
+- Bluetooth LE currently advertises a service-discovery beacon only; it does not carry the payload.
+- AES-GCM keys are generated in Android Keystore and remain local to this installation. Secure cross-device key pairing and a compatible fan-out server are still required for recipient decryption/delivery.
+- “Reality modulation” is an optional symbolic framing for user-authored data/state workflows. This software does not alter physical reality, minds, dimensions, or carrier networks.
 
-The GODmagic name is symbolic protocol branding; this implementation moves ordinary application data and does not provide interdimensional transmission.
+## Permissions and user control
+
+Network transmission occurs only after the user taps Broadcast and supplies an HTTPS endpoint. Android runtime Bluetooth permissions are requested when needed. Carrier service, mobile data, and a backend endpoint are required.
