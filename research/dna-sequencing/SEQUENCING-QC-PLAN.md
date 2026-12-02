@@ -51,6 +51,12 @@ The validator rejects missing read/source pairs, malformed digests, missing tool
 
 No alignment has been run. Do not proceed until a real authorized read dataset and independently verified reference manifest are supplied.
 
+## Phase 6: explicit alignment input gate
+
+`AlignmentInputManifest` and `AlignmentInputManifestValidator` bind each read to its declared role, immutable source reference, original-byte SHA-256, positive source size, and FASTQ QC summary. The manifest requires explicit sample/library identifiers, explicit single-end or paired-end layout, and explicit Phred+33 encoding. Paired-end inputs must be supplied in R1/R2 order; missing, swapped, or duplicated mate roles are rejected rather than auto-corrected. QC evidence is checked for internally consistent base counts, canonical GC fraction, and finite bounded Phred statistics. Instrument/platform labels are retained only when supplied.
+
+This remains a declaration/validation gate: it does not read files, calculate source digests, prove source authenticity, or infer sample identity. The caller must hash the exact original bytes and ensure the QC summary was produced from those same bytes before admission.
+
 ## Next sequencing stages
 
 1. **Alignment execution adapter:** select a pinned aligner/version only after dataset/reference declaration; run with explicit argv, retain stdout/stderr, exit status, tool/container digest, and input/output digests.
@@ -74,7 +80,7 @@ No alignment has been run. Do not proceed until a real authorized read dataset a
 - [x] Streaming multiline FASTA QC parser and tests.
 - [x] GenBank accession/annotation intake parser and tests.
 - [x] Explicit reference manifest validator and tests.
-- [x] Alignment run provenance contract and tests added; latest CI pending.
+- [x] Alignment run provenance contract and tests added; CI passed on commit d048d73.\n- [x] Alignment input layout/provenance/QC gate and tests added; latest CI pending.
 - [ ] Alignment execution adapter and pinned tool selection.
 - [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
 - [ ] Independently verified reference selection for a specific dataset.
