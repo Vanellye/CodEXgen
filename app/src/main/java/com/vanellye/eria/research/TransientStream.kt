@@ -1,5 +1,7 @@
 package com.vanellye.eria.research
 
+import java.math.BigInteger
+
 /**
  * Read-only, in-silico time-series analysis for authorized molecular research data.
  * Event index defines order; timestamps are retained as measured metadata and never
@@ -71,7 +73,9 @@ object TransientStreamAnalyzer {
 
         val windows = points.chunked(windowSize).map { block ->
             val values = block.map { it.value }
-            val elapsedSeconds = (block.last().timestampNanos - block.first().timestampNanos) / 1e9
+            val elapsedNanos = BigInteger.valueOf(block.last().timestampNanos)
+                .subtract(BigInteger.valueOf(block.first().timestampNanos))
+            val elapsedSeconds = elapsedNanos.toDouble() / 1e9
             val slope = if (elapsedSeconds > 0.0 && elapsedSeconds.isFinite()) {
                 (block.last().value - block.first().value) / elapsedSeconds
             } else null
