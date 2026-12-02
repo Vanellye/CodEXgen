@@ -1,49 +1,47 @@
-# DIG and CANIS ChatGPT interface recovery
+# DIG transient gateway
 
-This branch preserves recovered source artifacts and provides a separate MCP compatibility scaffold. It does not claim that every historical DIG component has been recovered or that the service is deployed.
+This branch preserves recovered historical DIG/CANIS artifacts and adds a separate transient MCP staging gateway. The gateway is not the historical DIG executable and does not execute repository operations.
 
-## Recovered historical source
+## Transient gateway v0.2.0
 
-A repository-wide commit search found:
+- MCP endpoint: `POST /mcp` (Streamable HTTP JSON-RPC; stateless request/response mode).
+- Health endpoint: `GET /health`.
+- Authentication: bearer token from `DIG_MCP_BEARER_TOKEN`; no token is committed.
+- Transient state: in-memory only, default TTL 5 minutes; configurable from 30 seconds to 15 minutes using `DIG_TRANSIENT_TTL_MS`.
+- Tools: `dig_runtime_status`, `dig_stage_request`, `dig_get_request`.
+- Allowlisted request labels: `verify_source`, `validate_contract`, `inspect_status`.
+- Staging requires `dry_run: true`; duplicate request IDs are rejected until expiry.
+- Staged requests expire automatically and are lost on process restart.
 
-- Commit: `19dd0dc9c3548287d1dc1d0110049bc8d5aac087`
-- Repository: `Vanellye/olpirt-stride-next`
-- Date: 2026-11-30
-- Message: `feat(canis): add DIG verification and ChatGPT API contract`
-- Parent: `d028b2309d0df092bc76f6bf8140763bf09d8084`
+The gateway validates and stages a bounded request envelope. It does not execute `dig.sh`, spawn a shell, invoke the Go/C++ CANIS runtime, mutate files or Git, fetch remote data, touch hardware, or publish anything. A staged request is `STAGED_HOLD`, not approval or completion.
 
-The commit adds:
-- `gateway-go/dig.sh`: Termux Bash verification runflow (Git hygiene, native companion registry, Go tests/build, OpenAPI checks, gateway health, bearer-auth rejection, registry discovery, and companion interactions).
-- `gateway-go/openapi.yaml`: OpenAPI 3.1 REST contract for CANIS Sett Gateway with `getGatewayHealth`, `listCanisCompanions`, `getCanisCompanion`, and `interactWithCanisCompanion`.
-- `gateway-go/main.go`: authenticated Go HTTP server backed by the native CANIS bridge.
-- `gateway-go/native/`: Go/C++ native bridge and tests.
+## Local verification
 
-The exact DIG runflow and OpenAPI contract are preserved under `legacy/` in this branch. Their source commit is retained as provenance. The shell script is a verification runner, not itself the ChatGPT server. The OpenAPI file is a REST Action contract, not an MCP manifest.
+Requires Node.js 20 or later:
 
-## Runtime architecture
+```sh
+npm test
+DIG_MCP_BEARER_TOKEN='set-in-host-secret-manager' npm start
+```
 
-- Original CANIS REST server: Go gateway at `gateway-go/main.go` in the source repository.
-- Original ChatGPT-facing contract: OpenAPI 3.1 at `gateway-go/openapi.yaml`.
-- DIG verification runflow: `legacy/dig.sh`.
-- MCP compatibility scaffold: `server.mjs` (read-only status and envelope validation only).
+Never commit a production bearer token. Use the hosting provider's secret manager.
 
-The previously configured private CANIS Sett Gateway MCP endpoint is a separate existing integration; its reachability and current ChatGPT connection status have not been re-probed in this branch operation.
+## Historical source provenance
 
-## MCP scaffold
+A repository-wide commit search found commit `19dd0dc9c3548287d1dc1d0110049bc8d5aac087` in `Vanellye/olpirt-stride-next` (2026-11-30), message `feat(canis): add DIG verification and ChatGPT API contract`.
 
-- `dig_runtime_status`
-- `dig_validate_envelope`
+That historical commit contains:
+- `gateway-go/dig.sh`: Termux Bash verification runflow.
+- `gateway-go/openapi.yaml`: OpenAPI 3.1 REST contract for CANIS Sett Gateway.
+- `gateway-go/main.go`: authenticated Go HTTP server.
+- `gateway-go/native/`: Go/C++ bridge and tests.
 
-The scaffold is authenticated, read-only, and deliberately separate from the historical CANIS REST contract. It does not execute the DIG shell script or call the native CANIS gateway. No arbitrary shell, Git write, filesystem mutation, hardware, wallet, or publishing capability is enabled.
+The exact DIG runner and OpenAPI contract are preserved in `legacy/` on this branch. The shell script is a verification runner, not the ChatGPT server. The OpenAPI contract is a REST Actions contract, not an MCP manifest. The Go gateway is a separate runtime.
 
-## Deployment and ChatGPT reconnection
+## Release evidence
 
-The repository branch is not a live service. To reconnect ChatGPT, deploy the original Go gateway or the MCP adapter to a public HTTPS host, configure a bearer secret in the host's secret manager, and connect the private ChatGPT plugin to the correct endpoint and schema. The OpenAPI contract can support an Actions-style connector; the MCP adapter supports an MCP connection. Do not mix their transports.
-
-## Evidence status
-
-- `SOURCE_VERIFIED`: historical commit and source files inspected.
-- `SOURCE_PRESERVED`: DIG runflow and OpenAPI contract copied with source commit recorded.
-- `IMPLEMENTATION_PROPOSED`: compatibility MCP scaffold added.
-- `NOT_RUN`: no Go build, shell DIG run, MCP protocol test, deployment, live health check, or ChatGPT invocation was performed by this branch update.
-- `NOT_CONFIGURED_HERE`: no production bearer token or deployment secret is included.
+- Historical source: inspected and preserved with provenance.
+- Go/native gateway: a separate GitHub Actions run passed on `olpirt-stride-next` commit `681b1f39519ffa680df8e08676c1920e81b729c0`.
+- Transient MCP gateway: implementation and tests committed; its own CI result must be checked before claiming tests passed.
+- Deployment, live endpoint health, production token configuration, private ChatGPT connection, and live companion interaction: not verified by these commits.
+- `main` has not been modified or merged.
