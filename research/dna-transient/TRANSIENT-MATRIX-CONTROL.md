@@ -52,7 +52,8 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 
 - [x] Existing control contract and three public structural reference records fetched from the feature branch.
 - [x] Kotlin implementation and JUnit test source added to the isolated feature branch.
-- [ ] Gradle/JUnit execution in a build environment.
+- [x] Kotlin source compiled with `kotlinc`; smoke checks passed for ordering, segmentation, slope, clock-regression reporting, evidence separation, unit rejection, finite-value rejection, and duplicate-index rejection.
+- [ ] Gradle/JUnit test task execution in the repository build environment.
 - [ ] Official RCSB coordinate downloads, immutable local copies, SHA-256 digests, and wwPDB validation reports.
 - [ ] Independent evidence review of any future biological association claim.
 
