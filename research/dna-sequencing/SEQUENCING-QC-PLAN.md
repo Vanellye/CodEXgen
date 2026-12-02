@@ -87,7 +87,7 @@ This is an evidence-validation boundary, not a process launcher. It does not cal
 - [x] GenBank accession/annotation intake parser and tests.
 - [x] Explicit reference manifest validator and tests.
 - [x] Alignment run provenance contract and tests added; CI passed on commit d048d73.\n- [x] Alignment input layout/provenance/QC gate and tests added; CI passed on commit 4be2be9.
-- [ ] Alignment execution adapter and pinned tool selection.
+- [x] Pinned alignment execution evidence gate and tests added; latest CI pending.\n- [ ] Alignment process runner and pinned tool selection.
 - [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
 - [ ] Independently verified reference selection for a specific dataset.
 - [ ] Alignment execution, BAM/CRAM QC, and VCF validation.
