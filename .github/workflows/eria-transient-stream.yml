@@ -8,6 +8,7 @@ on:
       - "app/src/main/java/com/vanellye/eria/research/**"
       - "app/src/test/java/com/vanellye/eria/research/**"
       - "research/dna-transient/**"
+      - "tools/dig/**"
       - ".github/workflows/eria-transient-stream.yml"
       - "app/build.gradle.kts"
       - "gradle/**"
@@ -35,6 +36,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Run ERIA unit tests
         run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+  dig-ingress-inspection:
+    name: DIG.tool lossless-ingress inspection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/eria-dna-transient-matrix
+      - name: Inspect zero-droppage contract
+        run: bash tools/dig/verify_eria_transient_ingress.sh
 
   reference-coordinate-ingestion:
     name: Fetch and checksum public PDB references
