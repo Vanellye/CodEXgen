@@ -40,6 +40,19 @@ targets:
         INFOPLIST_FILE: Sources/OrchidKeyboard/Info.plist
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+  LOTUS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/LotusApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vanellye.lotus.ios
+        PRODUCT_NAME: LOTUS
+        INFOPLIST_KEY_CFBundleDisplayName: LOTUS
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   ERIA:
     build:
