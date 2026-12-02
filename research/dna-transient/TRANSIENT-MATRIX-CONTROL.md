@@ -26,7 +26,7 @@ The Kotlin analyzer:
 4. emits mean, minimum, maximum, net change, and endpoint slope where elapsed time is valid;
 5. retains source digests and labels output as derived, with an explicit non-causality interpretation.
 
-A future extension may add preregistered change-point detection, lagged cross-correlation, and uncertainty propagation. These must be benchmarked against shuffled-order, mirrored/symmetric, duplicate-input, missingness, and unit-mismatch controls before use.
+The paired-stream extension now computes signed asymmetry `L - R` and normalized asymmetry `(L - R) / (abs(L) + abs(R) + epsilon)`. Pairing requires matching ascending event indices, matching units, valid source digests, and timestamps within a predeclared tolerance. `epsilon` and timestamp tolerance are explicit analysis parameters. Symmetric and mirrored-stream fixtures are controls; asymmetry remains a descriptive property, not a biological effect. Future change-point detection, lagged cross-correlation, and uncertainty propagation must be preregistered and benchmarked against shuffled-order, mirrored/symmetric, duplicate-input, missingness, and unit-mismatch controls.
 
 ## Data flow
 
@@ -51,7 +51,7 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 ## Verification status
 
 - [x] Existing control contract and three public structural reference records fetched from the feature branch.
-- [x] Kotlin implementation and eight JUnit test methods added to the isolated feature branch.
+- [x] Kotlin time-series core and paired-stream asymmetry analyzer added to the isolated feature branch; thirteen JUnit test methods now cover both analyzers.
 - [x] Kotlin source compiled with `kotlinc`; eight repository test methods executed successfully in an isolated local harness using JUnit-compatible assertion stubs.
 - [x] Edge cases include partial final windows, timestamp regressions, signed-Long timestamp-span overflow, evidence separation, empty streams, mixed units, duplicate event indices, invalid digests, and non-finite values.
 - [x] GitHub Actions workflow added for the real Gradle unit-test task and official RCSB mmCIF download/checksum artifact.
@@ -64,7 +64,8 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Validation mmCIF reports parsed successfully; report dates: 1ZF0 (2026-03-08), 339D (2026-03-05), 1ZNA (2026-03-08).
 - [x] Validation report artifact `eria-wwpdb-validation-reports` retained in workflow run `46813650841`; artifact ID `15571098909`, expires 2027-01-01.
 - [x] Preliminary structural-quality review recorded: clashscore / bond RMSZ — 1ZF0 6.29 / 0.28; 339D 7.78 / 0.47; 1ZNA 56.00 / 0.99. 1ZNA also reports one centric diffraction outlier; treat it as a quality caveat, not a clean reference.
-- [ ] Latest branch-head Gradle/JUnit workflow completion (previous run `46813315250` passed).
+- [x] Paired-stream asymmetry analyzer added with signed and normalized differences, strict event alignment, unit checks, source digests, and declared timestamp tolerance; symmetric/mirrored fixtures added.
+- [ ] Latest branch-head Gradle/JUnit workflow completion after the paired-asymmetry addition (previous run `46813315250` passed).
 - [ ] Independent scientific review of construct comparability and any future biological association claim.
 
 ## Literature basis
