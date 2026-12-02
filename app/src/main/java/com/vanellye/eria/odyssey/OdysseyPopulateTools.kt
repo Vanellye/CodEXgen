@@ -22,7 +22,7 @@ object OdysseyPopulateTools {
 
     /** One-to-many: prepare one addressed payload per unique recipient. */
     fun oneToMany(plan: OdysseyTransmissionPlan, recipientText: String): Map<String, ByteArray> {
-        val recipients = recipientText.split(",", "\\n", ";").map { it.trim() }
+        val recipients = recipientText.split(",", System.lineSeparator(), ";").map { it.trim() }
             .filter { it.isNotEmpty() }.distinct()
         require(recipients.isNotEmpty()) { "Add at least one recipient ID." }
         return GodMagicProtocol.expand(
