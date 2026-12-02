@@ -50,3 +50,11 @@ schemes:
       config: Debug
     archive:
       config: Release
+  LOTUS:
+    build:
+      targets:
+        LOTUS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
