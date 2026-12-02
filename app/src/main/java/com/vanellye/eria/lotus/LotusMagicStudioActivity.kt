@@ -22,6 +22,10 @@ class LotusMagicStudioActivity : Activity() {
     private lateinit var input: EditText
     private lateinit var code: EditText
     private lateinit var atomSummary: TextView
+    private lateinit var emojiInput: EditText
+    private lateinit var emojiPreview: LotusEmoji4DPreviewView
+    private lateinit var emojiDescription: TextView
+    private var currentEmojiDesign: LotusEmoji4D? = null
     private lateinit var result: TextView
     private lateinit var scripture: JSONArray
     private val atoms = mutableListOf<LotusAtom>()
@@ -52,6 +56,47 @@ class LotusMagicStudioActivity : Activity() {
             setTextColor(Color.rgb(211, 190, 235))
             setPadding(0, dp(5), 0, dp(12))
         })
+
+        root.addView(TextView(this).apply {
+            text = "✧ LOTUS 4D EMOJI INVENTION"
+            textSize = 18f
+            setTextColor(Color.rgb(249, 168, 212))
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            setPadding(0, dp(16), 0, dp(6))
+        })
+        root.addView(TextView(this).apply {
+            text = "Invent a layered emoji from glyph + color + spatial depth + temporal phase."
+            textSize = 12f
+            setTextColor(Color.rgb(211, 190, 235))
+            setPadding(0, 0, 0, dp(6))
+        })
+        emojiInput = EditText(this).apply {
+            setText("🌺")
+            hint = "Enter emoji seed"
+            setHintTextColor(Color.LTGRAY)
+            setTextColor(Color.WHITE)
+            textSize = 22f
+            isSingleLine = true
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            setBackgroundColor(Color.rgb(47, 39, 62))
+        }
+        root.addView(emojiInput, matchWrap())
+        emojiPreview = LotusEmoji4DPreviewView(this)
+        root.addView(emojiPreview, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(176)
+        ).apply { setMargins(0, dp(4), 0, dp(4)) })
+        val emojiActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        emojiActions.addView(actionButton("Invent 4D emoji") { inventEmoji() }, weighted())
+        emojiActions.addView(actionButton("Add to composition") { addEmojiToComposition() }, weighted())
+        root.addView(emojiActions)
+        emojiDescription = TextView(this).apply {
+            text = "Ready to invent · deterministic layered design"
+            textSize = 12f
+            setTextColor(Color.rgb(211, 190, 235))
+            setPadding(0, dp(4), 0, dp(12))
+            setTextIsSelectable(true)
+        }
+        root.addView(emojiDescription, matchWrap())
 
         input = EditText(this).apply {
             hint = "Write an expression. Unicode and line breaks are preserved."
@@ -119,6 +164,24 @@ class LotusMagicStudioActivity : Activity() {
         refreshSummary()
     }
 
+    private fun inventEmoji() {
+        runCatching { LotusEmoji4DEngine.invent(emojiInput.text?.toString().orEmpty()) }
+            .onSuccess { design ->
+                currentEmojiDesign = design
+                emojiPreview.show(design)
+                emojiDescription.text = LotusEmoji4DEngine.textCard(design) +
+                    "\n\n${design.representation}"
+            }
+            .onFailure { error -> emojiDescription.text = "Invention needs a valid emoji seed: ${error.message}" }
+    }
+
+    private fun addEmojiToComposition() {
+        if (currentEmojiDesign == null) inventEmoji()
+        val selected = currentEmojiDesign ?: return
+        atoms += LotusAtom(kind = "emoji4d", text = selected.representation)
+        refreshSummary()
+        result.text = "4D emoji design added as a portable Lotus composition atom."
+    }
     private fun addExpression() {
         val value = input.text?.toString().orEmpty()
         if (value.isEmpty()) {
