@@ -15,6 +15,10 @@ on:
       - "gradlew"
   workflow_dispatch:
 
+concurrency:
+  group: eria-transient-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
