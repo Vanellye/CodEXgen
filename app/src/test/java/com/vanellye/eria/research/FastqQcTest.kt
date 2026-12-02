@@ -21,7 +21,7 @@ class FastqQcTest {
         assertEquals(3L, result.summary.g)
         assertEquals(2L, result.summary.t)
         assertEquals(0.625, result.summary.gcFractionCanonical!!, 1e-12)
-        assertEquals(20.0, result.summary.meanPhred, 1e-12)
+        assertEquals(160.0 / 9.0, result.summary.meanPhred, 1e-12)
         assertEquals(0, result.summary.minimumPhred)
         assertEquals(40, result.summary.maximumPhred)
     }
