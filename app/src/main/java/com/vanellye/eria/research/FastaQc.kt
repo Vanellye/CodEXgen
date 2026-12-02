@@ -25,6 +25,8 @@ data class FastaQcResult(
         "Descriptive sequence/reference QC only; no organism identity or biological function is inferred."
 )
 
+class FastaValidationException(message: String) : IllegalArgumentException(message)
+
 object FastaQc {
     private const val IUPAC_BASES = "ACGTRYSWKMBDHVN"
 
@@ -48,11 +50,11 @@ object FastaQc {
                 lineNumber++
                 if (line.startsWith(">")) {
                     if (line.length == 1 || line.substring(1).isBlank()) {
-                        throw FastqValidationException("Empty FASTA header at line $lineNumber.")
+                        throw FastaValidationException("Empty FASTA header at line $lineNumber.")
                     }
                     if (sawHeader) {
                         if (currentLength == 0L) {
-                            throw FastqValidationException("Empty FASTA sequence before line $lineNumber.")
+                            throw FastaValidationException("Empty FASTA sequence before line $lineNumber.")
                         }
                         lengths.add(currentLength)
                     }
@@ -61,13 +63,13 @@ object FastaQc {
                     currentLength = 0L
                 } else {
                     if (!sawHeader) {
-                        throw FastqValidationException("Sequence data before first FASTA header at line $lineNumber.")
+                        throw FastaValidationException("Sequence data before first FASTA header at line $lineNumber.")
                     }
                     if (line.isEmpty()) continue
                     line.forEach { raw ->
                         val base = raw.uppercaseChar()
                         if (base !in IUPAC_BASES) {
-                            throw FastqValidationException("Invalid IUPAC DNA symbol '$raw' at line $lineNumber.")
+                            throw FastaValidationException("Invalid IUPAC DNA symbol '$raw' at line $lineNumber.")
                         }
                         currentLength++
                         total++
@@ -81,8 +83,8 @@ object FastaQc {
                     }
                 }
             }
-            if (!sawHeader) throw FastqValidationException("FASTA input contains no records.")
-            if (currentLength == 0L) throw FastqValidationException("Final FASTA record has an empty sequence.")
+            if (!sawHeader) throw FastaValidationException("FASTA input contains no records.")
+            if (currentLength == 0L) throw FastaValidationException("Final FASTA record has an empty sequence.")
             lengths.add(currentLength)
         }
 
