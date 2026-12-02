@@ -76,7 +76,7 @@ class LotusMagicStudioActivity : Activity() {
             setHintTextColor(Color.LTGRAY)
             setTextColor(Color.WHITE)
             textSize = 22f
-            singleLine = true
+            isSingleLine = true
             setPadding(dp(12), dp(8), dp(12), dp(8))
             setBackgroundColor(Color.rgb(47, 39, 62))
         }
