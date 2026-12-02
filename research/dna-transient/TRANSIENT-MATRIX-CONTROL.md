@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin core and CI workflow committed; repository Gradle/JUnit test task has passed on the preceding code commit; three official RCSB coordinate files and all three public wwPDB validation-report sets have been downloaded, checksummed, parsed, and retained as workflow artifacts. A Gradle/JUnit workflow run has passed; the newest branch-head rerun is still in progress.
+**Status:** Kotlin stream and paired-asymmetry analyzers committed; 13 JUnit test methods are covered by successful Gradle/Android CI. Official RCSB coordinates and wwPDB validation reports for three reference entries were retrieved, checksum-verified, and retained as workflow artifacts. Latest full verification: workflow run `46813826118` on commit `9c7766954df28db05a15a37864d5bc389cd8a9c7` — all three jobs passed.
 
 ## Purpose and boundary
 
@@ -52,7 +52,7 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 
 - [x] Existing control contract and three public structural reference records fetched from the feature branch.
 - [x] Kotlin time-series core and paired-stream asymmetry analyzer added to the isolated feature branch; thirteen JUnit test methods now cover both analyzers.
-- [x] Kotlin source compiled with `kotlinc`; eight repository test methods executed successfully in an isolated local harness using JUnit-compatible assertion stubs.
+- [x] Kotlin/Android Gradle unit-test job passed in workflow runs `46813803361` and `46813826118`, including the paired-asymmetry test suite.
 - [x] Edge cases include partial final windows, timestamp regressions, signed-Long timestamp-span overflow, evidence separation, empty streams, mixed units, duplicate event indices, invalid digests, and non-finite values.
 - [x] GitHub Actions workflow added for the real Gradle unit-test task and official RCSB mmCIF download/checksum artifact.
 - [x] Repository Gradle/JUnit task passed in workflow run `46813230312` on commit `24399887888c16fc808295113d31c9be6b285b9c`.
@@ -65,9 +65,19 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Validation report artifact `eria-wwpdb-validation-reports` retained in workflow run `46813650841`; artifact ID `15571098909`, expires 2027-01-01.
 - [x] Preliminary structural-quality review recorded: clashscore / bond RMSZ — 1ZF0 6.29 / 0.28; 339D 7.78 / 0.47; 1ZNA 56.00 / 0.99. 1ZNA also reports one centric diffraction outlier; treat it as a quality caveat, not a clean reference.
 - [x] Paired-stream asymmetry analyzer added with signed and normalized differences, strict event alignment, unit checks, source digests, and declared timestamp tolerance; symmetric/mirrored fixtures added.
-- [ ] Latest branch-head Gradle/JUnit workflow completion after the paired-asymmetry addition (previous run `46813315250` passed).
+- [x] Latest full workflow run `46813826118` passed all three jobs: Kotlin/Android unit tests, RCSB coordinate retrieval, and wwPDB validation-report retrieval. The paired-asymmetry code/test commit `59f0f01b9f7b54df6d23f156d050559a44581cfe` was also tested successfully in run `46813803361`.
 - [ ] Independent scientific review of construct comparability and any future biological association claim.
+- [ ] Add a reproducible structural-reference comparison layer only after construct metadata, chain mapping, missing-residue coverage, and validation outliers are reviewed; do not pool unlike A-, B-, and Z-DNA constructs as if they were interchangeable.
 
 ## Literature basis
 
 DNA molecular-dynamics trajectories provide time-resolved structural information, but enhanced sampling is needed for some slow conformational transitions; see the 2024 review, DOI `10.1002/wcms.1712`. Time-resolved IR methods cover broad timescales and require careful synchronization and sample-context reporting. These support time-aware analysis, not an inference that a software-generated stream changes biology.
+
+
+## Latest verified CI artifacts
+
+Workflow run `46813826118` completed successfully on `feature/eria-dna-transient-matrix` at commit `9c7766954df28db05a15a37864d5bc389cd8a9c7`.
+
+- Coordinate artifact: `eria-dna-reference-coordinates`, artifact ID `15572750339`, GitHub SHA-256 digest `d85bf608d4cc5e77b07a5859c17f75811603fd6c5ff23b58207952ddc579db97`, expires 2027-01-01. [Download from workflow run](https://github.com/Vanellye/CodEXgen/actions/runs/46813826118/artifacts/15572750339).
+- Validation artifact: `eria-wwpdb-validation-reports`, artifact ID `15572029492`, GitHub SHA-256 digest `31eabe1dcbd7c071ff20756b3d77324fb7ba84b7d3f43bcd476a52877ed60fa0`, expires 2027-01-01. [Download from workflow run](https://github.com/Vanellye/CodEXgen/actions/runs/46813826118/artifacts/15572029492).
+- These are immutable workflow outputs; artifact digests are the values reported by GitHub Actions. Earlier report artifact `15571098909` was independently downloaded and its manifest checksums verified.
