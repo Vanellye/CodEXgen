@@ -15,7 +15,7 @@ Planned inputs:
 - FASTQ for raw reads;
 - FASTA and GenBank for reference sequences and annotated records;
 - BAM/CRAM for aligned reads;
-- VCF for called variants.
+- VCF for called variants;\n- SAM text for readable alignment records. BAM/CRAM remain binary formats requiring a separately pinned decoder.
 
 For every supplied dataset, retain the original bytes or a durable source reference, SHA-256 digest, file size, acquisition/source, retrieval time, declared sample/library identifiers, instrument and library metadata when supplied, and consent/authorization status. Do not infer missing metadata. Preserve original files unchanged.
 
@@ -92,7 +92,7 @@ This is an evidence-validation boundary, not a process launcher. It does not cal
 - [ ] Alignment process runner and pinned tool selection.
 - [ ] Actual authorized FASTQ/FASTA/GenBank/BAM/CRAM/VCF dataset intake.
 - [ ] Independently verified reference selection for a specific dataset.
-- [ ] Alignment execution, BAM/CRAM QC, and VCF validation.
+- [ ] Alignment execution, BAM/CRAM binary QC/index/coverage validation, and independent VCF semantic/reference validation.
 
 The three existing RCSB DNA structures (1ZF0, 339D, 1ZNA) remain structural research references, not substitutes for a sequencing reference genome or sequencing dataset. Their structural classes and wwPDB validation caveats must remain explicit; do not pool them as interchangeable sequences.
 
