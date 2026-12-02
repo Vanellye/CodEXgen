@@ -51,3 +51,10 @@ Odyssey is a standalone Android application (`com.vanellye.odyssey`) using norma
 3. Add replay protection, idempotency keys, signed acknowledgements, rate limits, and server-side audit correlation.
 4. Run physical-device tests across carrier connectivity transitions, airplane-mode changes, timeouts, retries, and app process death.
 5. Obtain a successful CI artifact and inspect its package metadata and signature before distribution.
+
+## DIG / CANIS governance alignment
+
+- The DIG validation script in Vanellye/Olpirt-Stride-Next is a repository validation harness, not a runtime transport component. Its current GitHub Actions run passed the host CMake/CANIS CLI/CTest stage, DIG Python and shell contracts, Ɣơ C++/LLVM backend checks, and Android NDK arm64 build. Its iOS simulator stage was cancelled and is not counted as passing.
+- CANIS companion identity and consent logic remain in the separate Olpirt-Stride-Next project. The CANIS consent ledger records explicit decisions; a ledger entry is not itself an authorization grant. Capability gates are fail-closed, and external-device operations require fresh per-action human confirmation.
+- Odyssey must not infer CANIS companion identity, import pet data, or execute companion/device actions from a transmission envelope. Any future CANIS bridge must use authenticated, scoped integration, explicit owner consent, and per-action confirmation; provider and memory consent stay disabled unless separately granted.
+- No DIG.tool or CANIS.tool runtime endpoint was available as a callable ChatGPT tool in this session. The repository's actual DIG script and CANIS source contracts were inspected; the corresponding existing CI checks were verified from their recorded job results rather than claiming a local Termux execution.
