@@ -80,6 +80,7 @@ class OdysseyCellularTransport(private val context: Context) {
                         envelopeId = obj.getString("envelopeId"),
                         createdAtEpochMs = obj.getLong("createdAtEpochMs"),
                         atomCount = obj.getInt("atomCount"),
+                        channel = obj.optString("channel", "GODMAGIC"),
                         sha256 = obj.getString("sha256"),
                         encryptedPayloadBase64 = obj.getString("payload"),
                         ivBase64 = obj.getString("iv")
