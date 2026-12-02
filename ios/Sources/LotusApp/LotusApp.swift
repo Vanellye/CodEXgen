@@ -152,7 +152,7 @@ private struct LotusHomeView: View {
             .padding()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         selectedCategory = "All"
                         searchText = ""
