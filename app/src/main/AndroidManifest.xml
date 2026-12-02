@@ -37,6 +37,10 @@
             android:name=".lotus.LotusBroadcastConsoleActivity"
             android:label="Odyssey • GODmagic Broadcast"
             android:exported="false" />
+        <activity
+            android:name=".odyssey.OdysseyBroadcastConsoleActivity"
+            android:label="Odyssey • SIM Broadcaster"
+            android:exported="false" />
         <service
             android:name=".orchid.OrchidSymbolImeService"
             android:process=":orchid_ime"
