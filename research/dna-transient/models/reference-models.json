@@ -32,7 +32,16 @@
       "coordinate_sha256": "bcd8f46f4ff095092e5175264eb3a38accce3b44fc42013149c60cf9a6e642ff",
       "retrieved_at_utc": "2026-12-02T04:54:40Z",
       "source_file_url": "https://files.rcsb.org/download/1zf0.cif",
-      "validation_report_status": "not_yet_retrieved_or_reviewed"
+      "validation_report_status": "not_yet_retrieved_or_reviewed",
+      "atom_site_records": 570,
+      "entity_sequence": "CCGTTAACGG",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86"
     },
     {
       "model_id": "RCSB-PDB-339D",
@@ -53,7 +62,15 @@
       "coordinate_sha256": "632c9c4067540d91d7297210673a7dc8a6a88e342c71c4584f7dcb3ca7faf7e4",
       "retrieved_at_utc": "2026-12-02T04:54:40Z",
       "source_file_url": "https://files.rcsb.org/download/339d.cif",
-      "validation_report_status": "not_yet_retrieved_or_reviewed"
+      "validation_report_status": "not_yet_retrieved_or_reviewed",
+      "atom_site_records": 178,
+      "entity_sequence": "GCGCGCGC",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86"
     },
     {
       "model_id": "RCSB-PDB-1ZNA",
@@ -74,7 +91,16 @@
       "coordinate_sha256": "d3c4d746fbd0b61662e445b9c87607afc31bf6d7255ead4ad6addc32989ae4de",
       "retrieved_at_utc": "2026-12-02T04:54:40Z",
       "source_file_url": "https://files.rcsb.org/download/1zna.cif",
-      "validation_report_status": "not_yet_retrieved_or_reviewed"
+      "validation_report_status": "not_yet_retrieved_or_reviewed",
+      "atom_site_records": 242,
+      "entity_sequence": "CGCG",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86"
     }
   ],
   "next_ingestion_requirements": [
