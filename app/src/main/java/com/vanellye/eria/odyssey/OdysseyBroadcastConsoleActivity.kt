@@ -27,6 +27,7 @@ class OdysseyBroadcastConsoleActivity : Activity() {
     private val beacon by lazy { OdysseyBluetoothBeacon(this) }
     private var preparedPlan: OdysseyTransmissionPlan? = null
     private var preparedFanOut: Map<String, ByteArray> = emptyMap()
+    private val pipeline = OdysseyAlternatingPipeline()
     private val permissionRequest = 7204
     private val modes = OdysseyTransmissionMode.values().toList()
 
@@ -98,7 +99,7 @@ class OdysseyBroadcastConsoleActivity : Activity() {
             }
         })
         status = TextView(this).apply {
-            text = "Ready. Select a channel and populate a many-to-one envelope. Nothing transmits until you tap Transmit."
+            text = "Ready. Select a channel and populate many-to-one and one-to-many. The alternating pipeline sends first, then receives, repeating only after each successful step."
             textSize = 14f
             setPadding(0, 24, 0, 0)
         }
@@ -144,7 +145,7 @@ class OdysseyBroadcastConsoleActivity : Activity() {
         }.onFailure { status.text = "One-to-many preparation failed: ${it.message}" }
     }
 
-    private fun transmit() {
+    private fun runNextPipelineStep() {\n        when (pipeline.nextDirection) {\n            OdysseyDirection.OUTBOUND -> transmit()\n            OdysseyDirection.INBOUND -> receive()\n        }\n    }\n\n    private fun transmit() {\n        runCatching { pipeline.requireNext(OdysseyDirection.OUTBOUND) }.onFailure {\n            status.text = it.message ?: "Pipeline direction mismatch."\n            return\n        }
         val plan = preparedPlan
         if (plan == null) {
             status.text = "Populate many-to-one before transmitting."
@@ -183,7 +184,7 @@ class OdysseyBroadcastConsoleActivity : Activity() {
         }
     }
 
-    private fun receive() {
+    private fun receive() {\n        runCatching { pipeline.requireNext(OdysseyDirection.INBOUND) }.onFailure {\n            status.text = it.message ?: "Pipeline direction mismatch."\n            return\n        }
         val url = endpoint.text?.toString().orEmpty().trim()
         if (!url.startsWith("https://", ignoreCase = true)) {
             status.text = "Enter a valid HTTPS receiver endpoint first."
