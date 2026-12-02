@@ -15,7 +15,7 @@ class SamQcTest {
 @SQ\tSN:chr1\tLN:100
 @SQ\tSN:chr2\tLN:200
 r1\t0\tchr1\t10\t60\t4M\t*\t0\t0\tACGT\tIIII
-r2\t1024\tchr1\t20\t10\t2M1I1M\t*\t0\t0\tACGTT\tIIIII
+r2\t1024\tchr1\t20\t10\t2M1I2M\t*\t0\t0\tACGTT\tIIIII
 r3\t4\t*\t0\t0\t*\t*\t0\t0\tN\t!
 """.replace("\\t", "\t")
 
