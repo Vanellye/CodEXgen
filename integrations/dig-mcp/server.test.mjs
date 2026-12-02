@@ -18,6 +18,9 @@ async function rpc(body, auth = true) {
   const response = await fetch(base + "/mcp", { method: "POST", headers, body: JSON.stringify(body) });
   return { response, body: response.status === 202 ? null : await response.json() };
 }
+async function call(name, args, id = 20) {
+  return rpc({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } });
+}
 
 test("health endpoint is available without exposing execution", async () => {
   const r = await fetch(base + "/health");
@@ -37,19 +40,44 @@ test("MCP initialize advertises protocol and tools", async () => {
   assert.deepEqual(listed.body.result.tools.map(x => x.name), ["dig_runtime_status", "dig_stage_request", "dig_get_request"]);
 });
 test("stages dry-run request transiently and retrieves it", async () => {
-  const staged = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "dig_stage_request", arguments: { request_id: "test-001", operation: "verify_source", scope: ["commit-integrity"], dry_run: true } } });
+  const staged = await call("dig_stage_request", { request_id: "test-001", operation: "verify_source", scope: ["commit-integrity"], dry_run: true }, 3);
   assert.equal(staged.body.result.isError, undefined);
   const value = JSON.parse(staged.body.result.content[0].text);
   assert.equal(value.accepted, true);
   assert.equal(value.state, "STAGED_HOLD");
   assert.equal(value.action_taken, false);
-  const fetched = await rpc({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "dig_get_request", arguments: { request_id: "test-001" } } });
+  const fetched = await call("dig_get_request", { request_id: "test-001" }, 4);
   assert.equal(JSON.parse(fetched.body.result.content[0].text).found, true);
 });
 test("rejects non-dry-run requests and never executes them", async () => {
-  const r = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "dig_stage_request", arguments: { request_id: "unsafe-001", operation: "verify_source", scope: ["repo"], dry_run: false } } });
+  const r = await call("dig_stage_request", { request_id: "unsafe-001", operation: "verify_source", scope: ["repo"], dry_run: false }, 5);
   const value = JSON.parse(r.body.result.content[0].text);
   assert.equal(value.accepted, false);
   assert.equal(value.state, "REJECTED");
   assert.equal(value.action_taken, false);
+});
+test("rejects duplicate staged request IDs without replacing the first request", async () => {
+  const args = { request_id: "duplicate-001", operation: "inspect_status", scope: ["ci"], dry_run: true };
+  const first = await call("dig_stage_request", args, 6);
+  const second = await call("dig_stage_request", args, 7);
+  assert.equal(JSON.parse(first.body.result.content[0].text).accepted, true);
+  const rejected = JSON.parse(second.body.result.content[0].text);
+  assert.equal(rejected.accepted, false);
+  assert.equal(rejected.state, "CONFLICT");
+  const fetched = await call("dig_get_request", { request_id: "duplicate-001" }, 8);
+  assert.equal(JSON.parse(fetched.body.result.content[0].text).state, "STAGED_HOLD");
+});
+test("rejects unknown fields and malformed source commit identifiers", async () => {
+  const extra = await call("dig_stage_request", { request_id: "extra-001", operation: "verify_source", scope: ["repo"], dry_run: true, shell: "echo unsafe" }, 9);
+  assert.equal(JSON.parse(extra.body.result.content[0].text).accepted, false);
+  const badSha = await call("dig_stage_request", { request_id: "sha-001", operation: "verify_source", scope: ["repo"], source_commit: "not-a-sha", dry_run: true }, 10);
+  assert.equal(JSON.parse(badSha.body.result.content[0].text).accepted, false);
+});
+test("rejects unsupported content negotiation", async () => {
+  const response = await fetch(base + "/mcp", { method: "POST", headers: { authorization: "Bearer " + token, "content-type": "text/plain", accept: "text/plain" }, body: "{}" });
+  assert.equal(response.status, 406);
+});
+test("unknown MCP methods return method-not-found", async () => {
+  const result = await rpc({ jsonrpc: "2.0", id: 11, method: "resources/list" });
+  assert.equal(result.body.error.code, -32601);
 });
