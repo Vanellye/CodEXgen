@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin core and unit-test source committed; execution in this environment remains pending.
+**Status:** Kotlin core, unit-test source, and CI workflow committed; local Kotlin compile and isolated test harness passed; repository Gradle/CI execution and reference ingestion remain pending.
 
 ## Purpose and boundary
 
@@ -51,9 +51,12 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 ## Verification status
 
 - [x] Existing control contract and three public structural reference records fetched from the feature branch.
-- [x] Kotlin implementation and JUnit test source added to the isolated feature branch.
-- [x] Kotlin source compiled with `kotlinc`; smoke checks passed for ordering, segmentation, slope, clock-regression reporting, evidence separation, unit rejection, finite-value rejection, and duplicate-index rejection.
-- [ ] Gradle/JUnit test task execution in the repository build environment.
+- [x] Kotlin implementation and eight JUnit test methods added to the isolated feature branch.
+- [x] Kotlin source compiled with `kotlinc`; eight repository test methods executed successfully in an isolated local harness using JUnit-compatible assertion stubs.
+- [x] Edge cases include partial final windows, timestamp regressions, signed-Long timestamp-span overflow, evidence separation, empty streams, mixed units, duplicate event indices, invalid digests, and non-finite values.
+- [x] GitHub Actions workflow added for the real Gradle unit-test task and official RCSB mmCIF download/checksum artifact.
+- [ ] GitHub Actions / repository Gradle test result (workflow run not yet confirmed).
+- [ ] Official RCSB coordinate downloads, immutable artifact retrieval, SHA-256 digests, and wwPDB validation reports.
 - [ ] Official RCSB coordinate downloads, immutable local copies, SHA-256 digests, and wwPDB validation reports.
 - [ ] Independent evidence review of any future biological association claim.
 
