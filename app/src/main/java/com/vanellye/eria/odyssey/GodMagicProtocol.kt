@@ -13,7 +13,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Deterministic Lotus envelope: many source atoms converge into one authenticated
+ * Deterministic Odyssey envelope: many source atoms converge into one authenticated
  * envelope; one envelope can be expanded into individually addressed deliveries.
  *
  * The "GODmagic" label is the user's symbolic naming for this data protocol;
