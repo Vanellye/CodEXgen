@@ -1,9 +1,12 @@
 {
-  "name": "eria-dig-mcp-compat",
-  "version": "0.1.0",
+  "name": "eria-dig-transient-gateway",
+  "version": "0.2.0",
   "private": true,
-  "description": "Authenticated, read-only MCP compatibility scaffold for DIG recovery",
+  "description": "Authenticated, transient, dry-run-only DIG MCP gateway",
   "type": "module",
-  "scripts": { "start": "node server.mjs" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test server.test.mjs"
+  },
+  "engines": { "node": ">=20" }
 }
