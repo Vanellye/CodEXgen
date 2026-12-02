@@ -16,7 +16,7 @@ class VcfQcTest {
 #CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO\\tFORMAT\\tS1\\tS2
 chr1\\t10\\t.\\tA\\tG\\t40\\tPASS\\t.\\tGT:DP\\t0/1:20\\t./.:0
 chr2\\t200\\trs1\\tC\\tT\\t.\\tq10\\t.\\tGT:DP\\t1|1:8\\t0/0:12
-""".replace("\\\\t", "\\t")
+""".replace("\\\\t", "\t")
 
     @Test
     fun summarizesRecordsFiltersAndGenotypeMissingness() {
@@ -46,20 +46,20 @@ chr2\\t200\\trs1\\tC\\tT\\t.\\tq10\\t.\\tGT:DP\\t1|1:8\\t0/0:12
     @Test
     fun rejectsMissingHeaderUndeclaredContigAndOutOfBoundsPosition() {
         assertThrows(VcfValidationException::class.java) {
-            parse("#CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO\\nchr1\\t1\\t.\\tA\\tC\\t.\\tPASS\\t.\\n")
+            parse("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t1\t.\tA\tC\t.\tPASS\t.\n")
         }
         assertThrows(VcfValidationException::class.java) {
-            parse(valid.replace("chr1\\t10", "chr3\\t10"))
+            parse(valid.replace("chr1\t10", "chr3\t10"))
         }
         assertThrows(VcfValidationException::class.java) {
-            parse(valid.replace("chr1\\t10", "chr1\\t1001"))
+            parse(valid.replace("chr1\t10", "chr1\t1001"))
         }
     }
 
     @Test
     fun rejectsMalformedColumnsQualityAndGenotypes() {
         assertThrows(VcfValidationException::class.java) {
-            parse(valid.replace("40\\tPASS", "NaN\\tPASS"))
+            parse(valid.replace("40\tPASS", "NaN\tPASS"))
         }
         assertThrows(VcfValidationException::class.java) {
             parse(valid.replace("0/1:20", "0/x:20"))
@@ -75,7 +75,7 @@ chr2\\t200\\trs1\\tC\\tT\\t.\\tq10\\t.\\tGT:DP\\t1|1:8\\t0/0:12
 ##contig=<ID=ctg,length=20>
 #CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO
 ctg\\t3\\t.\\tA\\tC\\t10\\t.\\t.
-""".replace("\\\\t", "\\t")
+""".replace("\\\\t", "\t")
         val result = parse(text)
         assertEquals(emptyList<String>(), result.samples)
         assertEquals(0L, result.genotypeCalls)
