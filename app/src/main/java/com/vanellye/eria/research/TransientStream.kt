@@ -31,6 +31,7 @@ data class TransientWindow(
 data class TransientAnalysis(
     val unit: String,
     val evidenceClass: EvidenceClass,
+    val sourceEvidenceClasses: List<EvidenceClass>,
     val orderedPoints: List<TransientPoint>,
     val windows: List<TransientWindow>,
     val timestampRegressions: List<Long>,
@@ -89,7 +90,8 @@ object TransientStreamAnalyzer {
         val classes = points.map { it.evidenceClass }.distinct()
         return TransientAnalysis(
             unit = units.single(),
-            evidenceClass = if (classes.size == 1) EvidenceClass.DERIVED else EvidenceClass.HYPOTHESIS,
+            evidenceClass = EvidenceClass.DERIVED,
+            sourceEvidenceClasses = classes,
             orderedPoints = points.toList(),
             windows = windows,
             timestampRegressions = timestampRegressions,
