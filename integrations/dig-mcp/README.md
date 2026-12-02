@@ -1,47 +1,49 @@
-# DIG MCP compatibility recovery
+# DIG and CANIS ChatGPT interface recovery
 
-This directory starts a **new compatibility implementation**, not a claim that the historical DIG.tool source or its original schema has been recovered.
+This branch preserves recovered source artifacts and provides a separate MCP compatibility scaffold. It does not claim that every historical DIG component has been recovered or that the service is deployed.
 
-## Evidence and lineage
+## Recovered historical source
 
-The repository investigation covered both connected GitHub identities:
+A repository-wide commit search found:
 
-- `Vanellye`: CodEXgen/ERIA, CodEXgen-2, Ash, WANA, Manticore, DataEnvelopeMint, the-land-of-mu, the-land-of-mu-listening, olpirt-stride-next, Genesis38, spirit-workplay, and other visible repositories.
-- `vanellyetm-ux`: Lumi, Ash, write-access, and -ilk--mirror.
+- Commit: `19dd0dc9c3548287d1dc1d0110049bc8d5aac087`
+- Repository: `Vanellye/olpirt-stride-next`
+- Date: 2026-11-30
+- Message: `feat(canis): add DIG verification and ChatGPT API contract`
+- Parent: `d028b2309d0df092bc76f6bf8140763bf09d8084`
 
-The strongest reusable contracts found were:
+The commit adds:
+- `gateway-go/dig.sh`: Termux Bash verification runflow (Git hygiene, native companion registry, Go tests/build, OpenAPI checks, gateway health, bearer-auth rejection, registry discovery, and companion interactions).
+- `gateway-go/openapi.yaml`: OpenAPI 3.1 REST contract for CANIS Sett Gateway with `getGatewayHealth`, `listCanisCompanions`, `getCanisCompanion`, and `interactWithCanisCompanion`.
+- `gateway-go/main.go`: authenticated Go HTTP server backed by the native CANIS bridge.
+- `gateway-go/native/`: Go/C++ native bridge and tests.
 
-- Pantheon runtime and contract boundaries in `pantheon/RUNTIME-INTEGRATION.md`.
-- TRUE NORTH data envelope, provenance, validation, authorization, and adapter rules in `docs/TRUE-NORTH-DATA-ARCHITECTURE.md`.
-- GHOST–OLPIRT bridge and transfer schema in the $ilk mirror.
-- Lumi's evidence/promotion ladder and Ash's human-approved knowledge stewardship.
+The exact DIG runflow and OpenAPI contract are preserved under `legacy/` in this branch. Their source commit is retained as provenance. The shell script is a verification runner, not itself the ChatGPT server. The OpenAPI file is a REST Action contract, not an MCP manifest.
 
-No indexed source matching `DIG.tool` or `DIG_TOOL` was found. Non-indexed repositories/branches remain a search gap. Therefore this runtime is explicitly marked `COMPATIBILITY_SCAFFOLD`.
+## Runtime architecture
 
-## Exposed MCP tools
+- Original CANIS REST server: Go gateway at `gateway-go/main.go` in the source repository.
+- Original ChatGPT-facing contract: OpenAPI 3.1 at `gateway-go/openapi.yaml`.
+- DIG verification runflow: `legacy/dig.sh`.
+- MCP compatibility scaffold: `server.mjs` (read-only status and envelope validation only).
 
-- `dig_runtime_status`: reports runtime identity, state, and disabled capabilities.
-- `dig_validate_envelope`: validates a minimal request envelope and always returns `action_taken: false`. An approval reference is not authenticated approval.
+The previously configured private CANIS Sett Gateway MCP endpoint is a separate existing integration; its reachability and current ChatGPT connection status have not been re-probed in this branch operation.
 
-No shell, arbitrary code, filesystem mutation, Git write, remote fetch, hardware, wallet, or publication capability is present.
+## MCP scaffold
 
-## Run
+- `dig_runtime_status`
+- `dig_validate_envelope`
 
-Requires Node.js 18+.
+The scaffold is authenticated, read-only, and deliberately separate from the historical CANIS REST contract. It does not execute the DIG shell script or call the native CANIS gateway. No arbitrary shell, Git write, filesystem mutation, hardware, wallet, or publishing capability is enabled.
 
-```sh
-DIG_MCP_BEARER_TOKEN='set-a-long-random-secret-in-your-host-secret-store' PORT=8787 npm start
-```
+## Deployment and ChatGPT reconnection
 
-- Health: `GET /health`
-- MCP endpoint: `POST /mcp`
-- Transport: sessionless MCP Streamable HTTP JSON-RPC POST, protocol version `2025-03-26`.
-- Authentication: Bearer token required. Keep it in the hosting provider's secret store; never commit it or paste it into chat.
+The repository branch is not a live service. To reconnect ChatGPT, deploy the original Go gateway or the MCP adapter to a public HTTPS host, configure a bearer secret in the host's secret manager, and connect the private ChatGPT plugin to the correct endpoint and schema. The OpenAPI contract can support an Actions-style connector; the MCP adapter supports an MCP connection. Do not mix their transports.
 
-## ChatGPT connection
+## Evidence status
 
-After deployment to an HTTPS endpoint, configure a private ChatGPT MCP/plugin connection to the endpoint's `/mcp` path using bearer authentication. This repository commit alone does not create or activate that connection. Test with `initialize`, `tools/list`, `dig_runtime_status`, and `dig_validate_envelope` before enabling any further capability.
-
-## Recovery gate
-
-To restore the original interface faithfully, recover its historical tool names, JSON schemas, error behavior, transport assumptions, and authorization semantics from source/history or a known-good export. Add contract fixtures and compatibility tests before expanding the tool list. Keep the original and compatibility namespaces distinct until equivalence is demonstrated.
+- `SOURCE_VERIFIED`: historical commit and source files inspected.
+- `SOURCE_PRESERVED`: DIG runflow and OpenAPI contract copied with source commit recorded.
+- `IMPLEMENTATION_PROPOSED`: compatibility MCP scaffold added.
+- `NOT_RUN`: no Go build, shell DIG run, MCP protocol test, deployment, live health check, or ChatGPT invocation was performed by this branch update.
+- `NOT_CONFIGURED_HERE`: no production bearer token or deployment secret is included.
