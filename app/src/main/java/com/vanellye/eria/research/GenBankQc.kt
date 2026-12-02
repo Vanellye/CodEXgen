@@ -102,7 +102,7 @@ object GenBankQc {
     }
 
     private class RecordBuilder(locusLine: String, lineNumber: Long) {
-        val locus: String = valueAfterKey(locusLine, "LOCUS", lineNumber)
+        val locus: String = GenBankQc.valueAfterKey(locusLine, "LOCUS", lineNumber)
         var accession: String? = null
             private set
         var version: String? = null
@@ -131,7 +131,7 @@ object GenBankQc {
             line.forEach { raw ->
                 when {
                     raw.isWhitespace() || raw.isDigit() -> Unit
-                    raw.uppercaseChar() in IUPAC_BASES -> {
+                    raw.uppercaseChar() in GenBankQc.IUPAC_BASES -> {
                         val base = raw.uppercaseChar()
                         digest.update(base.code.toByte())
                         sequenceLength++
