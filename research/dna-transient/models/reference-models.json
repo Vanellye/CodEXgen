@@ -155,21 +155,35 @@
     "Use independent reference structures for any comparative analysis."
   ],
   "artifact": {
-    "workflow_run_id": 46813230312,
-    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813230312",
-    "artifact_id": 15572200798,
+    "workflow_run_id": 46813826118,
+    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813826118",
+    "artifact_id": 15572750339,
     "artifact_name": "eria-dna-reference-coordinates",
-    "artifact_sha256": "bae5f6a4b02fee53f329305611633d7e6ef9207e77415dac92ea8ced40ca5706",
-    "expires_at": "2027-01-01T04:54:40Z",
-    "manifest": "INGESTION-MANIFEST.txt"
+    "artifact_sha256": "d85bf608d4cc5e77b07a5859c17f75811603fd6c5ff23b58207952ddc579db97",
+    "expires_at": "2027-01-01T04:59:42Z",
+    "manifest": "INGESTION-MANIFEST.txt",
+    "digest_source": "GitHub Actions artifact metadata"
   },
   "validation_report_artifact": {
-    "workflow_run_id": 46813650841,
-    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813650841",
-    "artifact_id": 15571098909,
+    "workflow_run_id": 46813826118,
+    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813826118",
+    "artifact_id": 15572029492,
     "artifact_name": "eria-wwpdb-validation-reports",
-    "artifact_sha256": "46e952bfca8614e960de68856c840e2c24ec7fe8db60a1eb675a771833b6056f",
-    "expires_at": "2027-01-01T04:58:24Z",
-    "retrieved_files_per_accession": 6
+    "artifact_sha256": "31eabe1dcbd7c071ff20756b3d77324fb7ba84b7d3f43bcd476a52877ed60fa0",
+    "expires_at": "2027-01-01T04:59:49Z",
+    "retrieved_files_per_accession": 6,
+    "digest_source": "GitHub Actions artifact metadata"
+  },
+  "ci_verification": {
+    "latest_run_id": 46813826118,
+    "latest_commit": "9c7766954df28db05a15a37864d5bc389cd8a9c7",
+    "branch": "feature/eria-dna-transient-matrix",
+    "all_jobs": "success",
+    "jobs": [
+      "Kotlin / Android unit tests",
+      "Fetch and checksum public PDB references",
+      "Retrieve public wwPDB validation reports"
+    ],
+    "paired_asymmetry_test_run_id": 46813803361
   }
 }
