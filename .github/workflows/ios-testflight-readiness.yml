@@ -39,12 +39,12 @@ jobs:
       - name: Build LOTUS for iOS Simulator
         run: |
           set -o pipefail
-          xcodebuild -project ios/ERIA.xcodeproj \\
-            -scheme LOTUS \\
-            -sdk iphonesimulator \\
-            -configuration Debug \\
-            -destination 'generic/platform=iOS Simulator' \\
-            -derivedDataPath build/DerivedData \\
+          xcodebuild -project ios/ERIA.xcodeproj \
+            -scheme LOTUS \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO build
       - name: Upload unsigned simulator app artifacts
         uses: actions/upload-artifact@v4
