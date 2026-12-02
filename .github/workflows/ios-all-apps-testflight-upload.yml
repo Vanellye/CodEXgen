@@ -1,0 +1,149 @@
+name: iOS all-apps TestFlight upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_upload:
+        description: "I approve signed archives and App Store Connect uploads for ERIA and LOTUS"
+        required: true
+        type: boolean
+        default: false
+      include_lotus:
+        description: "Include standalone LOTUS app"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ios-testflight-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: inputs.confirm_upload == true
+    runs-on: macos-15
+    environment: testflight-release
+    timeout-minutes: 90
+    steps:
+      - name: Check out release branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ios-all-apps-upload-workflow
+          fetch-depth: 1
+      - name: Validate protected credentials
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          for name in TEAM_ID KEY_ID ISSUER_ID PRIVATE_KEY; do
+            if [[ -z "${!name}" ]]; then echo "::error::Missing protected secret: ${name}"; exit 1; fi
+          done
+          [[ "$TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]
+          [[ "$KEY_ID" =~ ^[A-Z0-9]{10}$ ]]
+          [[ "$ISSUER_ID" =~ ^[0-9a-fA-F-]{36}$ ]]
+          grep -q 'BEGIN PRIVATE KEY' <<< "$PRIVATE_KEY"
+      - name: Install tooling and generate Xcode project
+        run: |
+          set -euo pipefail
+          brew install xcodegen
+          gem install fastlane --no-document
+          xcodegen generate --spec ios/project.yml
+          xcodebuild -list -project ios/ERIA.xcodeproj
+      - name: Verify schemes, bundle IDs and keyboard extension declaration
+        run: |
+          set -euo pipefail
+          xcodebuild -showBuildSettings -project ios/ERIA.xcodeproj -scheme ERIA | grep -F 'PRODUCT_BUNDLE_IDENTIFIER = com.vanellye.eria.ios'
+          xcodebuild -showBuildSettings -project ios/ERIA.xcodeproj -scheme ERIA | grep -F 'PRODUCT_BUNDLE_IDENTIFIER = com.vanellye.eria.ios.orchid-keyboard'
+          xcodebuild -showBuildSettings -project ios/ERIA.xcodeproj -scheme LOTUS | grep -F 'PRODUCT_BUNDLE_IDENTIFIER = com.vanellye.lotus.ios'
+          /usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' ios/Sources/OrchidKeyboard/Info.plist | grep -q 'keyboard-service'
+      - name: Prepare temporary App Store Connect credentials
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          root=os.environ['RUNNER_TEMP']; key=os.environ['PRIVATE_KEY']
+          with open(os.path.join(root,'asc.json'),'w') as f: json.dump({'key_id':os.environ['KEY_ID'],'issuer_id':os.environ['ISSUER_ID'],'key':key,'in_house':False},f)
+          with open(os.path.join(root,'AuthKey.p8'),'w') as f: f.write(key)
+          os.chmod(os.path.join(root,'asc.json'),0o600); os.chmod(os.path.join(root,'AuthKey.p8'),0o600)
+          PY
+      - name: Archive ERIA with embedded ORCHID keyboard
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          xcodebuild archive -project ios/ERIA.xcodeproj -scheme ERIA -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ERIA.xcarchive" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          APP="$RUNNER_TEMP/ERIA.xcarchive/Products/Applications/ERIA.app"
+          test -d "$APP/PlugIns/OrchidKeyboard.appex"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" | grep -Fx 'com.vanellye.eria.ios'
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/PlugIns/OrchidKeyboard.appex/Info.plist" | grep -Fx 'com.vanellye.eria.ios.orchid-keyboard'
+          codesign --verify --deep --strict "$APP"
+      - name: Export ERIA IPA
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/export/ERIA"
+          cat > "$RUNNER_TEMP/Export-ERIA.plist" <<PLIST
+          <?xml version="1.0"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$TEAM_ID</string><key>uploadSymbols</key><true/><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ERIA.xcarchive" -exportPath "$RUNNER_TEMP/export/ERIA" -exportOptionsPlist "$RUNNER_TEMP/Export-ERIA.plist" -allowProvisioningUpdates
+          test -s "$RUNNER_TEMP/export/ERIA/ERIA.ipa"
+          shasum -a 256 "$RUNNER_TEMP/export/ERIA/ERIA.ipa" > "$RUNNER_TEMP/export/ERIA/ERIA.ipa.sha256"
+      - name: Archive LOTUS
+        if: inputs.include_lotus == true
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          xcodebuild archive -project ios/ERIA.xcodeproj -scheme LOTUS -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/LOTUS.xcarchive" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic MARKETING_VERSION=1.0 CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          APP="$RUNNER_TEMP/LOTUS.xcarchive/Products/Applications/LOTUS.app"
+          test -d "$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" | grep -Fx 'com.vanellye.lotus.ios'
+          codesign --verify --deep --strict "$APP"
+      - name: Export LOTUS IPA
+        if: inputs.include_lotus == true
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/export/LOTUS"
+          cat > "$RUNNER_TEMP/Export-LOTUS.plist" <<PLIST
+          <?xml version="1.0"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$TEAM_ID</string><key>uploadSymbols</key><true/><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/LOTUS.xcarchive" -exportPath "$RUNNER_TEMP/export/LOTUS" -exportOptionsPlist "$RUNNER_TEMP/Export-LOTUS.plist" -allowProvisioningUpdates
+          test -s "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa"
+          shasum -a 256 "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa" > "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa.sha256"
+      - name: Preserve signed IPA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-TestFlight-IPAs-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/export/ERIA/ERIA.ipa
+            ${{ runner.temp }}/export/ERIA/ERIA.ipa.sha256
+            ${{ runner.temp }}/export/LOTUS/LOTUS.ipa
+            ${{ runner.temp }}/export/LOTUS/LOTUS.ipa.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload ERIA to TestFlight
+        run: fastlane pilot upload --api_key_path "$RUNNER_TEMP/asc.json" --ipa "$RUNNER_TEMP/export/ERIA/ERIA.ipa" --skip_waiting_for_build_processing
+      - name: Upload LOTUS to TestFlight
+        if: inputs.include_lotus == true
+        run: fastlane pilot upload --api_key_path "$RUNNER_TEMP/asc.json" --ipa "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa" --skip_waiting_for_build_processing
+      - name: Clean temporary credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/asc.json"
