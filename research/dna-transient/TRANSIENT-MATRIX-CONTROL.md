@@ -3,7 +3,7 @@
 **Module:** `eria.transient_matrix`  
 **Study:** `ERIA-DNA-TRANSIENT-001`  
 **Branch:** `feature/eria-dna-transient-matrix`  
-**Status:** Kotlin core and CI workflow committed; repository Gradle/JUnit test task has passed on the preceding code commit; three official RCSB coordinate files have been downloaded, checksummed, parsed, and retained as a workflow artifact. Latest branch-head CI and wwPDB report review remain pending.
+**Status:** Kotlin core and CI workflow committed; repository Gradle/JUnit test task has passed on the preceding code commit; three official RCSB coordinate files and all three public wwPDB validation-report sets have been downloaded, checksummed, parsed, and retained as workflow artifacts. A Gradle/JUnit workflow run has passed; the newest branch-head rerun is still in progress.
 
 ## Purpose and boundary
 
@@ -58,10 +58,14 @@ Read-only ingestion of appropriately authorized external data and in-silico/lite
 - [x] Repository Gradle/JUnit task passed in workflow run `46813230312` on commit `24399887888c16fc808295113d31c9be6b285b9c`.
 - [x] Official RCSB coordinate files for 1ZF0, 339D, and 1ZNA downloaded successfully; all three SHA-256 checksums independently re-verified after artifact download.
 - [x] All three files passed mmCIF parsing with Biopython; atom-site records were found (570, 178, and 242 respectively).
-- [x] Retrieval artifact `eria-dna-reference-coordinates` retained in GitHub Actions run `46813230312`; artifact ID `15572200798`, expires 2027-01-01.
-- [ ] Latest branch-head Gradle/JUnit workflow run completion.
-- [ ] Official wwPDB validation reports retrieved, checksummed, and reviewed.
-- [ ] Independent evidence review of any future biological association claim.
+- [x] Retrieval artifact `eria-dna-reference-coordinates` retained in GitHub Actions run `46813650841`; artifact ID `15570974977`, expires 2027-01-01.
+- [x] Official wwPDB validation report sets retrieved for all three entries: summary PDF, full PDF, validation mmCIF, XML, and two map-coefficient mmCIF files per accession.
+- [x] All downloaded report files passed gzip integrity checks; all 25 files listed in the report SHA256SUMS manifest independently verified after artifact download.
+- [x] Validation mmCIF reports parsed successfully; report dates: 1ZF0 (2026-03-08), 339D (2026-03-05), 1ZNA (2026-03-08).
+- [x] Validation report artifact `eria-wwpdb-validation-reports` retained in workflow run `46813650841`; artifact ID `15571098909`, expires 2027-01-01.
+- [x] Preliminary structural-quality review recorded: clashscore / bond RMSZ — 1ZF0 6.29 / 0.28; 339D 7.78 / 0.47; 1ZNA 56.00 / 0.99. 1ZNA also reports one centric diffraction outlier; treat it as a quality caveat, not a clean reference.
+- [ ] Latest branch-head Gradle/JUnit workflow completion (previous run `46813315250` passed).
+- [ ] Independent scientific review of construct comparability and any future biological association claim.
 
 ## Literature basis
 
