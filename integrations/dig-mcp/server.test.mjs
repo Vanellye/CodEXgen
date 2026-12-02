@@ -10,7 +10,7 @@ test.before(async () => {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   base = "http://127.0.0.1:" + server.address().port;
 });
-test.after(async () => { await new Promise(resolve => server.close(resolve)); });
+test.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
 
 async function rpc(body, auth = true) {
   const headers = { "content-type": "application/json", accept: "application/json, text/event-stream" };
