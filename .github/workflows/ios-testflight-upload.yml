@@ -1,9 +1,9 @@
-name: ERIA TestFlight upload
+name: ERIA and LOTUS TestFlight upload
 on:
   workflow_dispatch:
     inputs:
       confirm_upload:
-        description: "I approve archiving and uploading this ERIA build to App Store Connect TestFlight"
+        description: "I approve archiving and uploading ERIA and LOTUS builds to App Store Connect TestFlight"
         required: true
         type: boolean
         default: false
@@ -115,7 +115,7 @@ jobs:
       - name: Preserve signed IPA as a downloadable build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ERIA-TestFlight-IPA
+          name: ERIA-LOTUS-TestFlight-IPAs
           path: |
             ${{ runner.temp }}/export/ERIA.ipa
             ${{ runner.temp }}/export/ERIA.ipa.sha256
