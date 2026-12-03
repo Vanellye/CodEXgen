@@ -106,11 +106,18 @@ private struct OverviewView: View {
                             Label("Copied \(copiedSymbol) to clipboard", systemImage: "checkmark.circle.fill")
                                 .font(.footnote.weight(.medium))
                                 .foregroundStyle(.green)
-                                .accessibilityLiveRegion(.polite)
                         }
                         if visibleSymbols.isEmpty {
-                            ContentUnavailableView("No symbols found", systemImage: "magnifyingglass",
-                                                   description: Text("Try another search or switch back to all symbols."))
+                            VStack(spacing: 8) {
+                                Image(systemName: "magnifyingglass")
+                                    .font(.title2)
+                                    .foregroundStyle(.secondary)
+                                Text("No symbols found").font(.headline)
+                                Text("Try another search or switch back to all symbols.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 18)
                         }
                     }
                     .padding(18)
@@ -192,7 +199,7 @@ private struct OrchidGuideView: View {
             }
             .navigationTitle("ORCHID setup")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Reset") { completedSteps.removeAll() }
                         .disabled(completedSteps.isEmpty)
                 }
