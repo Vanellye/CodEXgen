@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "device": "GoldStar MV-1515W",
+  "physical_device_state": "UNKNOWN_NOT_VERIFIED",
+  "software_workflow_state": "NO_HARDWARE_OPERATION_PERFORMED",
+  "external_control_interface": "NOT_QUALIFIED",
+  "magnetron_command": "PROHIBITED",
+  "rf_output_command": "PROHIBITED",
+  "gas_delivery_command": "PROHIBITED",
+  "interlock_modification": "PROHIBITED",
+  "biological_exposure": "PROHIBITED",
+  "element_registry_role": "METADATA_ONLY",
+  "reason": "This repository has no qualified exposure system, validated biological protocol, or independently reviewed safety case. The software must not operate or modify a household microwave.",
+  "truthfulness_rule": "Do not claim the appliance is physically disconnected, disabled, safe, or measured unless an independent observation establishes that fact."
+}
