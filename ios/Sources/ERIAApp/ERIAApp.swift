@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct ERIAApp: App {
@@ -28,6 +29,21 @@ private struct ERIAHomeView: View {
 
 private struct OverviewView: View {
     private let symbols = ["✦", "⟡", "⌘", "∞", "△", "○", "□", "→", "←", "↑", "↓", "✓"]
+    @AppStorage("eria.favoriteSymbols") private var favoriteSymbolsRaw = ""
+    @State private var searchText = ""
+    @State private var showFavoritesOnly = false
+    @State private var copiedSymbol: String?
+
+    private var favorites: Set<String> {
+        Set(favoriteSymbolsRaw.split(separator: "|").map(String.init))
+    }
+
+    private var visibleSymbols: [String] {
+        symbols.filter { symbol in
+            (!showFavoritesOnly || favorites.contains(symbol)) &&
+            (searchText.isEmpty || symbol.localizedStandardContains(searchText))
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -37,30 +53,71 @@ private struct OverviewView: View {
                         Text("ERIA").font(.system(size: 36, weight: .bold, design: .rounded))
                         Text("A considered space for expression, language, and creation.")
                             .font(.title3).foregroundStyle(.secondary)
+                        Label("Tap a symbol to copy it. Save favorites for quick access.", systemImage: "hand.tap")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(20)
                     .background(.indigo.opacity(0.10), in: RoundedRectangle(cornerRadius: 22))
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Label("ORCHID symbol keyboard", systemImage: "keyboard")
-                            .font(.headline)
-                        Text("A compact, offline keyboard extension for inserting expressive symbols wherever iOS allows third-party keyboards.")
-                            .foregroundStyle(.secondary)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 10) {
-                            ForEach(symbols, id: \.self) { symbol in
-                                Text(symbol)
-                                    .font(.system(size: 27))
-                                    .frame(maxWidth: .infinity, minHeight: 54)
-                                    .background(.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+                        HStack {
+                            Label("Symbol studio", systemImage: "square.grid.3x3")
+                                .font(.headline)
+                            Spacer()
+                            Button(showFavoritesOnly ? "All symbols" : "Favorites") {
+                                showFavoritesOnly.toggle()
                             }
+                            .font(.subheadline.weight(.semibold))
+                        }
+                        TextField("Search symbols", text: $searchText)
+                            .textFieldStyle(.roundedBorder)
+                            .accessibilityLabel("Search symbols")
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 10) {
+                            ForEach(visibleSymbols, id: \.self) { symbol in
+                                VStack(spacing: 5) {
+                                    Button {
+                                        UIPasteboard.general.string = symbol
+                                        copiedSymbol = symbol
+                                    } label: {
+                                        Text(symbol)
+                                            .font(.system(size: 27))
+                                            .frame(maxWidth: .infinity, minHeight: 48)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Copy symbol \(symbol)")
+                                    Button {
+                                        toggleFavorite(symbol)
+                                    } label: {
+                                        Label(favorites.contains(symbol) ? "Saved" : "Save",
+                                              systemImage: favorites.contains(symbol) ? "star.fill" : "star")
+                                            .font(.caption2)
+                                            .foregroundStyle(favorites.contains(symbol) ? .yellow : .secondary)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                .padding(8)
+                                .background(.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+                            }
+                        }
+                        if let copiedSymbol {
+                            Label("Copied \(copiedSymbol) to clipboard", systemImage: "checkmark.circle.fill")
+                                .font(.footnote.weight(.medium))
+                                .foregroundStyle(.green)
+                                .accessibilityLiveRegion(.polite)
+                        }
+                        if visibleSymbols.isEmpty {
+                            ContentUnavailableView("No symbols found", systemImage: "magnifyingglass",
+                                                   description: Text("Try another search or switch back to all symbols."))
                         }
                     }
                     .padding(18)
                     .background(.background, in: RoundedRectangle(cornerRadius: 20))
                     .overlay(RoundedRectangle(cornerRadius: 20).stroke(.primary.opacity(0.08)))
 
-                    Label("Designed to work without Full Access", systemImage: "lock.shield")
+                    Label("Designed to work without keyboard Full Access", systemImage: "lock.shield")
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
@@ -68,6 +125,13 @@ private struct OverviewView: View {
             }
             .navigationTitle("Your workspace")
         }
+    }
+
+    private func toggleFavorite(_ symbol: String) {
+        var updated = favorites
+        if updated.contains(symbol) { updated.remove(symbol) }
+        else { updated.insert(symbol) }
+        favoriteSymbolsRaw = updated.sorted().joined(separator: "|")
     }
 }
 
@@ -78,21 +142,40 @@ private struct OrchidGuideView: View {
         "Tap Add New Keyboard and choose ORCHID.",
         "In a text field, switch keyboards using the globe key."
     ]
+    @State private var completedSteps: Set<Int> = []
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("Setup progress").font(.headline)
+                            Spacer()
+                            Text("\(completedSteps.count) of \(steps.count)")
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                        ProgressView(value: Double(completedSteps.count), total: Double(steps.count))
+                    }
+                    .padding(.vertical, 5)
+                }
                 Section("Enable ORCHID") {
                     ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                        HStack(alignment: .top, spacing: 12) {
-                            Text("\(index + 1)")
-                                .font(.caption.bold())
-                                .foregroundStyle(.white)
-                                .frame(width: 25, height: 25)
-                                .background(.indigo, in: Circle())
-                            Text(step)
+                        Button {
+                            if completedSteps.contains(index) { completedSteps.remove(index) }
+                            else { completedSteps.insert(index) }
+                        } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: completedSteps.contains(index) ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(completedSteps.contains(index) ? .green : .secondary)
+                                Text(step)
+                                    .foregroundStyle(.primary)
+                                    .strikethrough(completedSteps.contains(index))
+                            }
+                            .padding(.vertical, 5)
                         }
-                        .padding(.vertical, 5)
+                        .buttonStyle(.plain)
                     }
                 }
                 Section("Test checklist") {
@@ -108,11 +191,19 @@ private struct OrchidGuideView: View {
                 }
             }
             .navigationTitle("ORCHID setup")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Reset") { completedSteps.removeAll() }
+                        .disabled(completedSteps.isEmpty)
+                }
+            }
         }
     }
 }
 
 private struct PrivacyView: View {
+    @State private var showDataDetails = false
+
     var body: some View {
         NavigationStack {
             List {
@@ -124,6 +215,19 @@ private struct PrivacyView: View {
                 Section("What this means") {
                     Text("ORCHID inserts a symbol only after you tap its key. The current extension does not send keystrokes to a server or store typed content.")
                         .font(.body)
+                    Button {
+                        showDataDetails.toggle()
+                    } label: {
+                        Label(showDataDetails ? "Hide implementation notes" : "Show implementation notes",
+                              systemImage: "info.circle")
+                    }
+                    if showDataDetails {
+                        Text("The symbol studio stores favorite symbol choices locally using app preferences. Clipboard access occurs only when you tap a symbol-copy button. The keyboard extension inserts the selected symbol through the system text-input proxy.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Section {
                     Text("These statements describe the current implementation, not a guarantee about future versions or other installed keyboards.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
