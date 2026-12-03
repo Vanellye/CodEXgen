@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "release": "0.8.0",
+  "purpose": "computational evidence tracking; not a treatment protocol",
+  "claim_statuses": ["OBSERVED", "PUBLISHED", "INFERRED", "SYNTHETIC", "UNKNOWN"],
+  "research_tracks": [
+    {
+      "id": "damage_prevention",
+      "question": "Which exposures and preventive measures change validated DNA-damage endpoints?",
+      "primary_endpoints": ["lesion burden", "mutation burden", "functional tissue outcomes"],
+      "status": "RESEARCH_FRAMEWORK_ONLY"
+    },
+    {
+      "id": "inherited_repair_disorders",
+      "question": "How do specific variants alter defined repair-pathway function?",
+      "primary_endpoints": ["variant classification", "substrate-specific repair activity", "functional rescue"],
+      "status": "RESEARCH_FRAMEWORK_ONLY"
+    },
+    {
+      "id": "age_associated_damage",
+      "question": "How do tissue, cell state, and age-associated processes relate to DNA damage and function?",
+      "primary_endpoints": ["tissue-specific lesion measures", "senescence markers", "functional outcomes"],
+      "status": "RESEARCH_FRAMEWORK_ONLY"
+    },
+    {
+      "id": "cancer_research",
+      "question": "Which tumor-specific repair dependencies predict response or resistance?",
+      "primary_endpoints": ["tumor genotype", "repair dependency", "response", "toxicity"],
+      "status": "RESEARCH_FRAMEWORK_ONLY"
+    }
+  ],
+  "pathways": [
+    {"id": "BER", "name": "Base-excision repair", "scope": "lesion-specific base damage", "status": "MODEL_REGISTRY_ONLY"},
+    {"id": "NER", "name": "Nucleotide-excision repair", "scope": "bulky helix-distorting lesions", "status": "MODEL_REGISTRY_ONLY"},
+    {"id": "MMR", "name": "Mismatch repair", "scope": "replication mismatches and insertion/deletion loops", "status": "MODEL_REGISTRY_ONLY"},
+    {"id": "HR", "name": "Homologous recombination", "scope": "selected double-strand break repair contexts", "status": "MODEL_REGISTRY_ONLY"},
+    {"id": "NHEJ", "name": "Non-homologous end joining", "scope": "double-strand break end joining", "status": "MODEL_REGISTRY_ONLY"}
+  ],
+  "experimental_references": [
+    {
+      "id": "GSE130117",
+      "source": "NCBI Gene Expression Omnibus",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130117",
+      "status": "METADATA_REGISTERED_RAW_DATA_NOT_REANALYZED",
+      "allowed_use": "substrate-specific activity benchmark after raw-data retrieval and QC",
+      "limitations": [
+        "Do not equate substrate incision with complete pathway restoration",
+        "Do not infer clinical efficacy",
+        "Do not fit model parameters until sample-level data and metadata pass QC"
+      ]
+    }
+  ],
+  "elements": [
+    {"symbol": "Na", "name": "sodium", "context": "physiological sodium-ion literature only", "status": "METADATA_ONLY"},
+    {"symbol": "O", "name": "oxygen", "context": "redox and oxidative-damage literature", "status": "METADATA_ONLY"},
+    {"symbol": "H", "name": "hydrogen", "context": "hydrogen-biology literature; no treatment inference", "status": "METADATA_ONLY"},
+    {"symbol": "Ar", "name": "argon", "context": "inert-gas literature; no DNA-repair inference", "status": "METADATA_ONLY"},
+    {"symbol": "Mg", "name": "magnesium", "context": "cofactor and ion-biology literature", "status": "METADATA_ONLY"},
+    {"symbol": "Ca", "name": "calcium", "context": "signaling and ion-biology literature", "status": "METADATA_ONLY"}
+  ],
+  "claims": [
+    {
+      "id": "synthetic-repair-success",
+      "claim": "A simulated lesion was repaired by the model",
+      "status": "SYNTHETIC",
+      "permitted_interpretation": "model behavior only"
+    },
+    {
+      "id": "biological-dna-restoration",
+      "claim": "A biological sample's DNA was restored",
+      "status": "UNKNOWN",
+      "permitted_interpretation": "requires direct validated experimental evidence"
+    },
+    {
+      "id": "clinical-benefit",
+      "claim": "An intervention improves patient outcomes",
+      "status": "UNKNOWN",
+      "permitted_interpretation": "requires appropriate clinical evidence"
+    }
+  ]
+}
