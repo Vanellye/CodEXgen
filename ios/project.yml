@@ -1,0 +1,73 @@
+name: ERIA
+options:
+  bundleIdPrefix: com.vanellye
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ERIA:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/ERIAApp
+    dependencies:
+      - target: OrchidKeyboard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vanellye.eria.ios
+        PRODUCT_NAME: ERIA
+        INFOPLIST_KEY_CFBundleDisplayName: ERIA
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+  OrchidKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/OrchidKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vanellye.eria.ios.orchid-keyboard
+        PRODUCT_NAME: OrchidKeyboard
+        INFOPLIST_FILE: Sources/OrchidKeyboard/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  LOTUS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/LotusApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vanellye.lotus.ios
+        PRODUCT_NAME: LOTUS
+        INFOPLIST_KEY_CFBundleDisplayName: LOTUS
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  ERIA:
+    build:
+      targets:
+        ERIA: all
+        OrchidKeyboard: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  LOTUS:
+    build:
+      targets:
+        LOTUS: all
+    run:
+      config: Debug
+    archive:
+      config: Release

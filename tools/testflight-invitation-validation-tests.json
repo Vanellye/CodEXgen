@@ -1,0 +1,114 @@
+{
+  "schema": "eria.testflight.validator-test-matrix.v1",
+  "source": "tools/validate_testflight_invitation.py",
+  "purpose": "Regression cases for provenance-gated invitation handoff; tests use synthetic fixture values and never issue invitations.",
+  "cases": [
+    {
+      "id": "valid-external-link",
+      "expect_exit": 0,
+      "expected_status": "TESTFLIGHT_AVAILABLE_EXTERNAL",
+      "fixture": {
+        "state": "TESTFLIGHT_AVAILABLE_EXTERNAL",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight",
+        "public_link": "https://testflight.apple.com/join/APPLE_PUBLIC_LINK_FIXTURE"
+      }
+    },
+    {
+      "id": "valid-internal-invitation",
+      "expect_exit": 0,
+      "expected_status": "TESTFLIGHT_AVAILABLE_INTERNAL",
+      "fixture": {
+        "state": "TESTFLIGHT_AVAILABLE_INTERNAL",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight",
+        "invitation_email": "tester@example.invalid"
+      }
+    },
+    {
+      "id": "processing-not-available",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "BUILD_PROCESSING",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight"
+      }
+    },
+    {
+      "id": "wrong-bundle",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "TESTFLIGHT_AVAILABLE_EXTERNAL",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.example.wrong",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight",
+        "public_link": "https://testflight.apple.com/join/APPLE_PUBLIC_LINK_FIXTURE"
+      }
+    },
+    {
+      "id": "untrusted-source",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "TESTFLIGHT_AVAILABLE_EXTERNAL",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://example.invalid/testflight",
+        "public_link": "https://testflight.apple.com/join/APPLE_PUBLIC_LINK_FIXTURE"
+      }
+    },
+    {
+      "id": "malformed-link",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "TESTFLIGHT_AVAILABLE_EXTERNAL",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight",
+        "public_link": "https://example.invalid/join/fake"
+      }
+    },
+    {
+      "id": "no-invite-before-available",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "INVITATION_CREATED",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight",
+        "public_link": "https://testflight.apple.com/join/APPLE_PUBLIC_LINK_FIXTURE"
+      }
+    },
+    {
+      "id": "unknown-state",
+      "expect_exit": 1,
+      "expected_status": "BLOCKED",
+      "fixture": {
+        "state": "PUBLISHED_BY_MAGIC",
+        "app_id": "APPLE_APP_ID_FIXTURE",
+        "bundle_id": "com.vanellye.eria.ios",
+        "build_id": "APPLE_BUILD_ID_FIXTURE",
+        "source_url": "https://appstoreconnect.apple.com/apps/APPLE_APP_ID_FIXTURE/testflight"
+      }
+    }
+  ],
+  "notes": [
+    "Fixture values ending in FIXTURE are deliberately non-routable placeholders; they are not invitations.",
+    "The validator's current readiness check is local evidence validation, not proof that an App Store Connect API readback actually occurred.",
+    "Future hardening should require a signed or independently verifiable Apple readback receipt and validate a complete Apple URL origin before exposing a handoff value."
+  ]
+}
