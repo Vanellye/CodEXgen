@@ -8,6 +8,20 @@ echo "========== DIG 1: GIT =========="
 git status --short --branch
 git diff --check
 
+echo "========== DIG 1B: GENESIS38 38-AGENT CONTRACT =========="
+if [[ -f android-app/app/src/main/assets/genesis38/genesis-registry.json ]]; then
+  command -v node >/dev/null 2>&1 || { echo "FAIL: Node.js is required for Genesis38 asset validation" >&2; exit 2; }
+  NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
+  test "$NODE_MAJOR" -ge 20 || { echo "FAIL: Node.js 20+ is required for the Genesis38 council test" >&2; exit 2; }
+  node -e 'const r=require("./android-app/app/src/main/assets/genesis38/genesis-registry.json"); if(r.pets.length!==38||new Set(r.pets.map(p=>p.id)).size!==38)process.exit(1); console.log("PASS: 38 unique creature identities");'
+  node --check android-app/app/src/main/assets/genesis38/app.js
+  node --check android-app/app/src/main/assets/genesis38/agent-council.js
+  node android-app/tools/test-agent-council.mjs
+  echo "PASS: 38-agent collaboration contract"
+else
+  echo "SKIP: Genesis38 registry is not present in this checkout"
+fi
+
 echo "========== DIG 2: ORIGINAL COMPANIONS =========="
 for ID in YARO-0001 CANIS-ORIG-0001 CANIS-ORIG-0002; do
   grep -q "$ID" canis/src/alpha.cpp
