@@ -33,7 +33,8 @@ class OgCodecTests(unittest.TestCase):
                 self.assertEqual(decode(encode(original)), original)
 
     def test_non_canonical_spacing_rejected(self):
-        encoded = encode(b"\x01").replace(", ", ",")
+        # Two bytes are required so the encoded payload contains a delimiter.
+        encoded = encode(bytes([1, 2])).replace(", ", ",")
         with self.assertRaises(OgCodecError):
             decode(encoded)
 
