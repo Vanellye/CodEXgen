@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from datetime import datetime
 from typing import Any, Mapping
 
 from language.og.reference.og_codec import decode as decode_og0
@@ -51,6 +52,12 @@ def decode_envelope(envelope: Mapping[str, Any]) -> bytes:
         raise SymbolicParticleError("Provenance is incomplete or contains unknown fields")
     if any(not isinstance(provenance[k], str) or not provenance[k].strip() for k in PROVENANCE_KEYS):
         raise SymbolicParticleError("Provenance values must be non-empty strings")
+    try:
+        timestamp = datetime.fromisoformat(provenance["created_at"].replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            raise ValueError("timezone required")
+    except ValueError as exc:
+        raise SymbolicParticleError("created_at must be an ISO-8601 timestamp with timezone") from exc
 
     try:
         if envelope["format_id"] == "OG/0":
