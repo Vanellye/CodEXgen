@@ -95,3 +95,22 @@ The ZIP central directory was parsed and all 26 non-directory entries were extra
 ### Provenance conclusion
 
 The archive's Git blob identity and containing commit are verified repository provenance for this ZIP artifact. Its internal claims do not establish historical Ɣơ/1 authority. In particular, `ERIA-OG/1` must not be renamed or reinterpreted as Ɣơ/1. The archive is a later adapter/package implementation that preserves and tests Ɣơ/2 while referring generally to legacy adapter profiles. Ɣơ/1 remains unresolved and parked pending an independently authenticated origin and original golden fixtures.
+
+
+## 10. GY-v1 adjacency and resemblance hypothesis — non-authoritative
+
+A new repository-history observation strengthens the reason to retain GY-v1 as a lineage candidate, without authenticating it as Ɣơ/1:
+
+- The adapter archive commit `13ee45d58449041e85e84535533850480efff6cb` was authored by Vanellye at `2026-11-20T21:36:38Z`.
+- The GY-v1 / Gamma archive commit `4412dc714bf35296a9e751e2b8c30e0cd6cadede` was authored by the same repository identity at `2026-11-20T21:41:53Z`.
+- The GY-v1 commit is a direct child of the adapter archive commit, and both Git commits report verified signatures.
+
+This establishes a verified chronological and commit-parent relationship between the two archive submissions. It does **not** establish that GY-v1 implements Ɣơ/1: the GY archive has a decimal-record format (GY signature, direction, scale/coefficient, provenance and truncated digest), while the adapter archive implements Ɣơ/2 and labels its package format ERIA-OG/1. Neither archive explicitly declares that GY-v1 is the Ɣơ/1 byte/glyph codec, and no matching historical Ɣơ/1 golden vectors have been authenticated.
+
+Resemblance may therefore be used only to create a **lineage hypothesis**:
+- shared repository history and direct commit adjacency: verified;
+- related Gamma/Ɣ naming and version-1 labels: observed but weak;
+- shared algorithm, byte mapping, or parent/child codec relationship: not established;
+- historical Ɣơ/1 source and fixtures: still missing.
+
+The hypothesis must remain non-authoritative. Do not rename GY-v1 to Ɣơ/1, reinterpret its decimal samples as byte fixtures, or create a compatibility suite from resemblance alone. To upgrade the hypothesis, locate an explicit source reference, release note, author-authenticated mapping, or original fixture that bridges the two formats; then independently reproduce exact bytes and round trips. The Golden Egg root remains unchanged in authority status.
