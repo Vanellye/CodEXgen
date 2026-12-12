@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silk Warrior-Mirror · 64 provisional 4D glyphs</title>
+<style>
+:root{color-scheme:dark;--silk:#111016;--gold:#d8bf8b;--muted:#aaa4b6;--line:#37313f;--glow:#a8d8d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#332b3c 0,#17141e 42%,#0c0b10 100%);color:#f5f0e8;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+.kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,54px);margin:6px 0}
+.sub{color:var(--muted);max-width:720px}
+.provisional{border:1px solid #a78b58;border-radius:99px;color:#e4c88f;padding:7px 12px;font-size:12px;white-space:nowrap}
+.controls{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+input{background:#1d1a25;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#fff;min-width:min(100%,320px);flex:1}
+.count{color:var(--muted);align-self:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.warrior{background:linear-gradient(145deg,rgba(58,49,65,.88),rgba(18,16,24,.96));border:1px solid #443b4c;border-radius:16px;padding:10px;color:inherit;text-align:left;cursor:pointer;min-width:0;box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.22);transition:transform .18s,border-color .18s}
+.warrior:hover{transform:translateY(-3px);border-color:var(--gold)}
+.art{width:100%;aspect-ratio:1;display:block;background:radial-gradient(circle,#282333,#121018 72%);border-radius:11px}
+.art path{fill:none;stroke:#e3d0a2;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.art .trail{stroke:#83d2ce;stroke-width:7;stroke-dasharray:22 14;animation:drift 7s linear infinite;filter:drop-shadow(0 0 5px #83d2ce)}
+@keyframes drift{to{stroke-dashoffset:-360}}
+.fallback{font-size:22px;text-align:center;color:#f2dfb4;letter-spacing:.08em;padding:4px}
+.name{font-weight:650;font-size:13px;margin:6px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:11px;margin:1px 2px 3px}
+dialog{width:min(640px,calc(100% - 24px));border:1px solid #6e5d70;border-radius:20px;background:#17141e;color:#f5f0e8;padding:0;box-shadow:0 25px 90px #000b}
+dialog::backdrop{background:#05040acb;backdrop-filter:blur(5px)}
+.detail{padding:20px}.detailGrid{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;align-items:start}
+.detail h2{font-family:Georgia,serif;font-weight:400;margin:0 0 8px;font-size:28px}
+.detail p{color:var(--muted);margin:7px 0}
+.token{font:13px ui-monospace,monospace;background:#0c0b10;border:1px solid var(--line);border-radius:8px;padding:9px;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button.action{border:1px solid #6c5c70;background:#30283a;color:#fff;border-radius:10px;padding:10px 13px;cursor:pointer}
+button.action.primary{background:#d8bf8b;color:#17131a;border-color:#d8bf8b}
+.close{float:right}
+footer{margin-top:26px;color:#8f8998;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:520px){main{padding:18px 12px 40px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.detailGrid{grid-template-columns:1fr}.detailGrid .art{max-width:220px;margin:auto}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">OLPIRT → GHOST → SILK</div><h1>Silk Warrior-Mirror</h1><div class="sub">64 provisional 4D silhouette emojis. Eight symbolic families, each carried through eight flowing time-trail phases. Tap a warrior to inspect its axes, provenance, glyph and portable language token.</div></div><div class="provisional">PROVISIONAL · HUMAN REVIEW PENDING</div></header>
+<div class="controls"><input id="search" type="search" placeholder="Search family, phase, meaning or ID"><div class="count" id="count">Loading 64 warriors…</div></div>
+<section class="gallery" id="gallery" aria-label="Silk warrior gallery"></section>
+<footer>4D is represented as a semantic W-axis phase and animated projected trail, not a literal physical 4D rendering. All generated symbols remain provisional. Copying a glyph or token does not approve it for publication or replace its provenance.</footer>
+</main>
+<dialog id="detail"><div class="detail"><button class="action close" id="close">Close</button><div class="detailGrid"><div id="detailArt"></div><div><div class="kicker">SILK WARRIOR · PROVISIONAL</div><h2 id="detailName"></h2><p id="detailMeaning"></p><p id="detailAxes"></p><div class="token" id="detailToken"></div><p id="detailStatus"></p><div class="actions"><button class="action primary" id="copyGlyph">Copy 4D emoji</button><button class="action" id="copyToken">Copy language token</button></div><p id="copyState" aria-live="polite"></p></div></div></div></dialog>
+<script>
+(function(){
+ const gallery=document.getElementById('gallery'),search=document.getElementById('search'),count=document.getElementById('count'),dialog=document.getElementById('detail');
+ let records=[],selected=null;
+ function svgFor(item,large){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('class','art');svg.setAttribute('role','img');svg.setAttribute('aria-label',item.name+' four-axis silhouette and time trail');
+  item.silhouette_paths.forEach(function(points){const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',points.map(function(pt,i){return (i?'L':'M')+pt[0]+' '+pt[1]}).join(' '));svg.appendChild(p)});
+  const t=document.createElementNS(svg.namespaceURI,'path');t.setAttribute('class','trail');t.setAttribute('d',item.time_trail.points.map(function(pt,i){return (i?'L':'M')+pt[0]+' '+pt[1]}).join(' '));svg.appendChild(t);return svg;
+ }
+ function render(){
+  const q=search.value.trim().toLowerCase();gallery.replaceChildren();
+  const filtered=records.filter(function(r){return [r.id,r.name,r.base_name,r.meaning,r.language_token,r.time_trail.phase].join(' ').toLowerCase().includes(q)});
+  count.textContent=filtered.length+' / '+records.length+' warriors';
+  filtered.forEach(function(item){
+   const b=document.createElement('button');b.className='warrior';b.type='button';b.setAttribute('aria-label','Inspect '+item.name);
+   b.appendChild(svgFor(item,false));
+   const fallback=document.createElement('div');fallback.className='fallback';fallback.textContent=item.emoji_4d.text_fallback;b.appendChild(fallback);
+   const n=document.createElement('div');n.className='name';n.textContent=item.name;b.appendChild(n);
+   const m=document.createElement('div');m.className='meta';m.textContent=item.id+' · W '+item.time_trail.w_phase_degrees+'°';b.appendChild(m);
+   b.addEventListener('click',function(){inspect(item)});gallery.appendChild(b);
+  });
+ }
+ function inspect(item){
+  selected=item;document.getElementById('detailArt').replaceChildren(svgFor(item,true));
+  document.getElementById('detailName').textContent=item.name;
+  document.getElementById('detailMeaning').textContent=item.meaning;
+  document.getElementById('detailAxes').textContent='X: '+item.four_axis.x+' · Y: '+item.four_axis.y+' · Z: '+item.four_axis.z+' · W: '+item.four_axis.w+' ('+item.time_trail.phase+', '+item.time_trail.w_phase_degrees+'°)';
+  document.getElementById('detailToken').textContent=item.language_token;
+  document.getElementById('detailStatus').textContent='Origin: '+item.provenance.origin+' · Seed: '+item.provenance.seed+' · '+item.provenance.status;
+  document.getElementById('copyState').textContent='';dialog.showModal();
+ }
+ async function copy(value){
+  try{await navigator.clipboard.writeText(value);document.getElementById('copyState').textContent='Copied.'}
+  catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();document.getElementById('copyState').textContent=ok?'Copied.':'Copy unavailable in this browser.'}
+ }
+ document.getElementById('copyGlyph').addEventListener('click',function(){if(selected)copy(selected.emoji_4d.text_fallback)});
+ document.getElementById('copyToken').addEventListener('click',function(){if(selected)copy(selected.language_token)});
+ document.getElementById('close').addEventListener('click',function(){dialog.close()});
+ search.addEventListener('input',render);
+ fetch('./silk-warrior-mirror.v1.json').then(function(r){if(!r.ok)throw new Error('Registry unavailable');return r.json()}).then(function(data){records=data.symbols;if(records.length!==64)throw new Error('Expected 64 symbols');render()}).catch(function(err){count.textContent='Registry could not load';gallery.textContent=err.message});
+})();
+</script></body></html>

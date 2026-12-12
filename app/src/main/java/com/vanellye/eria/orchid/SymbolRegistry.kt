@@ -48,6 +48,9 @@ class SymbolRegistry(context: Context) {
     )
     fun wordKeys(): List<OrchidWordKey> = wordKeys
 
+    /** Generated SILK 4-D emoji records are part of the language registry. */
+    fun emoji4dSymbols(): List<SilkSilhouette> = SilkMirrorCodec.generatedSymbols
+
 
     private val prefs = context.getSharedPreferences("orchid_private_symbols", Context.MODE_PRIVATE)
     private val canonical = listOf(

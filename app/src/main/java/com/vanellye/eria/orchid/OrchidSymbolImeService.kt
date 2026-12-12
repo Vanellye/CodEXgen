@@ -24,9 +24,12 @@ class OrchidSymbolImeService : InputMethodService() {
     private lateinit var database: OrchidSymbolDatabase
     private lateinit var root: LinearLayout
     private lateinit var symbolPanel: LinearLayout
+    private lateinit var silkPanel: LinearLayout
+    private lateinit var emojiPanel: LinearLayout
     private lateinit var search: EditText
     private var symbolMode = false
     private var selectedKind: String? = null
+    private var silkTokenMode = false
 
     override fun onCreate() {
         super.onCreate()
@@ -46,7 +49,9 @@ class OrchidSymbolImeService : InputMethodService() {
             gravity = Gravity.CENTER_VERTICAL
         }
         listOf("✦" to "Tools", "☺" to "Emoji", "GIF" to "GIF", "▦" to "Clipboard").forEach { (label, desc) ->
-            toolbar.addView(toolButton(label, desc) { showSymbols(false) }, weightedParams())
+            toolbar.addView(toolButton(label, desc) {
+                if (desc == "Emoji") showEmoji(true) else showSymbols(false)
+            }, weightedParams())
         }
         toolbar.addView(toolButton("ORC", "Open ORCHID symbols") {
             showSymbols(true)
@@ -55,6 +60,9 @@ class OrchidSymbolImeService : InputMethodService() {
             val intent = android.content.Intent(this, OrchidSymbolManagerActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(intent)
+        }, weightedParams())
+        toolbar.addView(toolButton("SILK", "Open SILK Warrior-Mirror silhouettes") {
+            showSilk(!silkPanelVisible())
         }, weightedParams())
         root.addView(toolbar)
 
@@ -89,6 +97,68 @@ class OrchidSymbolImeService : InputMethodService() {
             ViewGroup.LayoutParams.MATCH_PARENT, dp(174)
         ))
         root.addView(symbolPanel)
+
+        silkPanel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        val silkHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        silkHeader.addView(TextView(this).apply {
+            text = "SILK · four-axis silhouettes"
+            setTextColor(Color.WHITE)
+            textSize = 12f
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+        }, LinearLayout.LayoutParams(0, dp(38), 1f))
+        var silkModeButton: Button? = null
+        silkModeButton = toolButton("GLYPH", "Toggle SILK glyph or language-token insertion") {
+            silkTokenMode = !silkTokenMode
+            silkModeButton?.text = if (silkTokenMode) "TOKEN" else "GLYPH"
+        }
+        silkHeader.addView(silkModeButton, LinearLayout.LayoutParams(dp(86), dp(38)))
+        silkPanel.addView(silkHeader)
+        SilkMirrorCodec.silhouettes.chunked(4).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            group.forEach { silhouette ->
+                row.addView(keyButton(silhouette.glyph, "${silhouette.name}; four-axis SILK silhouette") {
+                    val insertion = if (silkTokenMode) SilkMirrorCodec.encode(silhouette.id) else silhouette.glyph
+                    commitGlyph(insertion, if (silkTokenMode) "${silhouette.name} token" else silhouette.name)
+                }, weightedParams())
+            }
+            silkPanel.addView(row)
+        }
+        root.addView(silkPanel)
+
+        emojiPanel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        emojiPanel.addView(TextView(this).apply {
+            text = "EMOJI · 64 provisional 4-D silhouettes"
+            setTextColor(Color.WHITE)
+            textSize = 12f
+            setPadding(dp(8), dp(5), dp(8), dp(5))
+        })
+        val emojiScroll = android.widget.ScrollView(this)
+        val emojiRows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        SilkMirrorCodec.emoji4dSymbols.chunked(6).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            group.forEach { item ->
+                row.addView(keyButton(item.emoji_4d, "${item.name}; copyable 4-D emoji fallback") {
+                    commitGlyph(item.textFallback, item.name)
+                }, weightedParams())
+            }
+            emojiRows.addView(row)
+        }
+        emojiScroll.addView(emojiRows)
+        emojiPanel.addView(emojiScroll, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(170)
+        ))
+        root.addView(emojiPanel)
 
         fun drawResults(query: String) {
             symbolResults.removeAllViews()
@@ -182,7 +252,26 @@ class OrchidSymbolImeService : InputMethodService() {
 
     private fun showSymbols(show: Boolean) {
         symbolMode = show
+        silkPanel.visibility = View.GONE
+        emojiPanel.visibility = View.GONE
         symbolPanel.visibility = if (show) View.VISIBLE else View.GONE
+    }
+
+    private fun silkPanelVisible(): Boolean =
+        ::silkPanel.isInitialized && silkPanel.visibility == View.VISIBLE
+
+    private fun showSilk(show: Boolean) {
+        symbolMode = false
+        emojiPanel.visibility = View.GONE
+        if (show) symbolPanel.visibility = View.GONE
+        silkPanel.visibility = if (show) View.VISIBLE else View.GONE
+    }
+
+    private fun showEmoji(show: Boolean) {
+        symbolMode = false
+        symbolPanel.visibility = View.GONE
+        silkPanel.visibility = View.GONE
+        emojiPanel.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     private fun renderSymbols(query: String) {

@@ -1,0 +1,28 @@
+{
+  "registryVersion": "1.0.0",
+  "mirror": "SILK-WARRIOR-MIRROR",
+  "writePolicy": "explicit-authorization-and-receipt-required",
+  "destinations": [
+    {
+      "id": "ashshow-v",
+      "name": "AshShow/V",
+      "role": "narrative-presentation",
+      "handoff": "pending",
+      "endpoint": null
+    },
+    {
+      "id": "ash",
+      "name": "Ash",
+      "role": "structured-knowledge-foundation",
+      "handoff": "pending",
+      "endpoint": null
+    },
+    {
+      "id": "lumi-van-knowledge-hq",
+      "name": "Lumi / VaN Knowledge HQ",
+      "role": "knowledge-hub",
+      "handoff": "pending",
+      "endpoint": null
+    }
+  ]
+}

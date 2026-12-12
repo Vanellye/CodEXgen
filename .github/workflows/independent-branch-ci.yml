@@ -90,11 +90,13 @@ jobs:
           packages: 'platform-tools'
       - name: Install declared Android compile platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Validate SILK mirror registry
+        run: python3 tools/validate_silk_mirror.py
       - name: Run Android unit tests
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
-      - name: Build debug APK
+      - name: Build debug and release preview APKs
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleRelease
