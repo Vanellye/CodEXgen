@@ -1,0 +1,186 @@
+{
+  "artifact_type": "yoro-golden-egg",
+  "schema_version": "0.1.0",
+  "authority_model": "immutable-root-manifest",
+  "status": "partial-root-established; historical-yoro-v1-unresolved",
+  "rule": "This manifest anchors verified source artifacts by immutable repository revision and blob digest. It does not replace, rewrite, normalize, or claim authority over missing historical source.",
+  "profiles": [
+    {
+      "id": "OG/0",
+      "profile": "og-base5-syllables/0.1",
+      "status": "verified-in-repository",
+      "source": {
+        "repository": "Vanellye/CodEXgen",
+        "branch": "feature/og-glyphic-language-spec",
+        "branch_head": "102fe5aa5b09f15a0b271dc2f1a99ee9b39b0c5f"
+      },
+      "artifacts": [
+        {
+          "path": "docs/OG-LANGUAGE-SPEC.md",
+          "blob_sha": "fb86873fb98c83f63da2b5de9f19b0c8285262e7"
+        },
+        {
+          "path": "language/og/README.md",
+          "blob_sha": "761f4fa6e48e2c07481144adf20d20c20f684f09"
+        },
+        {
+          "path": "language/og/ENCODING.md",
+          "blob_sha": "797b0bd8e73203902319ef3e87417a62a532871e"
+        },
+        {
+          "path": "language/og/GRAMMAR.md",
+          "blob_sha": "943c724602297e9642858cfc2ba663ca5ac33638"
+        },
+        {
+          "path": "language/og/reference/og_codec.py",
+          "blob_sha": "49888a51bc9dbe761db292127f3c0d8d5adc0415"
+        },
+        {
+          "path": "language/og/fixtures/byte-vectors.json",
+          "blob_sha": "8783605409ce607fc464a998c8dfb04fbc3d2d12"
+        },
+        {
+          "path": "language/og/tests/test_og_codec.py",
+          "blob_sha": "be20a7e961bdeb1e2c3188c1265a7803adfc9332"
+        }
+      ],
+      "fixture_profile": "og-base5-syllables/0.1",
+      "note": "The source specification is explicitly a draft. Its codec and fixture set are established for OG/0; its tests reject an OG/1 header."
+    },
+    {
+      "id": "Ɣơ/2",
+      "profile": "yoro-star-bit-glyph/2",
+      "status": "verified-in-repository",
+      "source": {
+        "repository": "Vanellye/CodEXgen",
+        "branch": "feature/ic-opposition-yoro-adapters",
+        "branch_head": "0cecbbafe1026cb8d77d9ac31f7d434695aed1be"
+      },
+      "artifacts": [
+        {
+          "path": "language/og/javascript/yoro-star-codec.mjs",
+          "blob_sha": "d7cbcabc98716d1eb41c0f1513972743302f34cd"
+        },
+        {
+          "path": "language/og/python/yoro_star_codec.py",
+          "blob_sha": "4c9f0fd067a5398d2c9fbb8148f317290bd79c62"
+        },
+        {
+          "path": "language/og/kotlin/YoroStarCodec.kt",
+          "blob_sha": "1b62d0eac7225b2fd5984f8400295971a0d136bb"
+        },
+        {
+          "path": "language/og/test-vectors/yoro-star-v2.tsv",
+          "blob_sha": "c2ff069640e0b1f202efd3de3565f24e23a4caf6"
+        }
+      ],
+      "note": "Eight bit-glyph symbols per byte, MSB first; star is zero bit, k is one bit; byte groups are period-separated."
+    },
+    {
+      "id": "Ɣơ/1",
+      "profile": "unresolved",
+      "status": "parked-awaiting-authentic-origin-and-golden-fixtures",
+      "source": null,
+      "artifacts": [],
+      "candidates": [
+        {
+          "name": "Ɣ Protocol GY version 1 archive",
+          "repository": "Vanellye/CodEXgen",
+          "commit": "4412dc714bf35296a9e751e2b8c30e0cd6cadede",
+          "path": "gamma-versioned-protocol.zip",
+          "blob_sha": "4ab41a29419bee650d1209ff4c81499ef6b2e394",
+          "archive_bytes": 3163,
+          "observed_contents": [
+            "README.md",
+            "decode_gamma.py",
+            "gamma_forward.bin",
+            "gamma_forward.gya",
+            "gamma_reverse.bin",
+            "gamma_reverse.gya",
+            "manifest.json"
+          ],
+          "manifest_protocol": "GY",
+          "manifest_version": 1,
+          "sample_sha256": {
+            "forward": "e4d0d8e9f69ea2dc9cc089cb421cd65b5cc20d75f52dcbbbb300d40b67c24c37",
+            "reverse": "d895ca312399ab59fd119ebb3983953473a2b1bebf0fc19fc89e315cb5e62e21"
+          },
+          "assessment": "A version-1 reversible decimal-record protocol with GY signature, direction byte, varint scale/coefficient, provenance, and truncated SHA-256 integrity field. It is not explicitly named Ɣơ/1 and is not evidence of the Ɣơ byte/language codec without a source-lineage link."
+        },
+        {
+          "name": "GAMMA Language Genesis archive",
+          "repository": "Vanellye/CodEXgen",
+          "commit": "4412dc714bf35296a9e751e2b8c30e0cd6cadede",
+          "path": "GAMMA-Language-Genesis.zip",
+          "blob_sha": "cbe3249f055f25401e0dc2a1a33013f33374d224",
+          "archive_bytes": 6915,
+          "observed_entries": [
+            "README.md",
+            "examples/genesis.gamma",
+            "examples/adaptability.gamma",
+            "gamma/check.py",
+            "spec/ARCHITECTURE.md",
+            "spec/SYNTAX.md",
+            "spec/GRAMMAR.ebnf",
+            "spec/FOUNDATION.md"
+          ],
+          "assessment": "A grammar/specification archive; its directory contains no obvious historical byte-vector fixture set. Relationship to Ɣơ/1 remains unverified."
+        },
+        {
+          "name": "ERIA OG Adapters Ashhsa Kit archive",
+          "repository": "Vanellye/CodEXgen",
+          "commit": "13ee45d58449041e85e84535533850480efff6cb",
+          "path": "ERIA-OG-Adapters-Ashhsa-Kit.zip",
+          "blob_sha": "b99ae1275a05b84f7efd8e41cfe53549b029aefe",
+          "archive_bytes": 27922,
+          "observed_entries": [
+            "OG-PACKAGE-SPEC.md",
+            "source-target.og",
+            "generation-policy.og",
+            "history/transformations.og",
+            "fixtures/adapter-fixtures.og",
+            "test-vectors/yoro-star-v2.tsv"
+          ],
+          "assessment": "Directory inventory shows OG package/adapter artifacts and Ɣơ/2 vectors. Compressed text has not been fully extracted and audited; no Ɣơ/1 mapping is authenticated."
+        }
+      ],
+      "recovery_requirements": [
+        "Original source explicitly identifying Ɣơ/1",
+        "Original encoder/decoder or complete unambiguous algorithm specification",
+        "Historical golden fixtures with exact encoded and decoded values",
+        "Provenance linking source and fixtures to the original release/history",
+        "Independent round-trip conformance across implementations"
+      ]
+    }
+  ],
+  "separate_profiles": [
+    {
+      "id": "yoro-star-exchange/1",
+      "status": "later-experimental-exchange-profile",
+      "source_commit": "1185dc391b0a622c2d4bd0b42e9acfde35ee43f2",
+      "note": "Not interchangeable with historical Ɣơ/1."
+    }
+  ],
+  "evolution_policy": {
+    "root_is_immutable": true,
+    "source_replacement": false,
+    "successors_are_versioned": true,
+    "transformations_require_inverse_or_lossy_declaration": true,
+    "required_properties": [
+      "deterministic",
+      "byte-exact-round-trip",
+      "parent-digest",
+      "provenance",
+      "golden-fixtures",
+      "independent-review"
+    ],
+    "candidate_operations": [
+      "flip",
+      "rotate",
+      "fold",
+      "unfold",
+      "permutation"
+    ],
+    "implementation_gate": "Genesis38 runtime gate C must pass before particle/runtime integration; profile authority review is also required."
+  }
+}
