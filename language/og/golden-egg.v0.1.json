@@ -105,7 +105,31 @@
             "forward": "e4d0d8e9f69ea2dc9cc089cb421cd65b5cc20d75f52dcbbbb300d40b67c24c37",
             "reverse": "d895ca312399ab59fd119ebb3983953473a2b1bebf0fc19fc89e315cb5e62e21"
           },
-          "assessment": "A version-1 reversible decimal-record protocol with GY signature, direction byte, varint scale/coefficient, provenance, and truncated SHA-256 integrity field. It is not explicitly named Ɣơ/1 and is not evidence of the Ɣơ byte/language codec without a source-lineage link."
+          "assessment": "A version-1 reversible decimal-record protocol with GY signature, direction byte, varint scale/coefficient, provenance, and truncated SHA-256 integrity field. It is not explicitly named Ɣơ/1 and is not evidence of the Ɣơ byte/language codec without a source-lineage link.",
+          "lineage_hypothesis": {
+            "status": "resemblance-and-commit-adjacency-only; non-authoritative",
+            "verified_repository_relation": {
+              "adapter_archive_commit": "13ee45d58449041e85e84535533850480efff6cb",
+              "gy_archive_commit": "4412dc714bf35296a9e751e2b8c30e0cd6cadede",
+              "relation": "gy commit is a direct child of adapter archive commit",
+              "adapter_commit_authored_at": "2026-11-20T21:36:38Z",
+              "gy_commit_authored_at": "2026-11-20T21:41:53Z",
+              "author_identity": "Vanellye",
+              "both_commits_signature_verified": true
+            },
+            "resemblance_observations": [
+              "Gamma/Ɣ naming family and version-1 labels",
+              "Both artifacts appear in the same verified repository commit sequence",
+              "Both preserve reversible or bidirectional representation concepts"
+            ],
+            "disconfirming_or_missing_evidence": [
+              "GY-v1 is a decimal-record protocol, not a demonstrated byte/glyph codec",
+              "No explicit declaration maps GY-v1 to Ɣơ/1",
+              "No original Ɣơ/1 encoder, decoder, or golden fixture set is authenticated",
+              "No shared golden byte vectors or cross-decoder equivalence results exist"
+            ],
+            "rule": "Treat resemblance and commit adjacency as a search lead only. Do not equate, rename, or promote GY-v1 to Ɣơ/1 without an explicit provenance bridge and byte-exact historical fixtures."
+          }
         },
         {
           "name": "GAMMA Language Genesis archive",
