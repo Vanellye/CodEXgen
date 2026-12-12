@@ -282,8 +282,7 @@ def _sig_mutations(packet, other_sig, rng):
         add("sig-string", lambda p: p.update(sig="signed, trust me"), rehash)
         add("mac-empty", lambda p: p["sig"].update(mac=""), rehash)
         add("payload-swap-signed",
-            lambda p: p.update(payload_og=p["payload_og"][:-1] + "a"
-                               if p["payload_og"] else "a"), rehash)
+            lambda p: p.update(payload_og=p["payload_og"] + "a"), rehash)
         add("from-swap", lambda p: p.update(**{"from": "endpoint-B"}), rehash)
     return cases
 
