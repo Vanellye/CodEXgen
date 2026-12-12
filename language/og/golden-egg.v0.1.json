@@ -140,7 +140,7 @@
             "history/transformations.og",
             "test-vectors/yoro-star-v2.tsv"
           ],
-          "assessment": "Directory inventory shows OG package/adapter artifacts and Ɣơ/2 vectors. Compressed text has not been fully extracted and audited; no Ɣơ/1 mapping is authenticated."
+          "assessment": "All 26 non-directory ZIP entries were extracted and inspected. The package uses ERIA-OG/1 as a package/descriptor format, not a Ɣơ/1 codec identifier. Runtime implements Ɣơ/2 only; seven Ɣơ/2 vectors are present; all cross-language mappings are blocked; the transformation history references legacy-yoro-adapter-profiles only as an unproven source label. No original Ɣơ/1 encoder, decoder, or golden fixtures were found. The archive SHA-256 manifest exists but its entries were not independently recomputed; Kotlin tests were inspected but not executed from this archive. The ZIP artifact's Git blob identity and containing commit are verified."
         }
       ],
       "recovery_requirements": [
