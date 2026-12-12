@@ -29,9 +29,11 @@ HONEST LABELS:
   actual payload.
 - The correlation tag is an integrity/correlation check inside this
   simulation. It is not a cryptographic authentication scheme and
-  must not be presented as one; a production bridge still needs
-  conventional signing (roadmap track K) and transport security
-  (track G).
+  must not be presented as one. Stage 3 adds packet signing
+  (identity.py): HMAC-SHA256 symmetric authentication — real
+  authentication, but the verifier holds the same secret as the
+  signer, so it is NOT public-key signatures and gives no
+  non-repudiation. Transport security (track G) is still future.
 - The Ɣơ/.og codec is vendored verbatim from CodEXgen
   `language/og/reference/og_codec.py` (profile og-base5-syllables/0.1),
   ruled canonical by Tucker 2026-12-12. Do not fork its format here;
@@ -45,6 +47,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import og_codec
+from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
 
 GENESIS = "GENESIS"
@@ -80,6 +83,13 @@ class Endpoint:
     name: str
     side: str  # "A" or "B" — which half of each pair this endpoint holds
     source: EntangledPairSource
+    # Stage 3 signing. identity=None keeps Stage 1/2 unsigned
+    # behaviour exactly (legacy). With an identity, emit() signs and
+    # receive() requires + verifies signatures (all four checks:
+    # hash chain, signature, codec, correlation).
+    identity: Identity | None = None
+    keyring: Keyring | None = None
+    require_signed: bool = False
     head: str = GENESIS
     accepted: list = field(default_factory=list)   # packets, in acceptance order
     rejections: list = field(default_factory=list)  # {packet, reason}, never dropped
@@ -119,6 +129,10 @@ class Endpoint:
             "payload_og": payload_og,
             "correlation": tag,
         }
+        if self.identity is not None:
+            # MAC over {id, from, supersedes, payload_og, bind};
+            # the packet hash then covers the sig field too.
+            packet["sig"] = self.identity.sign(packet)
         packet["hash"] = packet_hash(packet)
         return packet
 
@@ -145,9 +159,17 @@ class Endpoint:
         #    recomputed hash).
         if not isinstance(packet, dict):
             return False, "schema-reject: packet is not an object"
-        if set(packet) != {"id", "from", "supersedes", "payload_og",
-                           "correlation", "hash"}:
+        base_fields = {"id", "from", "supersedes", "payload_og",
+                       "correlation", "hash"}
+        if set(packet) not in (base_fields, base_fields | {"sig"}):
             return False, f"schema-reject: field set {sorted(packet)}"
+        # Stage 3 backward-compat decision (documented in SPEC):
+        # pre-Stage-3 unsigned packets already in a store remain in
+        # lineage as legacy-unsigned history, but a signing endpoint
+        # rejects unsigned NEW packets. No silent downgrade.
+        if "sig" not in packet and (self.require_signed
+                                    or self.identity is not None):
+            return False, "unsigned-reject: signing endpoint requires sig"
         if not all(isinstance(packet[k], str)
                    for k in ("id", "from", "supersedes", "payload_og", "hash")):
             return False, "schema-reject: id/from/supersedes/payload_og/hash must be strings"
@@ -172,6 +194,16 @@ class Endpoint:
                 f"supersedes-mismatch: packet supersedes "
                 f"{packet.get('supersedes')!r}, current head is {self.head!r}"
             )
+        # 1b. Signature (Stage 3): HMAC-SHA256 symmetric auth.
+        #     Transplanted sigs fail here — the MAC covers id/from/
+        #     supersedes/payload/bind of THIS packet. Wrong key,
+        #     unknown key, and revoked key all reject + log.
+        if "sig" in packet:
+            if self.keyring is None:
+                return False, "signature-unverifiable: no keyring"
+            ok, reason = self.keyring.verify(packet)
+            if not ok:
+                return False, reason
         # 2. Codec round-trip: must decode, and re-encode identically
         #    (rejects non-canonical spacing/forms the decoder might
         #    otherwise tolerate).
@@ -203,6 +235,33 @@ class Endpoint:
         if mine != tag.get("outcome"):
             return False, "correlation-mismatch: pair outcomes disagree"
         return True, "accepted"
+
+    def verify_signatures(self) -> dict:
+        """Audit accepted lineage signatures against the keyring.
+
+        Returns counts: signed_ok, legacy_unsigned (pre-Stage-3
+        history), unknown_key, revoked_key, bad_mac. History is
+        flagged, never rewritten — a revoked key's old packets stay
+        in the lineage and show up here.
+        """
+        counts = {"signed_ok": 0, "legacy_unsigned": 0,
+                  "unknown_key": 0, "revoked_key": 0, "bad_mac": 0}
+        for packet in self.accepted:
+            if "sig" not in packet:
+                counts["legacy_unsigned"] += 1
+            elif self.keyring is None:
+                counts["unknown_key"] += 1
+            else:
+                ok, reason = self.keyring.verify(packet)
+                if ok:
+                    counts["signed_ok"] += 1
+                elif "revoked" in reason:
+                    counts["revoked_key"] += 1
+                elif "unknown-key" in reason:
+                    counts["unknown_key"] += 1
+                else:
+                    counts["bad_mac"] += 1
+        return counts
 
     def lineage(self) -> list:
         """Accepted packets from genesis to head, oldest first."""
@@ -243,10 +302,25 @@ class ClassicalChannel:
 class Bridge:
     """Two endpoints + classical channel + shared simulated pair source."""
 
-    def __init__(self, pair_id: str = "sqeib-pair-0001", seed: int = 20261212, tamper=None):
+    def __init__(self, pair_id: str = "sqeib-pair-0001", seed: int = 20261212,
+                 tamper=None, identity_a: Identity | None = None,
+                 identity_b: Identity | None = None):
         source = EntangledPairSource(pair_id=pair_id, seed=seed)
-        self.a = Endpoint("endpoint-A", "A", source)
-        self.b = Endpoint("endpoint-B", "B", source)
+        # Symmetric keyrings: each endpoint holds both secrets so it
+        # can verify the peer (and audit its own lineage). Labelled
+        # limit of HMAC — see identity.py.
+        def ring():
+            if identity_a is None and identity_b is None:
+                return None
+            r = Keyring()
+            for ident in (identity_a, identity_b):
+                if ident is not None:
+                    r.add_identity(ident)
+            return r
+        self.a = Endpoint("endpoint-A", "A", source,
+                          identity=identity_a, keyring=ring())
+        self.b = Endpoint("endpoint-B", "B", source,
+                          identity=identity_b, keyring=ring())
         self.channel = ClassicalChannel(tamper=tamper)
 
     def transmit(self, payload: bytes) -> tuple[dict, bool, str]:

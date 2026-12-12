@@ -16,7 +16,10 @@ both processes construct the pair source from the same pair_id+seed,
 which replicates the joint outcomes — that shared-seed replication
 is the simulation centralisation, stated plainly. The localhost
 socket is the classical channel and carries the actual payload.
-Correlation tag != authentication.
+Correlation tag != authentication. Stage 3: packets are signed
+(HMAC-SHA256 symmetric auth, identity.py) with per-endpoint key
+files in the db dir (0600, generated once, never committed); each
+node's keyring holds both secrets — the symmetric limit, labelled.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqeib import og_codec
 from sqeib.bridge import _canonical
+from sqeib.identity import Identity, Keyring, generate_identity
 from sqeib.quantum import EntangledPairSource
 from sqeib.store import DurableEndpoint, LineageStore
 
@@ -37,10 +41,25 @@ PAIR_ID = "sqeib-pair-0001"
 SEED = 20261212
 
 
+def load_or_generate(name: str, db_dir: Path) -> Identity:
+    key_path = db_dir / f"{name}.key"
+    if key_path.exists():
+        return Identity.load(key_path)
+    ident = generate_identity(name)
+    ident.save(key_path)  # 0600; local only, never committed
+    return ident
+
+
 def make_endpoint(name: str, side: str, db_dir: Path) -> DurableEndpoint:
     source = EntangledPairSource(pair_id=PAIR_ID, seed=SEED)
+    identities = {n: load_or_generate(n, db_dir)
+                  for n in ("endpoint-A", "endpoint-B")}
+    ring = Keyring()
+    for ident in identities.values():
+        ring.add_identity(ident)
     return DurableEndpoint(name, side, source,
-                           LineageStore(db_dir / f"{name}.db", name))
+                           LineageStore(db_dir / f"{name}.db", name),
+                           identity=identities[name], keyring=ring)
 
 
 def send_line(sock: socket.socket, obj: dict) -> None:

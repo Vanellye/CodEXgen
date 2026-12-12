@@ -35,6 +35,7 @@ import sqlite3
 from pathlib import Path
 
 from .bridge import GENESIS, Endpoint, packet_hash, _canonical
+from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
 
 _SCHEMA = """
@@ -103,8 +104,12 @@ class DurableEndpoint(Endpoint):
     """
 
     def __init__(self, name: str, side: str, source: EntangledPairSource,
-                 store: LineageStore):
-        super().__init__(name=name, side=side, source=source)
+                 store: LineageStore, identity: Identity | None = None,
+                 keyring: Keyring | None = None,
+                 require_signed: bool = False):
+        super().__init__(name=name, side=side, source=source,
+                         identity=identity, keyring=keyring,
+                         require_signed=require_signed)
         self.store = store
         self._replay()
 
@@ -131,6 +136,17 @@ class DurableEndpoint(Endpoint):
                     {"packet": packet, "reason": event["reason"]})
                 self.received_count += 1
         self.head = expected
+        # Stage 3 replay audit: a signed accepted packet whose MAC
+        # fails against a KNOWN key means on-disk tampering —
+        # StoreCorrupt. Legacy-unsigned (pre-Stage-3), unknown-key,
+        # and since-revoked packets are history: flagged via
+        # verify_signatures(), never rewritten or dropped.
+        audit = self.verify_signatures()
+        if audit["bad_mac"]:
+            raise StoreCorrupt(
+                f"{audit['bad_mac']} accepted packet(s) fail signature "
+                f"verification against known keys on load")
+        self.signature_audit = audit
         # Emit seq continues past every durably recorded emission, so
         # a crash can never cause pair-seq (and packet-id) reuse.
         self._emit_seq = emitted
@@ -205,17 +221,31 @@ class DurableBridge:
     """
 
     def __init__(self, db_dir: str | Path, pair_id: str = "sqeib-pair-0001",
-                 seed: int = 20261212, tamper=None):
+                 seed: int = 20261212, tamper=None,
+                 identity_a: Identity | None = None,
+                 identity_b: Identity | None = None):
         from .bridge import ClassicalChannel
         db_dir = Path(db_dir)
         db_dir.mkdir(parents=True, exist_ok=True)
         source = EntangledPairSource(pair_id=pair_id, seed=seed)
+
+        def ring():
+            if identity_a is None and identity_b is None:
+                return None
+            r = Keyring()
+            for ident in (identity_a, identity_b):
+                if ident is not None:
+                    r.add_identity(ident)
+            return r
+
         self.a = DurableEndpoint(
             "endpoint-A", "A", source,
-            LineageStore(db_dir / "endpoint-A.db", "endpoint-A"))
+            LineageStore(db_dir / "endpoint-A.db", "endpoint-A"),
+            identity=identity_a, keyring=ring())
         self.b = DurableEndpoint(
             "endpoint-B", "B", source,
-            LineageStore(db_dir / "endpoint-B.db", "endpoint-B"))
+            LineageStore(db_dir / "endpoint-B.db", "endpoint-B"),
+            identity=identity_b, keyring=ring())
         # Recovery: adopt anything B accepted that A never recorded.
         self.reconciled = self.a.reconcile_from(self.b)
         self.channel = ClassicalChannel(tamper=tamper)

@@ -1,15 +1,15 @@
-db-dir: /tmp/sqeib-demo-capture
-endpoint-B listening on 127.0.0.1:43977
+db-dir: /tmp/tmp.US8rMIs8mz
+endpoint-B listening on 127.0.0.1:43299
 A synced: adopted=0 head=GENESIS
-A sent id=0e5b4c0e66964cf9 payload='first light over the bridge' accepted=True head=032235d92b6eafa2
+A sent id=0e5b4c0e66964cf9 payload='first light over the bridge' accepted=True head=fe2420863472c0f6
 A sent TAMPERED packet: accepted=False reason=hash-mismatch: packet hash does not recompute
-A sent id=24b48189193d0220 payload='Ɣơ canonical payload — superseding, never erasing' accepted=True head=c1e44a270efa91d3
-A sent id=78d0251428152dc4 payload='third state: lineage durable on both ends' accepted=True head=d84e637fe157f508
-B summary: {"accepted": 3, "head": "d84e637fe157f5081783bbd1f795a115c4cce09ec512fb13b6ec3bafaf00bbe3", "lineage_ok": true, "payloads": ["first light over the bridge", "Ɣơ canonical payload — superseding, never erasing", "third state: lineage durable on both ends"], "received": 4, "rejected": 1}
-A summary: head=d84e637fe157f508 accepted=3 rejected=1 lineage_ok=True
+A sent id=9d35fe8d33043ed6 payload='Ɣơ canonical payload — superseding, never erasing' accepted=True head=c9ed0b978e906950
+A sent id=2f352cf32a8fac7f payload='third state: lineage durable on both ends' accepted=True head=ef9c8af5ca059e37
+B summary: {"accepted": 3, "head": "ef9c8af5ca059e37704f1c22c05d4177d0aa8cae4484607aa1b16d70d5e42c77", "lineage_ok": true, "payloads": ["first light over the bridge", "Ɣơ canonical payload — superseding, never erasing", "third state: lineage durable on both ends"], "received": 4, "rejected": 1}
+A summary: head=ef9c8af5ca059e37 accepted=3 rejected=1 lineage_ok=True
 DEMO-OK
 --- endpoint-B log ---
-B received id=0e5b4c0e66964cf9 accepted=True reason=accepted head=032235d92b6eafa2
-B received id=48f6dd491dc83cff accepted=False reason=hash-mismatch: packet hash does not recompute head=032235d92b6eafa2
-B received id=24b48189193d0220 accepted=True reason=accepted head=c1e44a270efa91d3
-B received id=78d0251428152dc4 accepted=True reason=accepted head=d84e637fe157f508
+B received id=0e5b4c0e66964cf9 accepted=True reason=accepted head=fe2420863472c0f6
+B received id=566d79be574206bf accepted=False reason=hash-mismatch: packet hash does not recompute head=fe2420863472c0f6
+B received id=9d35fe8d33043ed6 accepted=True reason=accepted head=c9ed0b978e906950
+B received id=2f352cf32a8fac7f accepted=True reason=accepted head=ef9c8af5ca059e37

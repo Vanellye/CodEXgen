@@ -19,8 +19,12 @@ ruled the codec canonical (2026-12-12) and the stale test was fixed.
   hardware would distribute the halves. That centralisation is a
   simulation limit, stated wherever it matters.
 - The correlation tag is an integrity/correlation check inside the
-  simulation, **not cryptographic authentication**. Production still
-  needs conventional signing (roadmap K) and transport security (G).
+  simulation, **not cryptographic authentication**. Stage 3 adds
+  packet signing: **HMAC-SHA256 symmetric authentication** — real
+  authentication, but the verifier holds the same secret as the
+  signer, so it is **not public-key signatures**, gives no
+  non-repudiation, and bundles are not publicly verifiable.
+  Transport security (G) remains future work.
 - Payloads use the canonical Ɣơ/.og codec (`og-base5-syllables/0.1`),
   vendored verbatim from CodEXgen `language/og/reference/og_codec.py`.
   Its format is not forked here.
@@ -39,7 +43,8 @@ packet consumes one fresh pair (measurement collapses it).
 | `supersedes` | Hash of the accepted state this packet supersedes, or `GENESIS` |
 | `payload_og` | Payload bytes in canonical Ɣơ/.og form |
 | `correlation` | `{pair_id, seq, angle, outcome, bind, tag_hash}` — A's measurement of its pair half; `bind` hashes `{id, supersedes, payload_og}` so a copied tag cannot be transplanted onto a swapped payload (Stage 2 fuzz hardening) |
-| `hash` | SHA-256 over all other fields (canonical JSON) |
+| `sig` | Stage 3, present on signed packets: `{alg, key_id, mac}` — HMAC-SHA256 over canonical `{id, from, supersedes, payload_og, bind}` with domain prefix `sqeib-sig-v1:` |
+| `hash` | SHA-256 over all other fields (canonical JSON), including `sig` |
 
 **Supersession semantics** (from the ÅĪṚ .it/.is model): every packet
 supersedes a prior accepted state and never deletes or edits it. The
@@ -48,7 +53,8 @@ A rejected packet never becomes state — the next emission supersedes
 the same head — but the rejection is logged with its reason forever.
 Zero-droppage: `received == accepted + rejected`, always.
 
-**Acceptance** — B accepts only if all three verify:
+**Acceptance** — B accepts only if all checks verify (three in
+Stage 1/2 unsigned mode; four once signing is on):
 
 1. **Hash chain** — packet hash recomputes; `supersedes` names B's
    current head (replays against old state are rejected).
@@ -61,6 +67,10 @@ Zero-droppage: `received == accepted + rejected`, always.
    half of the same pair measured at the same angle agrees with
    the tagged outcome (flipping the outcome and recomputing both
    hashes still fails against B's half).
+1b. **Signature** (Stage 3, signing endpoints) — `sig.alg` is
+   `hmac-sha256`, key_id known for the claimed sender and not
+   revoked, MAC verifies in constant time. Unsigned packets,
+   wrong/unknown/revoked keys, and transplanted sigs reject+log.
 0. **Strict schema first** — exact field sets and types; malformed
    packets reject with a reason, never raise (extra/missing fields
    reject even with a recomputed hash).
@@ -81,8 +91,11 @@ hardware, and claims nothing of the kind.
 - `sqeib/bridge.py` — endpoints, packet, channel, acceptance logic
 - `sqeib/og_codec.py` — canonical codec, vendored verbatim (attribution above)
 - `sqeib/store.py` — Stage 2 durable append-only lineage (below)
+- `sqeib/identity.py` — Stage 3 identity, keyring, signing (below)
+- `sqeib/export.py` — Stage 3 lineage bundle export + verifier CLI
 - `tests/test_bridge.py` — 15 Stage 1 tests
 - `tests/test_stage2.py` — 7 Stage 2 tests; `tests/kill_worker.py` helper
+- `tests/test_stage3.py` — 11 Stage 3 tests
 - `demo/endpoint_node.py`, `demo/two_process_demo.py` — two-process
   socket demo; captured run in `demo/DEMO-OUTPUT.txt`
 
@@ -124,12 +137,72 @@ Evidence (all local, deterministic seeds; hosted CI re-runs on push):
   pair_id+seed replicates joint outcomes across processes — the
   simulation centralisation, labelled in the demo code.
 
+## Stage 3 — signing, identity, lineage export (2026-12-12, Tucker "Next")
+
+**Crypto choice, honestly:** `cryptography` / `nacl` / `Crypto`
+are not installed in this environment (checked) and Ed25519 is not
+Python stdlib. Rather than invent a primitive, Stage 3 uses
+**HMAC-SHA256 symmetric authentication** (stdlib `hmac`, 256-bit
+secrets from `secrets.token_bytes`, constant-time compare). It
+closes the 1-bit correlation-guess hole — forging now needs the
+endpoint secret — but the verifier holds the same secret as the
+signer: no non-repudiation, no public verifiability. Upgrade path:
+when `cryptography` is available, add `ed25519` beside
+`hmac-sha256` (`sig.alg` + `key_id` already carry the seam);
+keyrings then hold public keys and bundles verify publicly.
+
+`sqeib/identity.py`: per-endpoint identity, key files JSON at
+0600 (load refuses group/other-accessible files), key_id =
+truncated SHA-256 of the secret (only key_id/fingerprint ever
+appear in packets/bundles/logs; secrets never committed or
+printed). Keyring with rotation (old key verify-only) and
+revocation (revoked key_id rejects even with valid MAC; its
+historical packets stay in lineage, flagged by
+`verify_signatures()`).
+
+**Backward-compat decision:** pre-Stage-3 unsigned packets already
+in a store remain in lineage as legacy-unsigned history
+(replay-verified by hash chain, counted in the signature audit);
+a signing endpoint rejects unsigned NEW packets — no silent
+downgrade. Signed packets whose MAC fails against a known key at
+replay raise `StoreCorrupt` (on-disk tampering).
+
+`sqeib/export.py`: full-history bundle (`sqeib-lineage-bundle/1` —
+emitted/accepted/rejected with reasons, Ɣơ/.og payloads intact,
+identities as fingerprints only, bundle integrity hash) plus a
+standalone offline verifier (`python3 -m sqeib.export verify
+bundle.json --keyring keyring.json`) that re-checks bundle hash,
+accepted chain from GENESIS, packet hashes, head, counts, and
+signatures from the bundle alone. Signed bundle without a keyring
+**fails closed** — signatures are never silently skipped. A
+bundle proves internal consistency of the exported history, not
+that the exporter omitted nothing before export.
+
+Evidence (local, deterministic seeds; hosted CI re-runs on push):
+
+- **33/33 tests pass** (15 Stage 1 + 7 Stage 2 + 11 Stage 3).
+- Wrong-key forgery, transplanted signature, unsigned downgrade,
+  and revoked-key packets all rejected+logged; rotation works,
+  pre-revocation history flagged not erased.
+- Legacy Stage 2 store reopened as signing endpoints: 2
+  legacy-unsigned counted, signed packet supersedes legacy head,
+  audit survives reopen.
+- Export/verify round-trip; tampered bundles fail four ways
+  (payload flip, dropped rejection, rewritten reason, and
+  tamper-with-recomputed-hashes caught by signature check);
+  no secret material in bundle; CLI verifier exit codes checked.
+- **Signature fuzz: 440 mutated packets** over 20 rounds (MAC /
+  key-id flips, alg substitution incl. `none`, sig strip /
+  transplant / empty / wrong-type, payload & sender swaps, half
+  rehashed attacker-style): **0 accepted**, zero-droppage held.
+- Two-process socket demo now runs signed (key files 0600 in the
+  db dir); tampered packet still rejected+logged, `DEMO-OK`.
+
 ## Limits and next hardening (not yet done)
 
 - Durability is local-disk SQLite, not replication or consensus.
-- No signing, identity, or transport security (roadmap I/K/G) —
-  Stage 3. Correlation tag remains not authentication; a guessed
-  outcome is 1 bit, which is exactly what signing must close.
+- Signing is symmetric HMAC, not public-key (see Stage 3 above);
+  no transport security yet (roadmap G — Stage 4 gateway).
 - Two endpoints, one direction per bridge instance; multi-party and
   bidirectional are design work, not present code.
 - Hardware pair source is future work behind the same interface;
