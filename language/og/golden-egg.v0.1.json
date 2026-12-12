@@ -138,7 +138,6 @@
             "source-target.og",
             "generation-policy.og",
             "history/transformations.og",
-            "fixtures/adapter-fixtures.og",
             "test-vectors/yoro-star-v2.tsv"
           ],
           "assessment": "Directory inventory shows OG package/adapter artifacts and Ɣơ/2 vectors. Compressed text has not been fully extracted and audited; no Ɣơ/1 mapping is authenticated."
