@@ -49,3 +49,13 @@ The PANTHEON workbench snapshot at commit 1185dc391b0a622c2d4bd0b42e9acfde35ee43
 
 ## 6. Authority rule
 Until Ɣơ/1 recovery passes the gate above, OG/0 and Ɣơ/2 remain independent preserved profiles; no candidate mapping is promoted to Ɣơ/1; no historical source is replaced by a generated artifact; new reversible variants may be designed as separate future profiles, but implementation and promotion wait for authority review and Genesis38 gate-C approval where they integrate with particle/runtime work.
+
+## 7. Verified draft specification discovered in branch history
+
+An earlier branch, feature/og-glyphic-language-spec, contains the following source files:
+- docs/OG-LANGUAGE-SPEC.md (blob fb86873fb98c83f63da2b5de9f19b0c8285262e7): draft specification, explicitly marked DRAFT and describing Ɣơ as a working name Gamma-O with .og as its proposed source extension.
+- language/og/ENCODING.md (blob 797b0bd8e73203902319ef3e87417a62a532871e): specifies og-base5-syllables/0.1 and OG/0.
+- language/og/fixtures/byte-vectors.json (blob 8783605409ce607fc464a998c8dfb04fbc3d2d12): five OG/0 byte vectors, including empty input, zero, leading zeroes, and boundary bytes.
+- language/og/GRAMMAR.md (blob 943c724602297e9642858cfc2ba663ca5ac33638): draft envelope grammar with OG/0 header.
+
+The OG/0 codec tests explicitly reject an OG/1 header as unsupported. This establishes the draft authority boundary for the current package; it does not establish or recover a historical Ɣơ/1 profile. The specification is subordinate to the repository governance documents and is not a final language-wide authority declaration.
