@@ -1,0 +1,24 @@
+"""Supersede Quantumly Entangled Information Bridge (SQEIB).
+
+Exact statevector simulation of Bell-pair correlation, supersession
+semantics (every packet supersedes prior state, never deletes it),
+canonical Ɣơ/.og payloads, hash-chained provenance, zero-droppage
+rejection logging. Simulation on classical hardware — not physical
+entanglement, not faster-than-light communication; the classical
+channel carries the payload. See bridge.py and quantum.py docstrings
+for the full honest labelling.
+"""
+from .bridge import GENESIS, Bridge, ClassicalChannel, Endpoint, packet_hash
+from .quantum import BELL_PHI_PLUS, EntangledPairSource, chsh, correlator
+
+__all__ = [
+    "GENESIS",
+    "BELL_PHI_PLUS",
+    "Bridge",
+    "ClassicalChannel",
+    "Endpoint",
+    "EntangledPairSource",
+    "chsh",
+    "correlator",
+    "packet_hash",
+]

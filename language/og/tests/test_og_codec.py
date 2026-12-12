@@ -33,7 +33,13 @@ class OgCodecTests(unittest.TestCase):
                 self.assertEqual(decode(encode(original)), original)
 
     def test_non_canonical_spacing_rejected(self):
-        encoded = encode(b"\x01").replace(", ", ",")
+        # Tucker ruled 2026-12-12: the codec is canonical, this test was
+        # the stale side. Canonical form joins byte tokens with ", ", so
+        # a single byte carries no separator to mutate; use two bytes and
+        # strip the separator's space to build a genuinely non-canonical
+        # document the decoder must reject.
+        encoded = encode(bytes([0, 1])).replace(", ", ",")
+        self.assertNotIn(", ", encoded)
         with self.assertRaises(OgCodecError):
             decode(encoded)
 

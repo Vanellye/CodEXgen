@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Supersede Quantumly Entangled Information Bridge (SQEIB).
+
+Innovated 2026-12-12 at Tucker's direction, on the inertia of Gate C
+(Genesis38 verify 19/19; CodEXgen Ɣơ/.og suite 35/35 after the codec
+was ruled canonical and the stale test fixed).
+
+Design, in one paragraph: two bridge endpoints share a simulated
+entangled pair source. Endpoint A emits an information packet that
+*supersedes* the current accepted state — it never deletes or edits
+it — with the payload encoded in the canonical Ɣơ/.og codec, a
+hash-chained provenance link (SHA-256) to the state it supersedes,
+and a correlation tag drawn from measuring A's half of a fresh Bell
+pair. The packet travels over an ordinary classical channel. Endpoint
+B accepts it only if all three verify: (1) the hash chain (packet
+hash recomputes and `supersedes` names B's current head), (2) the
+codec round-trip (payload decodes and re-encodes byte-identically,
+so non-canonical forms are rejected), and (3) the correlation tag
+(B's half of the same pair, measured at the same angle, matches).
+Rejected packets are logged with their reason, never silently
+dropped — zero-droppage. The accepted lineage plus the rejection
+log together are the full auditable history.
+
+HONEST LABELS:
+- The "entanglement" is exact statevector simulation on classical
+  hardware (see quantum.py). It is entanglement-inspired correlation
+  for information bridging, NOT physical entanglement and NOT
+  faster-than-light communication. The classical channel carries the
+  actual payload.
+- The correlation tag is an integrity/correlation check inside this
+  simulation. It is not a cryptographic authentication scheme and
+  must not be presented as one; a production bridge still needs
+  conventional signing (roadmap track K) and transport security
+  (track G).
+- The Ɣơ/.og codec is vendored verbatim from CodEXgen
+  `language/og/reference/og_codec.py` (profile og-base5-syllables/0.1),
+  ruled canonical by Tucker 2026-12-12. Do not fork its format here;
+  if the codec changes upstream, re-vendor and re-run the tests.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from dataclasses import dataclass, field
+
+from . import og_codec
+from .quantum import EntangledPairSource
+
+GENESIS = "GENESIS"
+# Agreed measurement angle for packet correlation tags. Any fixed
+# angle works for |Phi+> same-angle correlation; pi/4 keeps it off
+# the computational basis so the tag exercises the rotated basis.
+TAG_ANGLE = math.pi / 4
+
+
+def _sha256_hex(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _canonical(obj) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def packet_hash(packet: dict) -> str:
+    """SHA-256 over every packet field except the hash itself."""
+    body = {k: v for k, v in packet.items() if k != "hash"}
+    return _sha256_hex(_canonical(body))
+
+
+def tag_hash(tag: dict) -> str:
+    body = {k: v for k, v in tag.items() if k != "tag_hash"}
+    return _sha256_hex(_canonical(body))
+
+
+@dataclass
+class Endpoint:
+    """One bridge endpoint: accepted lineage + zero-droppage log."""
+
+    name: str
+    side: str  # "A" or "B" — which half of each pair this endpoint holds
+    source: EntangledPairSource
+    head: str = GENESIS
+    accepted: list = field(default_factory=list)   # packets, in acceptance order
+    rejections: list = field(default_factory=list)  # {packet, reason}, never dropped
+    received_count: int = 0
+    _emit_seq: int = 0
+
+    def emit(self, payload: bytes) -> dict:
+        """Build a packet superseding this endpoint's current head.
+
+        The sender's head advances only when the receiver accepts
+        (see Bridge.transmit), so a rejected packet never becomes
+        state; the next emission supersedes the same head again,
+        while the rejection stays in the log forever.
+        """
+        seq = self._emit_seq
+        self._emit_seq += 1
+        outcome = self.source.measure(self.side, seq, TAG_ANGLE)
+        tag = {
+            "pair_id": self.source.pair_id,
+            "seq": seq,
+            "angle": TAG_ANGLE,
+            "outcome": outcome,
+        }
+        tag["tag_hash"] = tag_hash(tag)
+        packet = {
+            "id": _sha256_hex(f"{self.name}:{seq}:{self.head}")[:16],
+            "from": self.name,
+            "supersedes": self.head,
+            "payload_og": og_codec.encode(payload),
+            "correlation": tag,
+        }
+        packet["hash"] = packet_hash(packet)
+        return packet
+
+    def receive(self, packet: dict) -> tuple[bool, str]:
+        """Verify hash chain + codec round-trip + correlation tag.
+
+        Returns (accepted, reason). Every received packet is recorded:
+        accepted into the lineage, or rejected into the log with its
+        reason. Nothing is silently dropped (zero-droppage).
+        """
+        self.received_count += 1
+        ok, reason = self._verify(packet)
+        if ok:
+            self.accepted.append(packet)
+            self.head = packet["hash"]
+        else:
+            self.rejections.append({"packet": packet, "reason": reason})
+        return ok, reason
+
+    def _verify(self, packet: dict) -> tuple[bool, str]:
+        # 1. Hash chain: packet integrity + supersession link.
+        if packet.get("hash") != packet_hash(packet):
+            return False, "hash-mismatch: packet hash does not recompute"
+        if packet.get("supersedes") != self.head:
+            return False, (
+                f"supersedes-mismatch: packet supersedes "
+                f"{packet.get('supersedes')!r}, current head is {self.head!r}"
+            )
+        # 2. Codec round-trip: must decode, and re-encode identically
+        #    (rejects non-canonical spacing/forms the decoder might
+        #    otherwise tolerate).
+        try:
+            payload = og_codec.decode(packet.get("payload_og", ""))
+        except Exception as exc:  # OgCodecError / TypeError
+            return False, f"codec-reject: {exc}"
+        if og_codec.encode(payload) != packet["payload_og"]:
+            return False, "codec-noncanonical: payload does not re-encode identically"
+        # 3. Correlation tag: this endpoint's half of the same pair,
+        #    measured at the same angle, must match the tagged outcome.
+        tag = packet.get("correlation") or {}
+        if tag.get("tag_hash") != tag_hash(tag):
+            return False, "correlation-tag-hash-mismatch"
+        if tag.get("pair_id") != self.source.pair_id:
+            return False, "correlation-pair-mismatch: unknown pair_id"
+        mine = self.source.measure(self.side, tag.get("seq"), tag.get("angle"))
+        if mine != tag.get("outcome"):
+            return False, "correlation-mismatch: pair outcomes disagree"
+        return True, "accepted"
+
+    def lineage(self) -> list:
+        """Accepted packets from genesis to head, oldest first."""
+        return list(self.accepted)
+
+    def verify_lineage(self) -> bool:
+        """Re-walk the accepted chain: every link supersedes the prior."""
+        expected = GENESIS
+        for packet in self.accepted:
+            if packet["supersedes"] != expected:
+                return False
+            if packet["hash"] != packet_hash(packet):
+                return False
+            expected = packet["hash"]
+        return expected == self.head
+
+
+class ClassicalChannel:
+    """The ordinary classical channel that carries actual payloads.
+
+    In-memory list transport. `tamper` is a test hook: a callable
+    applied to each packet in flight, modelling a hostile or faulty
+    channel. The bridge must reject, log, and never drop.
+    """
+
+    def __init__(self, tamper=None):
+        self.tamper = tamper
+        self.in_flight: list = []
+
+    def send(self, packet: dict) -> dict:
+        wire = json.loads(_canonical(packet))  # serialize/deserialize round-trip
+        if self.tamper is not None:
+            wire = self.tamper(wire)
+        self.in_flight.append(wire)
+        return wire
+
+
+class Bridge:
+    """Two endpoints + classical channel + shared simulated pair source."""
+
+    def __init__(self, pair_id: str = "sqeib-pair-0001", seed: int = 20261212, tamper=None):
+        source = EntangledPairSource(pair_id=pair_id, seed=seed)
+        self.a = Endpoint("endpoint-A", "A", source)
+        self.b = Endpoint("endpoint-B", "B", source)
+        self.channel = ClassicalChannel(tamper=tamper)
+
+    def transmit(self, payload: bytes) -> tuple[dict, bool, str]:
+        """A emits a superseding packet; B verifies; heads advance on accept."""
+        packet = self.a.emit(payload)
+        wire = self.channel.send(packet)
+        accepted, reason = self.b.receive(wire)
+        if accepted:
+            self.a.accepted.append(wire)
+            self.a.head = wire["hash"]
+        else:
+            self.a.rejections.append({"packet": wire, "reason": reason})
+        return wire, accepted, reason
