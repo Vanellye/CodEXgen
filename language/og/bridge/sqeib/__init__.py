@@ -10,6 +10,7 @@ for the full honest labelling.
 """
 from .bridge import GENESIS, Bridge, ClassicalChannel, Endpoint, packet_hash
 from .quantum import BELL_PHI_PLUS, EntangledPairSource, chsh, correlator
+from .store import DurableBridge, DurableEndpoint, LineageStore, StoreCorrupt
 
 __all__ = [
     "GENESIS",
@@ -21,4 +22,8 @@ __all__ = [
     "chsh",
     "correlator",
     "packet_hash",
+    "DurableBridge",
+    "DurableEndpoint",
+    "LineageStore",
+    "StoreCorrupt",
 ]

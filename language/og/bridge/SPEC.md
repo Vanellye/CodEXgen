@@ -38,7 +38,7 @@ packet consumes one fresh pair (measurement collapses it).
 | `from` | Emitting endpoint |
 | `supersedes` | Hash of the accepted state this packet supersedes, or `GENESIS` |
 | `payload_og` | Payload bytes in canonical Ɣơ/.og form |
-| `correlation` | `{pair_id, seq, angle, outcome, tag_hash}` — A's measurement of its pair half |
+| `correlation` | `{pair_id, seq, angle, outcome, bind, tag_hash}` — A's measurement of its pair half; `bind` hashes `{id, supersedes, payload_og}` so a copied tag cannot be transplanted onto a swapped payload (Stage 2 fuzz hardening) |
 | `hash` | SHA-256 over all other fields (canonical JSON) |
 
 **Supersession semantics** (from the ÅĪṚ .it/.is model): every packet
@@ -55,10 +55,15 @@ Zero-droppage: `received == accepted + rejected`, always.
 2. **Codec round-trip** — payload decodes under the canonical codec
    and re-encodes byte-identically (non-canonical spacing/forms
    rejected even with a recomputed hash).
-3. **Correlation tag** — tag hash recomputes, pair id matches, and
-   B's half of the same pair measured at the same angle agrees with
+3. **Correlation tag** — angle is the agreed TAG_ANGLE, packet id
+   re-derives from `from/seq/supersedes`, tag `bind` matches this
+   packet's content, tag hash recomputes, pair id matches, and B's
+   half of the same pair measured at the same angle agrees with
    the tagged outcome (flipping the outcome and recomputing both
    hashes still fails against B's half).
+0. **Strict schema first** — exact field sets and types; malformed
+   packets reject with a reason, never raise (extra/missing fields
+   reject even with a recomputed hash).
 
 ## Quantum check (simulation)
 
@@ -75,14 +80,56 @@ hardware, and claims nothing of the kind.
 - `sqeib/quantum.py` — statevector, correlators, CHSH, pair source
 - `sqeib/bridge.py` — endpoints, packet, channel, acceptance logic
 - `sqeib/og_codec.py` — canonical codec, vendored verbatim (attribution above)
-- `tests/test_bridge.py` — 15 tests, all passing 2026-12-12
+- `sqeib/store.py` — Stage 2 durable append-only lineage (below)
+- `tests/test_bridge.py` — 15 Stage 1 tests
+- `tests/test_stage2.py` — 7 Stage 2 tests; `tests/kill_worker.py` helper
+- `demo/endpoint_node.py`, `demo/two_process_demo.py` — two-process
+  socket demo; captured run in `demo/DEMO-OUTPUT.txt`
 
 Run: `python3 -m unittest discover -s tests -v` (stdlib only).
 
+## Stage 2 — durable append-only lineage (2026-12-12, Tucker go-ahead)
+
+`sqeib/store.py`: SQLite per endpoint (stdlib; WAL,
+`synchronous=FULL`). Every event — emitted / accepted / rejected —
+is an appended row; BEFORE UPDATE/DELETE triggers RAISE(ABORT) and
+the module exposes no update/delete path. Emission is persisted
+*before* sending, so emit seq (and packet id) can never be reused
+after a crash. On load the lineage replays and re-verifies (hashes
+recompute, supersession chain unbroken from GENESIS); a corrupt
+store raises `StoreCorrupt`, never silently repaired. Crash after
+peer-accept but before sender-record is reconciled by appending
+the peer's accepted packets the sender is missing.
+
+Evidence (all local, deterministic seeds; hosted CI re-runs on push):
+
+- **22/22 tests pass** (15 Stage 1 + 7 Stage 2).
+- **Kill-restart:** worker SIGKILLed mid-sequence (after ≥5 of 12
+  transmissions), restarted, resumed from durable head, finished
+  **12/12, zero loss**, lineage re-verified from disk.
+- **Fuzz:** **1,319 mutated packets** over 30 rounds (payload /
+  hash / supersedes / correlation outcome, seq, angle, pair-id /
+  id / from / schema type-and-field mutations, half with hashes
+  recomputed attacker-style): **0 accepted**, all rejected+logged,
+  zero-droppage accounting held, genuine packets still superseded
+  cleanly after each round. Fuzz design exposed and fixed three
+  real weaknesses before the run: tag transplant onto swapped
+  payload (now `bind`), non-agreed measurement angle (now pinned),
+  seq/id not bound (now id re-derivation).
+- **Two-process socket demo:** endpoints as separate processes
+  over a localhost socket, durable stores both ends, one
+  deliberately tampered packet rejected+logged, heads agree,
+  `DEMO-OK`; rerun against the same stores extends the same
+  lineage. Captured output: `demo/DEMO-OUTPUT.txt`. Shared
+  pair_id+seed replicates joint outcomes across processes — the
+  simulation centralisation, labelled in the demo code.
+
 ## Limits and next hardening (not yet done)
 
-- No persistence: lineage/log are in-memory (roadmap D/L).
-- No signing, identity, or transport security (roadmap I/K/G).
+- Durability is local-disk SQLite, not replication or consensus.
+- No signing, identity, or transport security (roadmap I/K/G) —
+  Stage 3. Correlation tag remains not authentication; a guessed
+  outcome is 1 bit, which is exactly what signing must close.
 - Two endpoints, one direction per bridge instance; multi-party and
   bidirectional are design work, not present code.
 - Hardware pair source is future work behind the same interface;

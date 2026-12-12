@@ -97,18 +97,26 @@ class Endpoint:
         seq = self._emit_seq
         self._emit_seq += 1
         outcome = self.source.measure(self.side, seq, TAG_ANGLE)
+        packet_id = _sha256_hex(f"{self.name}:{seq}:{self.head}")[:16]
+        payload_og = og_codec.encode(payload)
         tag = {
             "pair_id": self.source.pair_id,
             "seq": seq,
             "angle": TAG_ANGLE,
             "outcome": outcome,
+            # Bind the tag to this packet's content: a copied tag
+            # cannot be transplanted onto a swapped payload or a
+            # different supersession link (Stage 2 fuzz hardening).
+            "bind": _sha256_hex(_canonical({
+                "id": packet_id, "supersedes": self.head,
+                "payload_og": payload_og})),
         }
         tag["tag_hash"] = tag_hash(tag)
         packet = {
-            "id": _sha256_hex(f"{self.name}:{seq}:{self.head}")[:16],
+            "id": packet_id,
             "from": self.name,
             "supersedes": self.head,
-            "payload_og": og_codec.encode(payload),
+            "payload_og": payload_og,
             "correlation": tag,
         }
         packet["hash"] = packet_hash(packet)
@@ -131,6 +139,31 @@ class Endpoint:
         return ok, reason
 
     def _verify(self, packet: dict) -> tuple[bool, str]:
+        # 0. Strict schema: exact field set and types. Malformed
+        #    packets reject with a reason, never raise (fuzz-hardened
+        #    Stage 2; extra/missing fields reject even with a
+        #    recomputed hash).
+        if not isinstance(packet, dict):
+            return False, "schema-reject: packet is not an object"
+        if set(packet) != {"id", "from", "supersedes", "payload_og",
+                           "correlation", "hash"}:
+            return False, f"schema-reject: field set {sorted(packet)}"
+        if not all(isinstance(packet[k], str)
+                   for k in ("id", "from", "supersedes", "payload_og", "hash")):
+            return False, "schema-reject: id/from/supersedes/payload_og/hash must be strings"
+        tag = packet["correlation"]
+        if not isinstance(tag, dict) or set(tag) != {
+                "pair_id", "seq", "angle", "outcome", "bind", "tag_hash"}:
+            return False, "schema-reject: correlation tag field set"
+        if not all(isinstance(tag[k], str)
+                   for k in ("pair_id", "bind", "tag_hash")):
+            return False, "schema-reject: pair_id/bind/tag_hash must be strings"
+        if not isinstance(tag["seq"], int) or isinstance(tag["seq"], bool) or tag["seq"] < 0:
+            return False, "schema-reject: seq must be a non-negative int"
+        if not isinstance(tag["angle"], (int, float)) or isinstance(tag["angle"], bool):
+            return False, "schema-reject: angle must be a number"
+        if tag["outcome"] not in (1, -1) or isinstance(tag["outcome"], bool):
+            return False, "schema-reject: outcome must be +1 or -1"
         # 1. Hash chain: packet integrity + supersession link.
         if packet.get("hash") != packet_hash(packet):
             return False, "hash-mismatch: packet hash does not recompute"
@@ -150,7 +183,18 @@ class Endpoint:
             return False, "codec-noncanonical: payload does not re-encode identically"
         # 3. Correlation tag: this endpoint's half of the same pair,
         #    measured at the same angle, must match the tagged outcome.
-        tag = packet.get("correlation") or {}
+        tag = packet["correlation"]
+        if tag["angle"] != TAG_ANGLE:
+            return False, "correlation-angle-reject: not the agreed angle"
+        expected_id = _sha256_hex(
+            f"{packet['from']}:{tag['seq']}:{packet['supersedes']}")[:16]
+        if packet["id"] != expected_id:
+            return False, "id-mismatch: id does not derive from from/seq/supersedes"
+        expected_bind = _sha256_hex(_canonical({
+            "id": packet["id"], "supersedes": packet["supersedes"],
+            "payload_og": packet["payload_og"]}))
+        if tag["bind"] != expected_bind:
+            return False, "correlation-bind-mismatch: tag not bound to this packet"
         if tag.get("tag_hash") != tag_hash(tag):
             return False, "correlation-tag-hash-mismatch"
         if tag.get("pair_id") != self.source.pair_id:
