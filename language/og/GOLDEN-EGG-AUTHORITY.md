@@ -1,0 +1,51 @@
+# .og Authority and Golden Egg Lineage
+
+Status: authority model defined; historical Ɣơ/1 source and golden fixtures not recovered.
+
+## 1. What .og means
+The .og extension identifies an OLPIRT/OG source artifact or package. The extension alone does not define a byte codec, alphabet, grammar version, or authority level. Each artifact must declare its own profile and provenance.
+
+The following are separate identifiers and must not be conflated:
+- OG/0 — verified base-5 syllable envelope: four base-5 digits per byte using ba be bi bo bu. Its known fixtures and adapter are preserved.
+- Ɣơ/2 — verified star/bit-glyph codec: eight ☆ / k symbols per byte, dot-separated byte groups, with the Ɣơ/2: prefix. Its known fixtures and adapters are preserved.
+- yoro-star-exchange/1 — a later exchange-view profile described in a PANTHEON workbench README. It is not evidence of the historical Ɣơ/1 codec.
+- Ɣơ/1 — unresolved. No authoritative original source plus golden fixture set has yet been authenticated.
+
+A .og file can be a grammar, mapping, policy, history record, adapter declaration, or test fixture. It must not silently inherit OG/0 or Ɣơ/2 semantics from its extension.
+
+## 2. The Golden Egg
+The Golden Egg is an immutable genesis manifest, not a replacement for the original source bytes.
+It records the original source URI/repository, commit and exact path; source content digest and byte length; verifiable author/date/provenance; explicitly declared grammar/profile identifier and version; golden fixture paths, digests, expected bytes, and test provenance; unresolved fields as unknown; and child-version references with exact transformation manifests.
+The original source and fixtures remain preserved byte-for-byte. The Egg points to them and seals their identity; it does not overwrite, rewrite, normalize, or reinterpret them.
+
+## 3. Constant evolution without erasure
+Evolution occurs only through immutable successor versions: Egg(root) -> Variant(n) -> Variant(n+1).
+Each successor has a parent digest, its own version identifier, a change description, an inverse operation where reversible, and compatibility results. The root never changes.
+Candidate operations such as flip, rotate, fold, unfold, and permutation are transformations over typed byte/symbol sequences, not claims about physical dimensions. Each operation must specify input/output profile and version, exact domain and parameters, deterministic forward transform, inverse or explicit lossy declaration, exact round-trip vectors (including empty input, zero bytes, leading zeros, all byte values, malformed input, and boundary lengths), and preservation of source digest, offsets, and payload length where required.
+A transform is reversible only when its inverse returns the exact original bytes for every accepted input. A new variant never silently replaces an existing profile.
+
+## 4. Ɣơ/1 recovery decision
+Ɣơ/1 remains parked until all of the following are found and independently verified:
+1. The original source file or repository revision explicitly identifying Ɣơ/1.
+2. The original encoder and decoder, or an unambiguous complete algorithm specification.
+3. Historical golden fixtures with expected encoded strings and decoded bytes.
+4. Provenance tying those files to the original release/history.
+5. Independent cross-implementation round-trip results.
+A later exchange profile, a filename containing Gamma, a binary sample, or a newly invented mapping does not satisfy this gate.
+
+## 5. Search inventory and evidence classification
+Historical CodEXgen commit 13ee45d58449041e85e84535533850480efff6cb contains two archive leads:
+- ERIA-OG-Adapters-Ashhsa-Kit.zip — blob b99ae1275a05b84f7efd8e41cfe53549b029aefe, 27,922 bytes.
+- ERIA-Genesis-Language-Polyglot-SQLite-Sandbox.zip — blob 8409cc1ae3bc5ab56b4b0f29359ab8d4ef5528ab, 13,074 bytes.
+The adapter archive ZIP directory lists OG-PACKAGE-SPEC.md, source-target.og, generation-policy.og, history/transformations.og, adapter declarations, Kotlin runtime files, and the existing Ɣơ/2 vector file. The compressed text payloads have not yet been extracted and audited; these filenames do not prove Ɣơ/1 authority.
+
+Historical commit 4412dc714bf35296a9e751e2b8c30e0cd6cadede contains:
+- GAMMA-Language-Genesis.zip — blob cbe3249f055f25401e0dc2a1a33013f33374d224, 6,915 bytes. Its archive directory lists a grammar, syntax, architecture, foundation, examples, and checker, but no obvious byte-vector fixture.
+- gamma-versioned-protocol.zip — blob 4ab41a29419bee650d1209ff4c81499ef6b2e394, 3,163 bytes. Its directory lists forward/reverse binary and GYA samples plus a manifest. The contents have not been shown to identify Ɣơ/1.
+- gamma-versioned-protocol-v2.zip — blob d5f02c575f34527f22074b0fc3dd4415b14a5e82, 12,260 bytes. Its directory lists V2 decoder implementations, dictionaries, and samples; it is not Ɣơ/1 evidence without a verified lineage link.
+- 1.111111-binary-possibilities.zip — blob 9ecfb282607597d94f8be0a4866ca6d3cc34c369, 3,290 bytes. Its directory lists numeric binary samples and a manifest; no Ɣơ/1 identity is established.
+
+The PANTHEON workbench snapshot at commit 1185dc391b0a622c2d4bd0b42e9acfde35ee43f2 describes og-base5-syllables/0.1, og-nibble-pairs/0.2, yoro-star-exchange/1, and pantheon-positive-possibility/1, and separately preserves Ɣơ/2. This is evidence of later experimental profiles, not proof of the original Ɣơ/1 mapping. Its validation report describes a local workbench and does not authenticate missing historical fixtures.
+
+## 6. Authority rule
+Until Ɣơ/1 recovery passes the gate above, OG/0 and Ɣơ/2 remain independent preserved profiles; no candidate mapping is promoted to Ɣơ/1; no historical source is replaced by a generated artifact; new reversible variants may be designed as separate future profiles, but implementation and promotion wait for authority review and Genesis38 gate-C approval where they integrate with particle/runtime work.
