@@ -59,3 +59,7 @@ An earlier branch, feature/og-glyphic-language-spec, contains the following sour
 - language/og/GRAMMAR.md (blob 943c724602297e9642858cfc2ba663ca5ac33638): draft envelope grammar with OG/0 header.
 
 The OG/0 codec tests explicitly reject an OG/1 header as unsupported. This establishes the draft authority boundary for the current package; it does not establish or recover a historical Ɣơ/1 profile. The specification is subordinate to the repository governance documents and is not a final language-wide authority declaration.
+
+## 8. GY-v1 archive extraction result
+
+The GY archive was extracted and its README, decoder, manifest, and both binary/armored samples were inspected. The decoder validates the GY signature and truncated SHA-256 integrity field, then reconstructs exact decimal values from signed coefficients and scales. The two samples demonstrate forward and reverse directions for 1.111111. The README itself says the digest is not a digital signature and the sample provenance is descriptive text, not authenticated identity. This archive is therefore a real historical protocol candidate worth retaining in the Golden Egg inventory, but it does not by itself establish that GY-v1 is Ɣơ/1. The original Ɣơ/1 source/fixtures gate remains open until a provenance link explicitly joins the language and protocol artifacts.
