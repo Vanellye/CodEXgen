@@ -130,3 +130,20 @@ pushed immediately.
 3. Golden-Egg-Authority repo creation — needs Tucker's UI action above.
 4. `43c8e4` / `bdaea4` provenance — not in branch history; confirm
    whether they live elsewhere or were superseded.
+
+## Update 2026-12-12 ~11:26 CST — billing lock cleared, CI re-verification
+
+Tucker reported the GitHub billing issue fixed on 2026-12-12 ~11:25 CST.
+This section is appended to both feature branches (CodEXgen
+`feature/yoro-og-contract-authority-20261212`, Genesis38
+`feature/gate-c-incident-containment-20261212`) to trigger fresh hosted
+CI runs and verify the account lock is actually cleared. Prior runs died
+pre-runner (`runner_id 0`, 0 steps, annotation: "The job was not started
+because your account is locked due to a billing issue"), including the
+runs triggered by the 17:24 UTC pushes (CodEXgen `e01c254b`, Genesis38
+`e495747c`), which landed just before the fix.
+
+Local proof this CI is being checked against: Genesis38 `verify.py`
+19/19 + automation-core 12/12; CodEXgen 35/35 after the codec-canonical
+test fix; SQEIB bridge 15/15 (CHSH S = 2.828427). Hosted-CI verdicts for
+the runs triggered by this commit are recorded in the follow-up report.
