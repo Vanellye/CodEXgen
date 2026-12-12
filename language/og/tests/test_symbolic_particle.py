@@ -86,6 +86,12 @@ class SymbolicParticleTests(unittest.TestCase):
         with self.assertRaises(SymbolicParticleError):
             decode_envelope(value)
 
+    def test_created_at_requires_timezone(self):
+        value = envelope(bytes([0]))
+        value["provenance"]["created_at"] = "2026-12-12T00:00:00"
+        with self.assertRaises(SymbolicParticleError):
+            decode_envelope(value)
+
     def test_bool_is_not_accepted_as_byte_length(self):
         value = envelope(b"\x00")
         value["byte_length"] = True
