@@ -1,0 +1,64 @@
+name: Lotus Standalone Android APK
+
+on:
+  push:
+    branches:
+      - feature/lotus-standalone-4d-emoji-apk
+    paths:
+      - 'app/**'
+      - '.github/workflows/lotus-android-apk.yml'
+  pull_request:
+    branches:
+      - main
+      - feature/lotus-standalone-4d-emoji-apk
+    paths:
+      - 'app/**'
+      - '.github/workflows/lotus-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-lotus:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Run Lotus unit tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --max-workers=2 :app:testLotusDebugUnitTest
+      - name: Assemble Lotus APK
+        run: ./gradlew --no-daemon --max-workers=2 :app:assembleLotusDebug
+      - name: Verify standalone Lotus package and embedded GOD/LMC1 assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="app/build/outputs/apk/lotus/debug/app-lotus-debug.apk"
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.vanellye.lotus'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "application-label:'Lotus'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "versionCode='2' versionName='1.1.0'"
+          unzip -l "$apk" | grep -F 'assets/lotus/god-word-kjv.v1.json'
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$apk" AndroidManifest.xml | grep -F 'LotusMagicStudioActivity'
+          sha256sum "$apk" > "$apk.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LOTUS-GOD-Transient-Magic-Code-APK
+          path: |
+            app/build/outputs/apk/lotus/debug/app-lotus-debug.apk
+            app/build/outputs/apk/lotus/debug/app-lotus-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 14

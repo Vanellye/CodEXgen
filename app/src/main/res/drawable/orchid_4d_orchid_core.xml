@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+
+    <!-- LOTUS DEPTH: atmosphere and contact shadow -->
+    <path android:fillColor="#352D6528" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
+    <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
+
+    <path android:fillColor="#00000000" android:pathData="M48 48 C18 38 18 12 40 12 C52 12 54 28 48 48Z" android:strokeColor="#F5C76A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:fillColor="#00000000" android:pathData="M48 48 C58 18 84 18 84 40 C84 52 68 54 48 48Z" android:strokeColor="#64D8FF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:fillColor="#00000000" android:pathData="M48 48 C78 58 78 84 56 84 C44 84 42 68 48 48Z" android:strokeColor="#C58BFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:fillColor="#00000000" android:pathData="M48 48 C38 78 12 78 12 56 C12 44 28 42 48 48Z" android:strokeColor="#FF79C8" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+
+    <!-- LOTUS DEPTH: specular facets and emissive accents -->
+    <path android:fillColor="#FFFFD98A" android:fillAlpha="0.30" android:pathData="M23 17 C31 9 42 8 49 12 C38 12 30 17 25 27Z"/>
+    <path android:fillColor="#FFDA9AFF" android:fillAlpha="0.28" android:pathData="M67 20 L70 27 L77 30 L70 33 L67 40 L64 33 L57 30 L64 27Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.72" android:pathData="M29 20 L31 25 L36 27 L31 29 L29 34 L27 29 L22 27 L27 25Z"/>
+</vector>

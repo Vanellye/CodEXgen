@@ -1,7 +1,7 @@
 {
   "format": "ORCHID_SYMBOL_DATABASE",
   "schemaVersion": "1.0.0",
-  "databaseId": "ORCHID-KEYWORD-DB-001",
+  "databaseId": "ORCHID_SYMBOL_DATABASE_V1_4D_EMOJI_ENGINE",
   "createdAt": "2026-11-27",
   "encoding": {
     "text": "UTF-8",
@@ -288,6 +288,3414 @@
         "parent": "ORC-TRYNITI-001",
         "operator": "ORC-EXTEND-001",
         "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-001",
+      "kind": "core-layer",
+      "name": "LEFT",
+      "glyph": "←",
+      "meaning": "Move cursor left",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "left",
+        "previous",
+        "back"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-002",
+      "kind": "core-layer",
+      "name": "RIGHT",
+      "glyph": "→",
+      "meaning": "Move cursor right",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "right",
+        "next",
+        "forward"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-003",
+      "kind": "core-layer",
+      "name": "UP",
+      "glyph": "↑",
+      "meaning": "Move upward",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "up",
+        "rise"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-004",
+      "kind": "core-layer",
+      "name": "DOWN",
+      "glyph": "↓",
+      "meaning": "Move downward",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "down",
+        "fall"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-005",
+      "kind": "core-layer",
+      "name": "LEFT RIGHT",
+      "glyph": "↔",
+      "meaning": "Bidirectional movement",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "horizontal",
+        "both directions"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-006",
+      "kind": "core-layer",
+      "name": "UP DOWN",
+      "glyph": "↕",
+      "meaning": "Vertical movement",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "vertical",
+        "both directions"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-007",
+      "kind": "core-layer",
+      "name": "PLUS",
+      "glyph": "+",
+      "meaning": "Addition or positive direction",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "add",
+        "positive",
+        "math"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-008",
+      "kind": "core-layer",
+      "name": "MINUS",
+      "glyph": "−",
+      "meaning": "Subtraction or negative direction",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "subtract",
+        "negative",
+        "math"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-009",
+      "kind": "core-layer",
+      "name": "MULTIPLY",
+      "glyph": "×",
+      "meaning": "Multiplication",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "times",
+        "math"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-010",
+      "kind": "core-layer",
+      "name": "DIVIDE",
+      "glyph": "÷",
+      "meaning": "Division",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "math"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-011",
+      "kind": "core-layer",
+      "name": "OPEN BRACKET",
+      "glyph": "[",
+      "meaning": "Open grouping",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "bracket",
+        "group",
+        "left bracket"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-CORE-012",
+      "kind": "core-layer",
+      "name": "CLOSE BRACKET",
+      "glyph": "]",
+      "meaning": "Close grouping",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "bracket",
+        "group",
+        "right bracket"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-001",
+      "kind": "favorite-layer",
+      "name": "STAR",
+      "glyph": "★",
+      "meaning": "Filled star; favorite marker",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "favorite",
+        "star",
+        "filled star"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-002",
+      "kind": "favorite-layer",
+      "name": "HOLLOW STAR",
+      "glyph": "☆",
+      "meaning": "Outline star; favorite toggle",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "favorite",
+        "star",
+        "outline"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-003",
+      "kind": "favorite-layer",
+      "name": "FOUR POINT STAR",
+      "glyph": "✦",
+      "meaning": "Four-point star",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "sparkle",
+        "star"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-004",
+      "kind": "favorite-layer",
+      "name": "OUTLINE SPARKLE",
+      "glyph": "✧",
+      "meaning": "Outline sparkle",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "sparkle",
+        "star"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-005",
+      "kind": "favorite-layer",
+      "name": "FIVE POINT STAR",
+      "glyph": "✩",
+      "meaning": "Five-point outline star",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "star",
+        "favorite"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-006",
+      "kind": "favorite-layer",
+      "name": "CIRCLED STAR",
+      "glyph": "✪",
+      "meaning": "Star inside a circle",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "star",
+        "badge"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-007",
+      "kind": "favorite-layer",
+      "name": "SHADOW STAR",
+      "glyph": "✫",
+      "meaning": "Decorative star",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "star",
+        "decorative"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-STAR-008",
+      "kind": "favorite-layer",
+      "name": "EIGHT POINT STAR",
+      "glyph": "✴",
+      "meaning": "Eight-point star",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "star",
+        "burst"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-001",
+      "kind": "time-layer",
+      "name": "CLOCKWISE OPEN CIRCLE",
+      "glyph": "◷",
+      "meaning": "Clockwise time marker",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time",
+        "hour"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-002",
+      "kind": "time-layer",
+      "name": "ANTICLOCKWISE OPEN CIRCLE",
+      "glyph": "◴",
+      "meaning": "Anticlockwise time marker",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time",
+        "cycle"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-003",
+      "kind": "time-layer",
+      "name": "CLOCK FACE THREE",
+      "glyph": "◴",
+      "meaning": "Clock-face reference glyph",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-004",
+      "kind": "time-layer",
+      "name": "CLOCK FACE SIX",
+      "glyph": "◵",
+      "meaning": "Clock-face reference glyph",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-005",
+      "kind": "time-layer",
+      "name": "CLOCK FACE NINE",
+      "glyph": "◶",
+      "meaning": "Clock-face reference glyph",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-006",
+      "kind": "time-layer",
+      "name": "CLOCK FACE TWELVE",
+      "glyph": "◷",
+      "meaning": "Clock-face reference glyph",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-007",
+      "kind": "time-layer",
+      "name": "STOPWATCH",
+      "glyph": "⏱",
+      "meaning": "Elapsed-time measurement",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "stopwatch",
+        "seconds",
+        "timer"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-008",
+      "kind": "time-layer",
+      "name": "TIMER",
+      "glyph": "⏲",
+      "meaning": "Countdown or interval timer",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "timer",
+        "countdown",
+        "interval"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-009",
+      "kind": "time-layer",
+      "name": "ALARM CLOCK",
+      "glyph": "⏰",
+      "meaning": "Alarm and scheduled time",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "alarm",
+        "reminder",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-010",
+      "kind": "time-layer",
+      "name": "WATCH",
+      "glyph": "⌚",
+      "meaning": "Wearable clock",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "watch",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-011",
+      "kind": "time-layer",
+      "name": "MANTEL CLOCK",
+      "glyph": "🕰",
+      "meaning": "Clock and historical time",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "clock",
+        "history",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-012",
+      "kind": "time-layer",
+      "name": "CALENDAR",
+      "glyph": "▦",
+      "meaning": "Calendar date and schedule",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "calendar",
+        "date",
+        "day"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-013",
+      "kind": "time-layer",
+      "name": "HOURGLASS",
+      "glyph": "⌛",
+      "meaning": "Passing time",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "hourglass",
+        "duration",
+        "time"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-TIME-014",
+      "kind": "time-layer",
+      "name": "INFINITY CYCLE",
+      "glyph": "∞",
+      "meaning": "Unbounded or repeating time",
+      "origin": "ORCHID_LAYER_FIXTURE_V1",
+      "status": "fixture-seeded-layer-symbol",
+      "aliases": [],
+      "keywords": [
+        "infinity",
+        "cycle",
+        "recurrence"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-001",
+      "kind": "quantum-layer",
+      "name": "REAL SCALAR",
+      "glyph": "ℝ",
+      "meaning": "Real-valued scalar foundation",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-002",
+      "kind": "quantum-layer",
+      "name": "COMPLEX SCALAR",
+      "glyph": "ℂ",
+      "meaning": "Complex-valued scalar used for quantum amplitudes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-003",
+      "kind": "quantum-layer",
+      "name": "IMAGINARY UNIT",
+      "glyph": "i",
+      "meaning": "Imaginary unit; i² = −1",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "foundations",
+        "stage:foundations"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-004",
+      "kind": "quantum-layer",
+      "name": "VECTOR",
+      "glyph": "→",
+      "meaning": "Ordered vector of components",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-005",
+      "kind": "quantum-layer",
+      "name": "MATRIX",
+      "glyph": "▦",
+      "meaning": "Linear map represented as a matrix",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-006",
+      "kind": "quantum-layer",
+      "name": "TENSOR PRODUCT",
+      "glyph": "⊗",
+      "meaning": "Product space used to compose quantum systems",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-007",
+      "kind": "quantum-layer",
+      "name": "INNER PRODUCT",
+      "glyph": "⟨·|·⟩",
+      "meaning": "Inner product of two state vectors",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-008",
+      "kind": "quantum-layer",
+      "name": "VECTOR NORM",
+      "glyph": "‖·‖",
+      "meaning": "Magnitude or norm of a vector",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "linear algebra",
+        "stage:linear_algebra"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-009",
+      "kind": "quantum-layer",
+      "name": "HILBERT SPACE",
+      "glyph": "ℋ",
+      "meaning": "Complex inner-product space for quantum states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-010",
+      "kind": "quantum-layer",
+      "name": "ORTHONORMAL BASIS",
+      "glyph": "{eᵢ}",
+      "meaning": "Mutually orthogonal unit basis vectors",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-011",
+      "kind": "quantum-layer",
+      "name": "KET",
+      "glyph": "|ψ⟩",
+      "meaning": "Dirac ket notation for a state vector",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-012",
+      "kind": "quantum-layer",
+      "name": "BRA",
+      "glyph": "⟨ψ|",
+      "meaning": "Conjugate-transpose dual of a ket",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-013",
+      "kind": "quantum-layer",
+      "name": "STATE VECTOR",
+      "glyph": "|ψ⟩",
+      "meaning": "Pure quantum state represented in a Hilbert space",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state space",
+        "stage:state_space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-014",
+      "kind": "quantum-layer",
+      "name": "QUBIT",
+      "glyph": "|0⟩",
+      "meaning": "Two-level quantum information unit",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-015",
+      "kind": "quantum-layer",
+      "name": "COMPUTATIONAL BASIS",
+      "glyph": "{|0⟩,|1⟩}",
+      "meaning": "Canonical basis states of a qubit",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-016",
+      "kind": "quantum-layer",
+      "name": "SUPERPOSITION",
+      "glyph": "α|0⟩+β|1⟩",
+      "meaning": "Linear combination of computational basis states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-017",
+      "kind": "quantum-layer",
+      "name": "PROBABILITY AMPLITUDES",
+      "glyph": "α, β",
+      "meaning": "Complex coefficients whose squared magnitudes determine outcomes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-018",
+      "kind": "quantum-layer",
+      "name": "BORN PROBABILITY",
+      "glyph": "|α|²",
+      "meaning": "Outcome probability from the squared amplitude magnitude",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-019",
+      "kind": "quantum-layer",
+      "name": "NORMALIZATION",
+      "glyph": "|α|²+|β|²=1",
+      "meaning": "Unit-norm condition for a pure qubit state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "qubit",
+        "stage:qubit"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-020",
+      "kind": "quantum-layer",
+      "name": "DENSITY OPERATOR",
+      "glyph": "ρ",
+      "meaning": "Operator representation for pure or mixed states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state operators",
+        "stage:state_operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-021",
+      "kind": "quantum-layer",
+      "name": "BLOCH SPHERE",
+      "glyph": "◉",
+      "meaning": "Geometric representation of a single-qubit pure state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "state operators",
+        "stage:state_operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-022",
+      "kind": "quantum-layer",
+      "name": "PAULI X",
+      "glyph": "σₓ",
+      "meaning": "Bit-flip Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-023",
+      "kind": "quantum-layer",
+      "name": "PAULI Y",
+      "glyph": "σᵧ",
+      "meaning": "Y-axis Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-024",
+      "kind": "quantum-layer",
+      "name": "PAULI Z",
+      "glyph": "σ_z",
+      "meaning": "Phase-flip Pauli operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-025",
+      "kind": "quantum-layer",
+      "name": "HADAMARD",
+      "glyph": "H",
+      "meaning": "Gate that maps basis states to balanced superpositions",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-026",
+      "kind": "quantum-layer",
+      "name": "PHASE S",
+      "glyph": "S",
+      "meaning": "Single-qubit phase gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-027",
+      "kind": "quantum-layer",
+      "name": "T GATE",
+      "glyph": "T",
+      "meaning": "π/8 single-qubit phase gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-028",
+      "kind": "quantum-layer",
+      "name": "CNOT",
+      "glyph": "⊕",
+      "meaning": "Controlled-NOT two-qubit gate",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-029",
+      "kind": "quantum-layer",
+      "name": "SWAP GATE",
+      "glyph": "⇄",
+      "meaning": "Exchanges the states of two qubits",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-030",
+      "kind": "quantum-layer",
+      "name": "ROTATION RX",
+      "glyph": "Rₓ(θ)",
+      "meaning": "Rotation around the Bloch-sphere X axis",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "gates",
+        "stage:gates"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-031",
+      "kind": "quantum-layer",
+      "name": "UNITARY OPERATOR",
+      "glyph": "U†U=I",
+      "meaning": "Norm-preserving quantum evolution operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-032",
+      "kind": "quantum-layer",
+      "name": "HERMITIAN OPERATOR",
+      "glyph": "A=A†",
+      "meaning": "Self-adjoint operator used for observables",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-033",
+      "kind": "quantum-layer",
+      "name": "OBSERVABLE",
+      "glyph": "Â",
+      "meaning": "Hermitian operator associated with a measurable quantity",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-034",
+      "kind": "quantum-layer",
+      "name": "EIGENSTATE",
+      "glyph": "Â|ψ⟩=a|ψ⟩",
+      "meaning": "State with a definite eigenvalue for an observable",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-035",
+      "kind": "quantum-layer",
+      "name": "EXPECTATION VALUE",
+      "glyph": "⟨A⟩",
+      "meaning": "Mean measurement value over repeated preparations",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-036",
+      "kind": "quantum-layer",
+      "name": "COMMUTATOR",
+      "glyph": "[A,B]",
+      "meaning": "Operator-order diagnostic AB−BA",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "operators",
+        "stage:operators"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-037",
+      "kind": "quantum-layer",
+      "name": "MEASUREMENT",
+      "glyph": "M",
+      "meaning": "Quantum measurement operation",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-038",
+      "kind": "quantum-layer",
+      "name": "PROJECTOR",
+      "glyph": "|0⟩⟨0|",
+      "meaning": "Projector onto a selected subspace or basis state",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-039",
+      "kind": "quantum-layer",
+      "name": "MEASUREMENT SET",
+      "glyph": "{Mᵢ}",
+      "meaning": "Set of measurement operators for possible outcomes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "measurement",
+        "stage:measurement"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-040",
+      "kind": "quantum-layer",
+      "name": "QUANTUM CIRCUIT",
+      "glyph": "─●─",
+      "meaning": "Ordered composition of gates and measurements",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "circuits",
+        "stage:circuits"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-041",
+      "kind": "quantum-layer",
+      "name": "ENTANGLEMENT",
+      "glyph": "⊗",
+      "meaning": "Non-separable correlations between composite quantum states",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-042",
+      "kind": "quantum-layer",
+      "name": "PARTIAL TRACE",
+      "glyph": "Trᴮ(ρ)",
+      "meaning": "Reduced state after tracing out subsystem B",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-043",
+      "kind": "quantum-layer",
+      "name": "MIXED STATE",
+      "glyph": "ρ",
+      "meaning": "Statistical state represented by a density operator",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-044",
+      "kind": "quantum-layer",
+      "name": "DECOHERENCE",
+      "glyph": "ρ→ρ′",
+      "meaning": "Loss of phase coherence through interaction with an environment",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-045",
+      "kind": "quantum-layer",
+      "name": "KRONECKER PRODUCT",
+      "glyph": "⊗",
+      "meaning": "Matrix construction for composite-system operators",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "composite systems",
+        "stage:composite_systems"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-046",
+      "kind": "quantum-layer",
+      "name": "QUANTUM FOURIER TRANSFORM",
+      "glyph": "F",
+      "meaning": "Unitary discrete Fourier transform on quantum amplitudes",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "algorithms",
+        "stage:algorithms"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-LAYER-QM-047",
+      "kind": "quantum-layer",
+      "name": "NO-CLONING",
+      "glyph": "≠",
+      "meaning": "Unknown quantum states cannot be perfectly copied",
+      "origin": "ORCHID_QUANTUM_BRIDGE_V1",
+      "status": "fixture-seeded-quantum-math-bridge",
+      "aliases": [],
+      "keywords": [
+        "quantum",
+        "quantum computing",
+        "math",
+        "principles",
+        "stage:principles"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      }
+    },
+    {
+      "id": "ORC-EMJ-001",
+      "kind": "orchid-emoji",
+      "name": "SPARKSEED",
+      "glyph": "🌟🌱✨",
+      "meaning": "A luminous seedling with a bright idea-spark",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "spark",
+        "idea",
+        "growth",
+        "seed"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌱✨",
+      "visualAsset": "orchid_4d_sparkseed",
+      "symbolicGlyph": "✨🌱",
+      "textRepresentation": "🌟🌱✨",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "emerald-to-lime enamel",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "✨🌱",
+        "portableGlyph": "✦🌱",
+        "originalEmojiGlyph": "✨🌱"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "seed silhouette with emerald-to-lime enamel"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "sprout rising from a recessed seed shell"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "golden pollen sparks; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "emerald-to-lime enamel",
+          "accents": "golden pollen sparks",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌟🌱✨"
+      }
+    },
+    {
+      "id": "ORC-EMJ-002",
+      "kind": "orchid-emoji",
+      "name": "MOONWEAVE",
+      "glyph": "🌙🧵💫",
+      "meaning": "A moonlit thread looping through a glowing cycle",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "moon",
+        "connection",
+        "phases",
+        "weave"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌙🧵✨",
+      "visualAsset": "orchid_4d_moonweave",
+      "textRepresentation": "🌙🧵💫",
+      "renderingNotes": {
+        "depth": "layered crescent, interlaced ribbon, offset shadow and inset highlights",
+        "palette": [
+          "midnight-indigo",
+          "#8D7BFF",
+          "#65E5FF",
+          "#F7D98A"
+        ],
+        "textFallback": "☾⋈✧",
+        "transport": "Unicode UTF-8 plain text; no custom font or image required"
+      },
+      "symbolicGlyph": "🌙🧵",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "indigo-violet nacre",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌙🧵",
+        "portableGlyph": "☾⋈✧",
+        "originalEmojiGlyph": "🌙🧵"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "crescent silhouette with indigo-violet nacre"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "moon suspended behind a woven orbital loop"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "cyan thread with gold crossings; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "indigo-violet nacre",
+          "accents": "cyan thread with gold crossings",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌙🧵💫"
+      }
+    },
+    {
+      "id": "ORC-EMJ-003",
+      "kind": "orchid-emoji",
+      "name": "PHOENIX LOOP",
+      "glyph": "🔥🪽♾️",
+      "meaning": "A radiant phoenix wing rising through an endless renewal loop",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "renewal",
+        "rebirth",
+        "cycle",
+        "fire"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🔥🪽∞",
+      "visualAsset": "orchid_4d_phoenix_loop",
+      "symbolicGlyph": "🔥🪽",
+      "textRepresentation": "🔥🪽♾️",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "ember-red to molten-gold feathers",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🔥🪽",
+        "portableGlyph": "∞🔥🪽",
+        "originalEmojiGlyph": "🔥🪽"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "phoenix silhouette with ember-red to molten-gold feathers"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "wing arcs lift forward from a receding infinity ring"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "cobalt shadow and bright wing rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "ember-red to molten-gold feathers",
+          "accents": "cobalt shadow and bright wing rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🔥🪽♾️"
+      }
+    },
+    {
+      "id": "ORC-EMJ-004",
+      "kind": "orchid-emoji",
+      "name": "TIDAL HEART",
+      "glyph": "🌊💖🫧",
+      "meaning": "A glowing heart carried by layered tidal waves",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "care",
+        "emotion",
+        "flow",
+        "water"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌊💖✨",
+      "visualAsset": "orchid_4d_tidal_heart",
+      "symbolicGlyph": "🌊💗",
+      "textRepresentation": "🌊💖🫧",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "rose-magenta glass",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌊💗",
+        "portableGlyph": "≋♡≋",
+        "originalEmojiGlyph": "🌊💗"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "heart silhouette with rose-magenta glass"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "heart floats above three receding tide planes"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "aqua wave bands and pearl foam; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "rose-magenta glass",
+          "accents": "aqua wave bands and pearl foam",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌊💖🫧"
+      }
+    },
+    {
+      "id": "ORC-EMJ-005",
+      "kind": "orchid-emoji",
+      "name": "STARBRIDGE",
+      "glyph": "🌉🌟🔗",
+      "meaning": "A star-lit bridge joining two distant points",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "guidance",
+        "connection",
+        "stars",
+        "bridge"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌉✨🔗",
+      "visualAsset": "orchid_4d_starbridge",
+      "symbolicGlyph": "🌟🌉",
+      "textRepresentation": "🌉🌟🔗",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "sapphire stone with gold-lit edges",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌟🌉",
+        "portableGlyph": "✧⋈",
+        "originalEmojiGlyph": "🌟🌉"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "bridge silhouette with sapphire stone with gold-lit edges"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "bridge spans layered distance toward a raised star"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "star points and atmospheric haze; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "sapphire stone with gold-lit edges",
+          "accents": "star points and atmospheric haze",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌉🌟🔗"
+      }
+    },
+    {
+      "id": "ORC-EMJ-006",
+      "kind": "orchid-emoji",
+      "name": "DREAM ORBIT",
+      "glyph": "💭🪐🌌",
+      "meaning": "A dream orbiting through a deep cosmic field",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "dream",
+        "possibility",
+        "orbit",
+        "imagination"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "💭🪐✨",
+      "visualAsset": "orchid_4d_dream_orbit",
+      "symbolicGlyph": "💭🪐",
+      "textRepresentation": "💭🪐🌌",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "deep-space violet ceramic",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "💭🪐",
+        "portableGlyph": "◌🪐",
+        "originalEmojiGlyph": "💭🪐"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "planet silhouette with deep-space violet ceramic"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "thought cloud sits in front of a tilted receding planet"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "teal orbital rings and lavender dream vapor; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "deep-space violet ceramic",
+          "accents": "teal orbital rings and lavender dream vapor",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "💭🪐🌌"
+      }
+    },
+    {
+      "id": "ORC-EMJ-007",
+      "kind": "orchid-emoji",
+      "name": "ROOTLIGHT",
+      "glyph": "🌳💡🌿",
+      "meaning": "A rooted tree illuminated by growing insight",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "wisdom",
+        "learning",
+        "grounded",
+        "tree"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌳💡✨",
+      "visualAsset": "orchid_4d_rootlight",
+      "symbolicGlyph": "🌳💡",
+      "textRepresentation": "🌳💡🌿",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "jade bark and leaf enamel",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌳💡",
+        "portableGlyph": "🌳✧",
+        "originalEmojiGlyph": "🌳💡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "tree silhouette with jade bark and leaf enamel"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "roots descend behind a forward-facing luminous idea bulb"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "warm amber light from the canopy; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "jade bark and leaf enamel",
+          "accents": "warm amber light from the canopy",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌳💡🌿"
+      }
+    },
+    {
+      "id": "ORC-EMJ-008",
+      "kind": "orchid-emoji",
+      "name": "AURORA KEY",
+      "glyph": "🌌🗝️🌈",
+      "meaning": "A luminous key opening an aurora-colored horizon",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "discovery",
+        "unlock",
+        "perspective",
+        "aurora"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌌🗝️✨",
+      "visualAsset": "orchid_4d_aurora_key",
+      "symbolicGlyph": "🌌🔑",
+      "textRepresentation": "🌌🗝️🌈",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "aurora glass in teal, violet and emerald",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌌🔑",
+        "portableGlyph": "✧🗝️",
+        "originalEmojiGlyph": "🌌🔑"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "key silhouette with aurora glass in teal, violet and emerald"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "key projects outward from a layered northern-light portal"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "gold key teeth and prismatic rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "aurora glass in teal, violet and emerald",
+          "accents": "gold key teeth and prismatic rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌌🗝️🌈"
+      }
+    },
+    {
+      "id": "ORC-EMJ-009",
+      "kind": "orchid-emoji",
+      "name": "MINDBLOOM",
+      "glyph": "🧠🌸💡",
+      "meaning": "A bright thought blooming into creative form",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "thought",
+        "creativity",
+        "mind",
+        "flower"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🧠🌸✨",
+      "visualAsset": "orchid_4d_mindbloom",
+      "symbolicGlyph": "🧠🌸",
+      "textRepresentation": "🧠🌸💡",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "coral-pink petals and amethyst core",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🧠🌸",
+        "portableGlyph": "🧠✿",
+        "originalEmojiGlyph": "🧠🌸"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "bloom silhouette with coral-pink petals and amethyst core"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "petals open around a raised central thought jewel"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "mint neural filaments and pearl highlights; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "coral-pink petals and amethyst core",
+          "accents": "mint neural filaments and pearl highlights",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🧠🌸💡"
+      }
+    },
+    {
+      "id": "ORC-EMJ-010",
+      "kind": "orchid-emoji",
+      "name": "TIME BLOSSOM",
+      "glyph": "⏳🌺🌅",
+      "meaning": "A flower unfolding through the layered colors of time",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "time",
+        "growth",
+        "patience",
+        "blossom"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "⏳🌺✨",
+      "visualAsset": "orchid_4d_time_blossom",
+      "symbolicGlyph": "⏳🌺",
+      "textRepresentation": "⏳🌺🌅",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "amber sand and ruby petals",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "⏳🌺",
+        "portableGlyph": "⧖✿",
+        "originalEmojiGlyph": "⏳🌺"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "hourglass flower silhouette with amber sand and ruby petals"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "sand falls through a transparent hourglass into a foreground bloom"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet shadow with sunrise rim; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "amber sand and ruby petals",
+          "accents": "violet shadow with sunrise rim",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "⏳🌺🌅"
+      }
+    },
+    {
+      "id": "ORC-EMJ-011",
+      "kind": "orchid-emoji",
+      "name": "QUIET SIGNAL",
+      "glyph": "🕊️📡💠",
+      "meaning": "A calm dove carrying a clear, softly glowing signal",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "peace",
+        "message",
+        "signal",
+        "calm"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🕊️📡✨",
+      "visualAsset": "orchid_4d_quiet_signal",
+      "symbolicGlyph": "🕊️📡",
+      "textRepresentation": "🕊️📡💠",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "porcelain white with sky-blue shadows",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🕊️📡",
+        "portableGlyph": "🕊️⌁",
+        "originalEmojiGlyph": "🕊️📡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "dove silhouette with porcelain white with sky-blue shadows"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "dove crosses concentric signal planes toward the viewer"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "silver signal rings and cyan glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "porcelain white with sky-blue shadows",
+          "accents": "silver signal rings and cyan glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🕊️📡💠"
+      }
+    },
+    {
+      "id": "ORC-EMJ-012",
+      "kind": "orchid-emoji",
+      "name": "UNITY FLAME",
+      "glyph": "🫶🔥💗",
+      "meaning": "A shared flame strengthened by connection and care",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "unity",
+        "compassion",
+        "purpose",
+        "warmth"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🫶🔥✨",
+      "visualAsset": "orchid_4d_unity_flame",
+      "symbolicGlyph": "🫶🔥",
+      "textRepresentation": "🫶🔥💗",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "molten orange-gold with ruby core",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🫶🔥",
+        "portableGlyph": "♡∞🔥",
+        "originalEmojiGlyph": "🫶🔥"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "flame silhouette with molten orange-gold with ruby core"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "two cupped hands cradle a flame above a deep heart-shaped shadow"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "soft rose aura and bright contact highlights; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "molten orange-gold with ruby core",
+          "accents": "soft rose aura and bright contact highlights",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🫶🔥💗"
+      }
+    },
+    {
+      "id": "ORC-EMJ-013",
+      "kind": "orchid-emoji",
+      "name": "WAVE RIDER",
+      "glyph": "🏄🌊🌈",
+      "meaning": "A rider flowing across a vivid changing wave",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "adaptability",
+        "change",
+        "motion",
+        "wave"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🏄🌊✨",
+      "visualAsset": "orchid_4d_wave_rider",
+      "symbolicGlyph": "🏄🌊",
+      "textRepresentation": "🏄🌊🌈",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "layered turquoise and ultramarine water",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🏄🌊",
+        "portableGlyph": "≋🏄",
+        "originalEmojiGlyph": "🏄🌊"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "wave silhouette with layered turquoise and ultramarine water"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "rider stands on a curling foreground wave with distant wave bands"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "white foam, coral sun glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "layered turquoise and ultramarine water",
+          "accents": "white foam, coral sun glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🏄🌊🌈"
+      }
+    },
+    {
+      "id": "ORC-EMJ-014",
+      "kind": "orchid-emoji",
+      "name": "NOVA NEST",
+      "glyph": "💫🪺🌱",
+      "meaning": "A starburst sheltering a fresh beginning",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "safety",
+        "beginning",
+        "creation",
+        "home"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "💫🪺✨",
+      "visualAsset": "orchid_4d_nova_nest",
+      "symbolicGlyph": "💫🪺",
+      "textRepresentation": "💫🪺🌱",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "warm walnut fibers and honey-gold weave",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "💫🪺",
+        "portableGlyph": "✧🪺",
+        "originalEmojiGlyph": "💫🪺"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "nest silhouette with warm walnut fibers and honey-gold weave"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "nest rim overlaps a softly glowing egg and emerging star"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "mint sprout and violet star dust; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "warm walnut fibers and honey-gold weave",
+          "accents": "mint sprout and violet star dust",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "💫🪺🌱"
+      }
+    },
+    {
+      "id": "ORC-EMJ-015",
+      "kind": "orchid-emoji",
+      "name": "COSMIC COMPASS",
+      "glyph": "🧭🌠🪐",
+      "meaning": "A compass guiding an explorer through a starfield",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "direction",
+        "exploration",
+        "unknown",
+        "space"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🧭🌠✨",
+      "visualAsset": "orchid_4d_cosmic_compass",
+      "symbolicGlyph": "🧭🌠",
+      "textRepresentation": "🧭🌠🪐",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "brushed midnight-blue metal",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🧭🌠",
+        "portableGlyph": "✧🧭",
+        "originalEmojiGlyph": "🧭🌠"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "compass silhouette with brushed midnight-blue metal"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "compass face tilts forward beneath a receding meteor arc"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "gold needle, cyan star glints; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "brushed midnight-blue metal",
+          "accents": "gold needle, cyan star glints",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🧭🌠🪐"
+      }
+    },
+    {
+      "id": "ORC-EMJ-016",
+      "kind": "orchid-emoji",
+      "name": "EVERWEAVE",
+      "glyph": "🌀🪡🧶",
+      "meaning": "Interlaced paths forming a continuous woven cycle",
+      "origin": "ORCHID_EMOJI_SET_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "continuity",
+        "paths",
+        "weaving",
+        "cycle"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌀🪡✨",
+      "visualAsset": "orchid_4d_everweave",
+      "symbolicGlyph": "🌀🪡",
+      "textRepresentation": "🌀🪡🧶",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "iridescent indigo and jade strands",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🌀🪡",
+        "portableGlyph": "∞🪡",
+        "originalEmojiGlyph": "🌀🪡"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "weave silhouette with iridescent indigo and jade strands"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "three interlaced loops pass alternately over and under a central thread"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet occlusion shadows with cyan edge light; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "iridescent indigo and jade strands",
+          "accents": "violet occlusion shadows with cyan edge light",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌀🪡🧶"
+      }
+    },
+    {
+      "id": "ORC-EMJ-017",
+      "kind": "orchid-emoji",
+      "name": "RETURNING LINK",
+      "glyph": "🔁🔗💫",
+      "meaning": "A returning connection brightened by each new cycle",
+      "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "return",
+        "connection",
+        "cycle",
+        "continuity"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🔁🔗✨",
+      "visualAsset": "orchid_4d_returning_link",
+      "symbolicGlyph": "🔁∞",
+      "textRepresentation": "🔁🔗💫",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "polished cobalt and silver links",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "🔁∞",
+        "portableGlyph": "🔗∞",
+        "originalEmojiGlyph": "🔁∞"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "link silhouette with polished cobalt and silver links"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "front link overlaps a receding infinity loop to imply return"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "violet return trail and gold spark; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "polished cobalt and silver links",
+          "accents": "violet return trail and gold spark",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🔁🔗💫"
+      }
+    },
+    {
+      "id": "ORC-EMJ-018",
+      "kind": "orchid-emoji",
+      "name": "ORCHID CORE",
+      "glyph": "🌺💎✨",
+      "meaning": "A radiant orchid core with a faceted luminous center",
+      "origin": "ORCHID_4D_EMOJI_ENGINE_V1",
+      "status": "experimental-themed-emoji-4d; human-reviewable",
+      "aliases": [],
+      "keywords": [
+        "emoji",
+        "orchid",
+        "4d",
+        "orchid",
+        "core",
+        "origin",
+        "flower"
+      ],
+      "lineage": {
+        "parent": null,
+        "successor": null
+      },
+      "portableGlyph": "🌺💎✨",
+      "visualAsset": "orchid_4d_orchid_core",
+      "symbolicGlyph": "❀✧",
+      "textRepresentation": "🌺💎✨",
+      "representationStyle": "themed-unicode-emoji",
+      "visualDirection": {
+        "depth": "ORCHID_DEPTH_STACK_V1; eight explicit z-layers",
+        "color": "amethyst petals with rose-gold edges",
+        "lighting": "upper-left key light, contact occlusion, restrained emissive rim",
+        "transport": "Unicode UTF-8 emoji sequence"
+      },
+      "legacyRepresentations": {
+        "symbolicGlyph": "❀✧",
+        "portableGlyph": "❀✦",
+        "originalEmojiGlyph": "❀✧"
+      },
+      "depthDesign": {
+        "model": "ORCHID_DEPTH_STACK_V1",
+        "layers": [
+          {
+            "z": 0,
+            "name": "atmosphere",
+            "treatment": "soft radial backglow; low-opacity ambient halo"
+          },
+          {
+            "z": 1,
+            "name": "far-field",
+            "treatment": "receding contextual shapes and atmospheric perspective"
+          },
+          {
+            "z": 2,
+            "name": "cast-shadow",
+            "treatment": "offset contact shadow; soft occlusion beneath foreground forms"
+          },
+          {
+            "z": 3,
+            "name": "base-volume",
+            "treatment": "orchid silhouette with amethyst petals with rose-gold edges"
+          },
+          {
+            "z": 4,
+            "name": "mid-volume",
+            "treatment": "petal layers spiral inward toward a raised central jewel"
+          },
+          {
+            "z": 5,
+            "name": "surface-facets",
+            "treatment": "faceted diamond core and soft pearl glow; inset bevels and translucent edge facets"
+          },
+          {
+            "z": 6,
+            "name": "specular",
+            "treatment": "small directional highlights on upper-left-facing surfaces"
+          },
+          {
+            "z": 7,
+            "name": "emissive",
+            "treatment": "restrained rim glow and sparse floating particles"
+          }
+        ],
+        "camera": {
+          "projection": "three-quarter perspective",
+          "lightDirection": "upper-left/front",
+          "parallax": "foreground moves more than far-field",
+          "occlusion": "explicit over-under ordering"
+        },
+        "palette": {
+          "base": "amethyst petals with rose-gold edges",
+          "accents": "faceted diamond core and soft pearl glow",
+          "contrast": "deep shadow against luminous highlight"
+        },
+        "motion": {
+          "optional": "slow independent orbit/parallax; static fallback"
+        },
+        "textFallback": "🌺💎✨"
       }
     }
   ],
@@ -809,12 +4217,35 @@
     "caseFold": "Unicode-aware",
     "offlineFirst": true,
     "privateOverlayAllowed": true,
-    "unknownGlyphPolicy": "retain original UTF-8 text; never normalize away characters"
+    "unknownGlyphPolicy": "retain original UTF-8 text; never normalize away characters",
+    "textTransport": "Unicode UTF-8 emoji sequence"
   },
   "governance": {
     "canonicalMutation": "new versioned record or successor only",
     "sourceOverwrite": false,
     "privateDrafts": "local-only until explicit export",
     "untrustedPackages": "data-only; never executable"
+  },
+  "emojiRepresentationVersion": "2.1.0",
+  "depthDesignSystem": {
+    "id": "ORCHID_DEPTH_STACK_V1",
+    "description": "Invented layered emoji-style visual language; 2.5D/three-quarter illustration with eight ordered depth planes, parallax-ready but static-safe",
+    "zOrder": [
+      "atmosphere",
+      "far-field",
+      "cast-shadow",
+      "base-volume",
+      "mid-volume",
+      "surface-facets",
+      "specular",
+      "emissive"
+    ],
+    "principles": [
+      "preserve source code identity and lineage",
+      "retain every prior glyph as a legacy representation",
+      "use explicit occlusion and contact shadows",
+      "use jewel-tone palettes with controlled luminous accents",
+      "keep Unicode text fallback independent of custom artwork"
+    ]
   }
 }

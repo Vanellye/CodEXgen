@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- LOTUS DEPTH: atmosphere and contact shadow -->
+    <path android:fillColor="#352D6528" android:pathData="M48 5 A43 43 0 1 0 48 91 A43 43 0 1 0 48 5Z"/>
+    <path android:fillColor="#50000000" android:pathData="M15 82 C25 76 70 76 81 82 C69 91 28 91 15 82Z"/>
+
+    <!-- Soft cast shadow gives the crescent a lifted, dimensional edge. -->
+    <path
+        android:fillColor="#30223F86"
+        android:pathData="M65 13 C31 14 21 55 45 75 C60 87 81 70 82 51 C67 62 48 53 46 35 C44 24 53 16 65 13Z" />
+    <!-- Deep indigo crescent body. -->
+    <path
+        android:fillColor="#FF34305F"
+        android:pathData="M62 8 C29 9 16 48 39 70 C55 86 78 72 80 49 C66 61 46 51 44 34 C42 22 50 12 62 8Z" />
+    <!-- Violet inset facet. -->
+    <path
+        android:fillColor="#FF8D7BFF"
+        android:pathData="M56 14 C35 18 26 47 43 65 C53 76 68 70 75 57 C59 62 42 48 42 32 C42 24 48 17 56 14Z" />
+    <!-- Cyan inner rim highlight. -->
+    <path
+        android:fillColor="#0065E5FF"
+        android:strokeColor="#FF65E5FF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M58 13 C37 17 28 45 44 63" />
+    <!-- Interwoven orbital ribbon, with a shadow pass for depth. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#80402D9B"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14 65 C27 48 39 48 50 64 C61 80 73 79 84 61" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF65E5FF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12 61 C25 44 38 45 50 61 C62 77 74 76 86 57" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFF7D98A"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M13 72 C27 56 38 56 49 71 C61 86 74 85 85 68" />
+    <!-- Luminous sparkle accent echoes the new text glyph suffix. -->
+    <path
+        android:fillColor="#FFFFF2C2"
+        android:pathData="M76 12 L79 20 L87 23 L79 26 L76 34 L73 26 L65 23 L73 20Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M76 16 L78 22 L84 23 L78 25 L76 30 L74 25 L68 23 L74 22Z" />
+
+    <!-- LOTUS DEPTH: specular facets and emissive accents -->
+    <path android:fillColor="#FF65E5FF" android:fillAlpha="0.30" android:pathData="M23 17 C31 9 42 8 49 12 C38 12 30 17 25 27Z"/>
+    <path android:fillColor="#FF8D7BFF" android:fillAlpha="0.28" android:pathData="M67 20 L70 27 L77 30 L70 33 L67 40 L64 33 L57 30 L64 27Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.72" android:pathData="M29 20 L31 25 L36 27 L31 29 L29 34 L27 29 L22 27 L27 25Z"/>
+</vector>

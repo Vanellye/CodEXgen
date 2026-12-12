@@ -1,0 +1,56 @@
+{
+  "format": "LOTUS_GOD_WORD",
+  "schemaVersion": "1.0.0",
+  "translation": "KJV",
+  "attribution": "King James Version (KJV), public domain in the United States.",
+  "entries": [
+    {
+      "id": "PSA-119-105",
+      "reference": "Psalm 119:105",
+      "text": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "theme": "Guidance"
+    },
+    {
+      "id": "HEB-4-12",
+      "reference": "Hebrews 4:12",
+      "text": "For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart.",
+      "theme": "The power of the Word"
+    },
+    {
+      "id": "2TI-3-16",
+      "reference": "2 Timothy 3:16",
+      "text": "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:",
+      "theme": "Inspiration and instruction"
+    },
+    {
+      "id": "ISA-40-8",
+      "reference": "Isaiah 40:8",
+      "text": "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.",
+      "theme": "Endurance"
+    },
+    {
+      "id": "JAM-1-22",
+      "reference": "James 1:22",
+      "text": "But be ye doers of the word, and not hearers only, deceiving your own selves.",
+      "theme": "Living the Word"
+    },
+    {
+      "id": "ROM-15-4",
+      "reference": "Romans 15:4",
+      "text": "For whatsoever things were written aforetime were written for our learning, that we through patience and comfort of the scriptures might have hope.",
+      "theme": "Hope and learning"
+    },
+    {
+      "id": "PSA-119-160",
+      "reference": "Psalm 119:160",
+      "text": "Thy word is true from the beginning: and every one of thy righteous judgments endureth for ever.",
+      "theme": "Truth"
+    }
+  ],
+  "policy": [
+    "Preserve exact KJV quotation and reference.",
+    "Never present app-authored reflection as scripture.",
+    "Do not silently paraphrase or rewrite canonical text.",
+    "Attach translation and provenance to every verse."
+  ]
+}
