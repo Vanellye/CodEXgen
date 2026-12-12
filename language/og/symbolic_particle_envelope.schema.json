@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://olpirt.example/schemas/symbolic-particle-envelope-0.1.json",
+  "$id": "https://schemas.olpirt.invalid/symbolic-particle-envelope-0.1.json",
   "title": "Symbolic Particle Envelope v0.1",
   "type": "object",
   "additionalProperties": false,
@@ -78,5 +78,45 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format_id": {
+            "const": "OG/0"
+          }
+        },
+        "required": [
+          "format_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format_version": {
+            "const": "0.1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format_id": {
+            "const": "Ɣơ/2"
+          }
+        },
+        "required": [
+          "format_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format_version": {
+            "const": "2"
+          }
+        }
+      }
+    }
+  ]
 }
