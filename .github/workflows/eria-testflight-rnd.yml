@@ -1,0 +1,61 @@
+name: ERIA TestFlight R&D validation
+on:
+  push:
+    branches: [feature/ios-testflight-admin-eria]
+    paths:
+      - 'ios/**'
+      - 'tools/validate_testflight_invitation.py'
+      - '.github/workflows/eria-testflight-rnd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-simulator-validation:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Validate invitation evidence tool syntax
+        run: python3 -m py_compile tools/validate_testflight_invitation.py
+      - name: Run invitation validator regression tests
+        run: python3 -m unittest tools/test_testflight_invitation_validator.py -v
+      - name: Confirm unproven invitations fail closed
+        run: |
+          cat > "$RUNNER_TEMP/unverified.json" <<'JSON'
+          {
+            "state": "INVITATION_SENT",
+            "bundle_id": "com.vanellye.eria.ios",
+            "source_url": "https://appstoreconnect.apple.com/"
+          }
+          JSON
+          set +e
+          python3 tools/validate_testflight_invitation.py --record "$RUNNER_TEMP/unverified.json"
+          status=$?
+          set -e
+          test "$status" -eq 1
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml
+      - name: Build ERIA and ORCHID for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/ERIA.xcodeproj \
+            -scheme ERIA \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Build LOTUS for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/ERIA.xcodeproj \
+            -scheme LOTUS \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Record toolchain
+        if: always()
+        run: xcodebuild -version
