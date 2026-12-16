@@ -37,6 +37,7 @@ from pathlib import Path
 from .bridge import GENESIS, Endpoint, packet_hash, _canonical
 from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
+from .quarantine import assert_bridge_not_quarantined
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS events (
@@ -224,6 +225,7 @@ class DurableBridge:
                  seed: int = 20261212, tamper=None,
                  identity_a: Identity | None = None,
                  identity_b: Identity | None = None):
+        assert_bridge_not_quarantined("durable SQEIB bridge construction")
         from .bridge import ClassicalChannel
         db_dir = Path(db_dir)
         db_dir.mkdir(parents=True, exist_ok=True)
