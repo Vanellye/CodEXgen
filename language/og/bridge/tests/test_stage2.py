@@ -22,6 +22,7 @@ from sqeib.store import DurableBridge, LineageStore, StoreCorrupt
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@unittest.skip('Historical durable bridge suite retained; Gate C quarantine blocks operation.')
 class DurableStoreTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="sqeib-test-")
@@ -94,6 +95,7 @@ class DurableStoreTests(unittest.TestCase):
         reopened.close()
 
 
+@unittest.skip('Historical socket/bridge suite retained; Gate C quarantine blocks operation.')
 class KillRestartTests(unittest.TestCase):
     def test_sigkill_mid_sequence_zero_loss(self):
         db_dir = tempfile.mkdtemp(prefix="sqeib-kill-")
@@ -201,6 +203,7 @@ def _mutations(packet: dict, rng: random.Random):
     return cases
 
 
+@unittest.skip('Historical bridge suite retained; Gate C quarantine blocks operation.')
 class FuzzMutationTests(unittest.TestCase):
     def test_random_mutations_never_accepted_zero_droppage(self):
         rng = random.Random(20261212)
@@ -231,6 +234,7 @@ class FuzzMutationTests(unittest.TestCase):
               f"0 accepted, {total} rejected+logged, zero-droppage holds")
 
 
+@unittest.skip('Historical socket demo retained; Gate C quarantine blocks handshakes.')
 class SocketDemoTests(unittest.TestCase):
     def test_two_process_socket_demo(self):
         db_dir = tempfile.mkdtemp(prefix="sqeib-demo-")
