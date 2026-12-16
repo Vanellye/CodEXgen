@@ -1,8 +1,5 @@
 #!/bin/sh
-set -eu
-cd /workspace
-node scripts/preview.mjs stop || true
-if curl -sf -o /dev/null --max-time 2 http://127.0.0.1:8080/; then
-  exit 0
-fi
-npm run dev >>/tmp/app-startup.log 2>&1 &
+# SHEBANG-NETWORK-QUARANTINE-2026-12-16
+# This launcher is frozen pending owner review of its local network listener.
+echo "BLOCKED: startup.sh is quarantined by SHEBANG-NETWORK-QUARANTINE-2026-12-16" >&2
+exit 1
