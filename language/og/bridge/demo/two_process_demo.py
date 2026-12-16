@@ -22,10 +22,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from sqeib.quarantine import assert_bridge_not_quarantined
+
 HERE = Path(__file__).resolve().parent
 
 
 def main() -> int:
+    assert_bridge_not_quarantined('SQEIB two-process demo startup')
     db_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
         tempfile.mkdtemp(prefix="sqeib-demo-"))
     print(f"db-dir: {db_dir}")
