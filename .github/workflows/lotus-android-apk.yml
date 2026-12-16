@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/lotus-standalone-4d-emoji-apk
+      - feature/lotus-4d-emoji-layer
     paths:
       - 'app/**'
       - '.github/workflows/lotus-android-apk.yml'
