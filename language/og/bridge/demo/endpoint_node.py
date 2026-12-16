@@ -43,6 +43,7 @@ SEED = 20261212
 
 
 def load_or_generate(name: str, db_dir: Path) -> Identity:
+    assert_bridge_not_quarantined("SQEIB identity load-or-create adapter")
     key_path = db_dir / f"{name}.key"
     if key_path.exists():
         return Identity.load(key_path)
@@ -52,6 +53,7 @@ def load_or_generate(name: str, db_dir: Path) -> Identity:
 
 
 def make_endpoint(name: str, side: str, db_dir: Path) -> DurableEndpoint:
+    assert_bridge_not_quarantined("SQEIB endpoint construction adapter")
     source = EntangledPairSource(pair_id=PAIR_ID, seed=SEED)
     identities = {n: load_or_generate(n, db_dir)
                   for n in ("endpoint-A", "endpoint-B")}
