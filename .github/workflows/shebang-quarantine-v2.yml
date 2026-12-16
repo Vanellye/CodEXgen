@@ -1,0 +1,36 @@
+name: Shebang Quarantine v2
+
+on:
+  push:
+    branches: [audit/shebang-quarantine-review-20261215]
+  pull_request:
+    paths:
+      - 'tools/shebang_quarantine_v2.py'
+      - 'security/shebang-network-policy.v2.json'
+      - 'security/shebang-v2-tests/**'
+      - '.github/workflows/shebang-quarantine-v2.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-inventory-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile scanner
+        run: python -m py_compile tools/shebang_quarantine_v2.py
+      - name: Run scanner tests
+        run: python -m unittest discover -s security/shebang-v2-tests -p 'test_*.py' -v
+      - name: Run deny-by-default inventory
+        run: python tools/shebang_quarantine_v2.py --enforce
+      - name: Upload v2 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shebang-network-inventory-v2
+          path: artifacts/shebang-inventory-v2.json
+          if-no-files-found: warn
