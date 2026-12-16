@@ -104,8 +104,13 @@ The v2 workflow now adds a branch matrix for 11 selected refs (main plus ten gat
 
 - Draft review PR: [CodEXgen #142](https://github.com/Vanellye/CodEXgen/pull/142).
 - The v2 compile and unit-test steps passed in run `49732272697`; the inventory enforcement step failed closed on unresolved findings and uploaded evidence.
-- A duplicate review workflow initially used the wrong test directory. Its path has been corrected to `security/shebang-v2-tests/`; the subsequent run must still be checked.
+- A duplicate review workflow initially used the wrong test directory. Its path has been corrected to `security/shebang-v2-tests/`; the corrected workflow's compile and unit-test steps passed, while its inventory enforcement step failed closed on unresolved findings.
 - The v1 inventory workflow continues to pass under its older heuristic and exception model; it does not override v2 findings.
 - The separate adjacent CANIS script quarantine is in [olpirt-stride-next PR #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). Its shell-syntax and inert-stub checks passed in runs `49732651623` and `49732637863`. The PR remains draft and unmerged.
 
 **Remaining:** complete the branch matrix, manually review each reported file, inventory all remaining CodEXgen refs, and run a separate owner-present Termux/device scan. No global script block or OS-level firewall is claimed.
+
+
+### Gate C direct-core bypass found and isolated
+
+A separate review of `feature/yoro-og-contract-authority-20261212` found that the demo server/client guards did not prevent direct construction/use of the SQEIB core classes or identity-generation helpers. A dedicated audit PR, [CodEXgen #143](https://github.com/Vanellye/CodEXgen/pull/143), adds those guards, blocks the two-process launcher before child spawn, and skips historical operational tests without deleting them. CI run `49733504041` passed compilation and the direct-construction/no-side-effect tests. The PR remains draft and unmerged; until it is reviewed and merged, the base feature branch retains the identified bypass.
