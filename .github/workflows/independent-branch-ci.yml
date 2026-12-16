@@ -88,6 +88,8 @@ jobs:
           else
             echo "No tests/ directory on this branch; syntax validation only."
           fi
+      - name: Run SQEIB quarantine and historical offline tests
+        run: python -m unittest discover -s language/og/bridge/tests -v
 
   android-debug-build:
     name: Android debug APK build
