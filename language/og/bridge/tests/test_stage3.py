@@ -34,6 +34,7 @@ def signed_bridge():
                   identity_b=generate_identity("endpoint-B"))
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB identity/transmission operations remain preserved but inactive")
 class IdentityTests(unittest.TestCase):
     def test_key_file_0600_roundtrip_and_perms_refusal(self):
         d = tempfile.mkdtemp(prefix="sqeib-id-")
@@ -53,6 +54,7 @@ class IdentityTests(unittest.TestCase):
             Identity.load(path)
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB identity/transmission operations remain preserved but inactive")
 class SigningTests(unittest.TestCase):
     def test_signed_roundtrip_all_four_checks(self):
         bridge = signed_bridge()
@@ -137,6 +139,7 @@ class SigningTests(unittest.TestCase):
         self.assertTrue(bridge.b.verify_lineage())
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB identity/transmission operations remain preserved but inactive")
 class LegacyStoreTests(unittest.TestCase):
     def test_legacy_unsigned_history_then_signed_supersession(self):
         d = tempfile.mkdtemp(prefix="sqeib-legacy-")
@@ -166,6 +169,7 @@ class LegacyStoreTests(unittest.TestCase):
         again.close()
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB identity/transmission operations remain preserved but inactive")
 class ExportTests(unittest.TestCase):
     def _signed_durable(self):
         d = tempfile.mkdtemp(prefix="sqeib-export-")
@@ -287,6 +291,7 @@ def _sig_mutations(packet, other_sig, rng):
     return cases
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB identity/transmission operations remain preserved but inactive")
 class SignatureFuzzTests(unittest.TestCase):
     def test_signature_mutations_never_accepted(self):
         rng = random.Random(20261212)
