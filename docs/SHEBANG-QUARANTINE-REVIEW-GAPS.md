@@ -81,3 +81,8 @@ GitHub branch enumeration returned 191 CodEXgen branches across two pages. The c
 The Vercel-linked Vortex preview points to `Vanellye/olpirt-stride-next`, commit `96d1aec6fc21022ffcd34afee6d55d5f3bda9a93`, branch `feature/vortex-ethics-gateway-contracts-20261212`. Its tree contains `gateway-go/dig.sh` (blob `29b4b4e356035ba4cf1f8bfdd34e24143def7249`), a Termux shebang script that builds and starts the local CANIS gateway and sends HTTP requests to `127.0.0.1:8080`. It was not executed. It is outside the CodEXgen scanner's tracked-file scope and should be inventoried separately before any execution approval.
 
 The same commit's `gateway-go/compose.yaml` publishes host port 8080 on loopback only; the Go server listens on `:8080` inside the container. The deployment guide describes a possible reverse-proxy setup, but no live host or active reverse-proxy route was verified. The related Vercel deployment is a READY preview with target `null`, and the Vercel project reported `live: false` with zero project routing rules. This is an adjacent CANIS gateway, not confirmed Gate C. No repository code or deployment was modified or stopped.
+
+
+### Adjacent gateway smoke-test quarantine PR
+
+The previously identified `olpirt-stride-next/gateway-go/dig.sh` is now replaced with a fail-closed stub on a separate audit branch, with original source preserved in Git history. Draft PR: [olpirt-stride-next #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). The CI workflow checks shell syntax without executing the script and rejects launch/network commands. At the last check, CI was still running and the PR was unmerged. This is a separate CANIS gateway control, not Gate C.
