@@ -25,9 +25,9 @@ PY
   [ "$?" -eq 0 ] || FAIL=$((FAIL + 1))
  else say "SKIP: manifest JSON validation (python3 unavailable)"; SKIP=$((SKIP + 1)); [ "$STRICT" != 1 ] || FAIL=$((FAIL + 1)); fi
 fi
-if [ -f "$ROOT/pantheon/run-contract-tests.sh" ]; then run_if_available "Pantheon C contract suite" bash pantheon/run-contract-tests.sh; else say "SKIP: Pantheon C contract suite"; SKIP=$((SKIP + 1)); fi
-if [ -f "$ROOT/codecs/javascript/pantheon-byte-codec.test.mjs" ]; then run_if_available "JavaScript codec and parser suites" node --test language/javascript/yoro-open-parser.test.mjs tests/yoro-positive-possibility.test.mjs codecs/javascript/pantheon-byte-codec.test.mjs migration/pantheon-rotation.test.mjs; else say "SKIP: JavaScript codec suite"; SKIP=$((SKIP + 1)); fi
-if [ -d "$ROOT/codecs/python" ]; then run_if_available "Python codec suites" python3 -m unittest discover -s codecs/python -p 'test_*.py' -v; else say "SKIP: Python codec suite"; SKIP=$((SKIP + 1)); fi
+if [ -f "$ROOT/pantheon/run-contract-tests.sh" ]; then run_if_available "Pantheon C contract suite" bash bash pantheon/run-contract-tests.sh; else say "SKIP: Pantheon C contract suite"; SKIP=$((SKIP + 1)); fi
+if [ -f "$ROOT/codecs/javascript/pantheon-byte-codec.test.mjs" ]; then run_if_available "JavaScript codec and parser suites" node node --test language/javascript/yoro-open-parser.test.mjs tests/yoro-positive-possibility.test.mjs codecs/javascript/pantheon-byte-codec.test.mjs migration/pantheon-rotation.test.mjs; else say "SKIP: JavaScript codec suite"; SKIP=$((SKIP + 1)); fi
+if [ -d "$ROOT/codecs/python" ]; then run_if_available "Python codec suites" python3 python3 -m unittest discover -s codecs/python -p 'test_*.py' -v; else say "SKIP: Python codec suite"; SKIP=$((SKIP + 1)); fi
 if [ -f "$ROOT/codecs/kotlin/PantheonCodecConformance.kt" ]; then
  if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
   say "RUN: Kotlin shared conformance suite"
