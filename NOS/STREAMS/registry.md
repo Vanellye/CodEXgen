@@ -16,7 +16,7 @@ Status: inventory schema and initial coverage plan; not a live feed list.
 | quantum-research-stream | published/authorized quantum experiments | measurement records, device metadata, model outputs | upstream | planned | separate observation from simulation and hypothesis |
 | unknown-origin-stream | authorized unclassified inputs | opaque records and metadata | ingress | planned | HOLD, provenance request, restricted quarantine |
 
-## Discovery checklist
+## Research frontier\n\nSee [Frontier Observation Streams](FRONTIER-OBSERVATIONS.md) for public scientific stream families, current evidence boundaries, and repository stream references discovered during branch research.\n\n## Discovery checklist
 
 Search only sources the operator owns or is authorized to inspect. Inventory:
 - declared application event buses and job queues;
