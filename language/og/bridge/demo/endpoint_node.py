@@ -36,6 +36,7 @@ from sqeib.bridge import _canonical
 from sqeib.identity import Identity, Keyring, generate_identity
 from sqeib.quantum import EntangledPairSource
 from sqeib.store import DurableEndpoint, LineageStore
+from sqeib.quarantine import assert_bridge_not_quarantined
 
 PAIR_ID = "sqeib-pair-0001"
 SEED = 20261212
@@ -74,6 +75,7 @@ def read_line(buf) -> dict | None:
 
 
 def run_server(db_dir: Path) -> int:
+    assert_bridge_not_quarantined("SQEIB TCP server handshake")
     b = make_endpoint("endpoint-B", "B", db_dir)
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -112,6 +114,7 @@ def run_server(db_dir: Path) -> int:
 
 
 def run_client(db_dir: Path, port: int) -> int:
+    assert_bridge_not_quarantined("SQEIB TCP client handshake")
     a = make_endpoint("endpoint-A", "A", db_dir)
     sock = socket.create_connection(("127.0.0.1", port))
     buf = sock.makefile("rb")
@@ -171,6 +174,7 @@ def run_client(db_dir: Path, port: int) -> int:
 
 
 def main() -> int:
+    assert_bridge_not_quarantined("SQEIB endpoint startup")
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["server", "client"])
     ap.add_argument("--db-dir", required=True)
