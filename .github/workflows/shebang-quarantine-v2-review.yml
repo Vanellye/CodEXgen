@@ -20,7 +20,7 @@ jobs:
       - name: Compile scanner (does not execute inspected scripts)
         run: python -m py_compile tools/shebang_quarantine_v2.py
       - name: Run scanner unit tests
-        run: python -m unittest discover -s tests/security -p 'test_shebang_quarantine_v2.py' -v
+        run: python -m unittest discover -s security/shebang-v2-tests -p 'test_*.py' -v
       - name: Run inventory and enforce deny-by-default policy
         run: python tools/shebang_quarantine_v2.py --enforce
       - name: Upload v2 evidence
