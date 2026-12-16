@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olpirt.example/schemas/nos-stream-envelope-0.1.json",
+  "title": "NOS Stream Envelope 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "stream_id",
+    "record_id",
+    "modality",
+    "stream_class",
+    "source",
+    "direction",
+    "observed_at",
+    "sequence",
+    "quality",
+    "authorization",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": { "const": "nos-stream/0.1" },
+    "stream_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "record_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "modality": {
+      "enum": ["code", "network", "application", "device", "audio", "scientific", "quantum-research", "simulation", "unknown"]
+    },
+    "stream_class": {
+      "enum": ["QUIET", "PRE_QUIET", "POST_QUIET", "LOUD", "CONTINUOUS", "INTERMITTENT", "UNKNOWN"]
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_id", "acquisition_method"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "acquisition_method": { "type": "string", "minLength": 1 },
+        "signer_id": { "type": ["string", "null"] },
+        "signature_status": { "enum": ["verified", "unverified", "absent", "invalid", "not-applicable"] }
+      },
+      "additionalProperties": false
+    },
+    "direction": { "enum": ["upstream", "downstream", "local", "derived"] },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "monotonic_time": {
+      "type": ["object", "null"],
+      "required": ["value", "clock_domain"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "clock_domain": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "sequence": {
+      "type": "object",
+      "required": ["index"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "gap_detected": { "type": "boolean", "default": false },
+        "replay_suspected": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "units": { "type": ["string", "null"] },
+    "sampling": {
+      "type": ["object", "null"],
+      "properties": {
+        "rate_hz": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "resolution": { "type": ["string", "null"] },
+        "calibration_id": { "type": ["string", "null"] },
+        "uncertainty": { "type": ["string", "number", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "enum": ["VALID", "STALE", "MISSING", "OUT_OF_RANGE", "UNCALIBRATED", "SENSOR_FAULT", "UNKNOWN"]
+    },
+    "quiet_loud_window": {
+      "type": ["object", "null"],
+      "properties": {
+        "window_start": { "type": "string", "format": "date-time" },
+        "window_end": { "type": "string", "format": "date-time" },
+        "threshold_definition": { "type": "string", "minLength": 1 },
+        "modality_specific": { "const": true }
+      },
+      "required": ["window_start", "window_end", "threshold_definition", "modality_specific"],
+      "additionalProperties": false
+    },
+    "payload_digest": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]+:[A-Fa-f0-9]+$" },
+    "authorization": {
+      "type": "object",
+      "required": ["purpose", "scope", "authorized"],
+      "properties": {
+        "purpose": { "type": "string", "minLength": 1 },
+        "scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "authorized": { "type": "boolean" },
+        "consent_reference": { "type": ["string", "null"] },
+        "retention_policy": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["operation", "version"],
+        "properties": {
+          "operation": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "input_digest": { "type": ["string", "null"] },
+          "output_digest": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "payload": {}
+  }
+}
