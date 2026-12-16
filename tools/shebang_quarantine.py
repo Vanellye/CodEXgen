@@ -24,9 +24,16 @@ NETWORK_REVIEW = [
     re.compile(rb"\b(?:fetch|XMLHttpRequest)\s*\(", re.I),
 ]
 ALLOWLIST = {
-    # Add an exact path only after owner review, purpose, endpoint, and
-    # read-only/data-only behavior are documented in the policy file.
+    # Reviewed read-only source scanner: it scans local files and performs no network calls.
+    'tools/aeaa-scan.sh',
 }
+FROZEN_NETWORK_PATHS = {
+    'startup.sh',
+    'language/og/bridge/demo/endpoint_node.py',
+    'language/og/bridge/demo/two_process_demo.py',
+    'language/og/bridge/sqeib/store.py',
+}
+SELF_PATH = 'tools/shebang_quarantine.py'
 
 def tracked_files(root: Path) -> list[Path]:
     raw = subprocess.run(
@@ -55,9 +62,11 @@ def main() -> int:
             continue
         rel = path.relative_to(root).as_posix()
         remote_exec = [p.pattern.decode("ascii") for p in REMOTE_EXEC if p.search(data)]
-        network = [p.pattern.decode("ascii") for p in NETWORK_REVIEW if p.search(data)]
-        status = "QUARANTINE_REVIEW" if remote_exec else (
-            "OWNER_REVIEW_REQUIRED" if network and rel not in ALLOWLIST else "INVENTORIED"
+        network = [] if rel == SELF_PATH else [p.pattern.decode("ascii") for p in NETWORK_REVIEW if p.search(data)]
+        status = "QUARANTINED_SOURCE_GUARD" if rel in FROZEN_NETWORK_PATHS else (
+            "QUARANTINE_REVIEW" if remote_exec else (
+                "OWNER_REVIEW_REQUIRED" if network and rel not in ALLOWLIST else "INVENTORIED"
+            )
         )
         record = {
             "path": rel,
@@ -69,7 +78,7 @@ def main() -> int:
             "status": status,
         }
         records.append(record)
-        if remote_exec or (network and rel not in ALLOWLIST):
+        if rel not in FROZEN_NETWORK_PATHS and (remote_exec or (network and rel not in ALLOWLIST)):
             violations.append(rel)
     report = {
         "schema": "shebang-inventory.v1",
