@@ -65,6 +65,7 @@ class LineageStore:
     """Append-only event log for one endpoint."""
 
     def __init__(self, path: str | Path, endpoint: str):
+        assert_bridge_not_quarantined('SQEIB lineage store construction')
         self.path = str(path)
         self.endpoint = endpoint
         self._db = sqlite3.connect(self.path)
