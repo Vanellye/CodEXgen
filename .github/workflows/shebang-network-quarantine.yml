@@ -1,0 +1,28 @@
+name: Shebang Network Quarantine
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shebang-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile offline shebang inventory tool
+        run: python -m py_compile tools/shebang_quarantine.py
+      - name: Inventory tracked shebang files and deny unapproved network execution
+        run: python tools/shebang_quarantine.py --enforce
+      - name: Upload shebang inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shebang-network-inventory
+          path: artifacts/shebang-inventory.json
+          if-no-files-found: warn
