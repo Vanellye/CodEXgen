@@ -56,3 +56,21 @@ A passing scanner run is not equivalent to `VERIFIED_BLOCKED`. That status requi
 7. Do not claim system-wide network blocking until an OS-level control is separately installed and verified.
 
 **Current decision:** keep network execution denied by default. Preserve the current scanner, policy, CI run, and artifacts. No script has been executed by this review.
+
+
+## v2 implementation and CI evidence — 2026-12-16
+
+An isolated v2 implementation is now present on `audit/shebang-quarantine-review-20261215`; v1 files and the v1 CI artifact remain unchanged.
+
+- Added `tools/shebang_quarantine_v2.py`, `security/shebang-network-policy.v2.json`, deterministic tests under `security/shebang-v2-tests/`, and `.github/workflows/shebang-quarantine-v2.yml`.
+- The v2 scanner reads Git-tracked paths only, does not execute inspected scripts, hashes file bytes and policy bytes, records branch/commit/time metadata, fails closed on malformed/unknown policy fields, and does not treat a source guard as proof of blocked execution.
+- Network indicators require an exact path+SHA-256 approval with purpose, endpoint list, data classification, read-only scope, reviewer, expiry and policy ID. Remote-code execution indicators remain quarantined and cannot be approved through this exception.
+- Unit tests and Python compilation passed in GitHub Actions run `49732161403`.
+- The enforcement inventory step **failed closed** because the scan reported unresolved findings. The workflow uploaded artifact `shebang-network-inventory-v2`, artifact ID `16969151077`, size 2,110 bytes, SHA-256 `86dd18e37730eac4921fb08d04e19f6160960268f71e69136996fda3b865e84a`. The exact finding list is preserved in that artifact; no finding is being silently allowlisted.
+- This is a review hold, not a passing security gate. The artifact has not been represented as proof of harmlessness or OS-level network blocking.
+
+## Branch-scope qualification
+
+GitHub branch enumeration returned 191 CodEXgen branches across two pages. The code-search queries performed for Gate C, SQEIB, handshake and automation-core were against the repository's default-branch index; they are leads, not a full content scan of all 191 refs. The default-branch tree contains SQEIB bridge/store/demo files, the Gate C quarantine record, and the shebang v1 scanner. The branch `feature/yoro-og-contract-authority-20261212` is a previously identified handshake-related quarantine ref.
+
+**Remaining:** a complete per-ref content inventory of all 191 branches, plus a separate Termux/device filesystem and process inventory. No claim of global script quarantine or handset network blocking is made.
