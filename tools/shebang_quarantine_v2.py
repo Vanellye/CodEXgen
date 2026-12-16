@@ -4,11 +4,12 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
 
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 POLICY_KEYS = {"schema", "policy_id", "default_decision", "approvals"}
 APPROVAL_KEYS = {"path", "sha256", "purpose", "endpoints", "data_classification", "scope", "reviewer", "expires_at", "policy_id"}
 REMOTE_EXEC = [
@@ -16,6 +17,7 @@ REMOTE_EXEC = [
     re.compile(rb"\bwget\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash)\b", re.I),
     re.compile(rb"(?:source|\.)\s+<\(\s*(?:curl|wget)\b", re.I),
     re.compile(rb"\b(?:eval|exec)\s*\$\(", re.I),
+    re.compile(rb"\b(?:sh|bash)\s+-c\s+['\"]?\s*\$\(\s*(?:curl|wget)\b", re.I),
 ]
 NETWORK = [
     re.compile(rb"\b(?:curl|wget|nc|ncat|socat|ssh|scp|rsync)\b", re.I),
@@ -130,10 +132,10 @@ def build_report(root, policy, policy_digest, now):
         records.append(record)
         if record["decision"] in {"QUARANTINED", "OWNER_REVIEW_REQUIRED", "SYMLINK_REVIEW_REQUIRED"}:
             violations.append(rel)
+    branch = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME") or git_value(root, "branch", "--show-current") or "DETACHED"
     return {"schema": "shebang-inventory.v2", "scanner_version": VERSION,
             "mode": "OFFLINE_READ_ONLY_NO_EXECUTION", "repository": root.name,
-            "branch": git_value(root, "branch", "--show-current"),
-            "commit": git_value(root, "rev-parse", "HEAD"),
+            "branch": branch, "commit": git_value(root, "rev-parse", "HEAD"),
             "scan_timestamp_utc": now.isoformat().replace("+00:00", "Z"),
             "policy_id": policy["policy_id"], "policy_sha256": policy_digest,
             "tracked_shebang_count": len(records), "violation_count": len(violations),
