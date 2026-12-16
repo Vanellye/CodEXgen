@@ -86,3 +86,26 @@ The same commit's `gateway-go/compose.yaml` publishes host port 8080 on loopback
 ### Adjacent gateway smoke-test quarantine PR
 
 The previously identified `olpirt-stride-next/gateway-go/dig.sh` is now replaced with a fail-closed stub on a separate audit branch, with original source preserved in Git history. Draft PR: [olpirt-stride-next #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). The CI workflow checks shell syntax without executing the script and rejects launch/network commands. At the last check, CI was still running and the PR was unmerged. This is a separate CANIS gateway control, not Gate C.
+
+
+## Targeted CodEXgen branch-tree inventory — 2026-12-16
+
+Recursive tree-path scans completed without truncation on 24 targeted refs selected from the 191-branch enumeration. These are path inventories, not content-level safety reviews.
+
+- `feature/yoro-og-contract-authority-20261212` contains the Gate C quarantine record, SQEIB bridge/store/quantum modules, and endpoint/two-process handshake demo scripts. It remains a key source-level quarantine ref.
+- `feature/nos-symbiotic-bridge-foundation` contains `pantheon/src/control_gate.cpp` and Pantheon gateway files. This is a separate Pantheon control gate; it is not assumed to be Gate C.
+- `feature/eria-multicurrency-pons-transfer-gate`, `integration/eria-pantheon-python-bridge`, and `security/eria-rekor-provenance` contain Termux audit/inventory scripts and `tools/eria_conversation_server.py`.
+- `feature/gho-cross-integration-gate-20261215` contains `startup.sh` and `tools/termux/verify-gho-integration.sh`.
+- Several Yoro/OG and security branches share the same tracked Python and shell utility set, including `tools/aeaa-scan.sh`, `pantheon/run-contract-tests.sh`, and Python utilities. They are not covered by the 20-file v1 main-branch CI result.
+
+The v2 workflow now adds a branch matrix for 11 selected refs (main plus ten gate/bridge/security-related branches) and a manual `workflow_dispatch` input for any branch ref. Each target ref is checked out separately; the scanner code and policy are loaded from the review branch. The inventory remains offline and does not execute inspected scripts. This does not yet cover all 191 refs.
+
+## CI follow-up and current PR state
+
+- Draft review PR: [CodEXgen #142](https://github.com/Vanellye/CodEXgen/pull/142).
+- The v2 compile and unit-test steps passed in run `49732272697`; the inventory enforcement step failed closed on unresolved findings and uploaded evidence.
+- A duplicate review workflow initially used the wrong test directory. Its path has been corrected to `security/shebang-v2-tests/`; the subsequent run must still be checked.
+- The v1 inventory workflow continues to pass under its older heuristic and exception model; it does not override v2 findings.
+- The separate adjacent CANIS script quarantine is in [olpirt-stride-next PR #15](https://github.com/Vanellye/olpirt-stride-next/pull/15). Its shell-syntax and inert-stub checks passed in runs `49732651623` and `49732637863`. The PR remains draft and unmerged.
+
+**Remaining:** complete the branch matrix, manually review each reported file, inventory all remaining CodEXgen refs, and run a separate owner-present Termux/device scan. No global script block or OS-level firewall is claimed.
