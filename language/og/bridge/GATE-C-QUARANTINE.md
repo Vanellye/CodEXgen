@@ -57,3 +57,6 @@ A dedicated audit branch, `audit/gate-c-sqeib-core-guards-20261216`, adds guards
 - Draft review PR: [CodEXgen #143](https://github.com/Vanellye/CodEXgen/pull/143).
 - CI run `49733504041`: source compilation and direct-construction/no-side-effect quarantine tests passed.
 - The PR is not merged. The base branch `feature/yoro-og-contract-authority-20261212` remains unmodified until review and merge. This is not a global shutdown of clones, forks, or running processes.
+
+
+Latest CI verification for the direct-core quarantine branch: run `49733610510` completed successfully. PR #143 remains draft and unmerged; the fix is not yet present on the base feature branch.
