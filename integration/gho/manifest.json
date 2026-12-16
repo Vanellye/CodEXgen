@@ -1,0 +1,49 @@
+{
+  "contract": "gho-cross-integration/0.1",
+  "language_standard": {
+    "name": "Ɣơ Everchange",
+    "version": "0.1-draft",
+    "status": "draft-not-frozen"
+  },
+  "consumer": {
+    "name": "CodEXgen",
+    "runtime": ["JavaScript", "Python", "Kotlin", "C99", "Android"],
+    "adapter_revision": "feature/gho-cross-integration-gate-20261215",
+    "deployment_status": "CONTRACT_ADDED"
+  },
+  "profiles": [
+    "og-base5-syllables/0.1",
+    "og-nibble-pairs/0.2",
+    "yoro-star-exchange/1",
+    "pantheon-positive-possibility/1",
+    "yoro-star-v2"
+  ],
+  "invariants": {
+    "source_bytes_immutable": true,
+    "profile_guessing": false,
+    "decoded_content_executable_by_default": false,
+    "unknown_profile_fails_closed": true,
+    "external_actions_default": "read-only"
+  },
+  "ethical_interlock": {
+    "lifecycle": ["NOTICE", "CONSENT", "SCOPE", "VERIFY", "AUTHORIZE", "ACT", "AUDIT"],
+    "verified_in_this_revision": false,
+    "reason": "Contract declared; each runtime gate still requires independent implementation and tests."
+  },
+  "conformance": {
+    "fixture_corpus": "test-vectors/pantheon-byte-vectors.tsv",
+    "results": "not-run-in-this-revision",
+    "missing_evidence": [
+      "Cross-runtime contract tests for the new ethical lifecycle",
+      "Termux execution report from the owner's device",
+      "Independent review of Android and native adapter enforcement"
+    ]
+  },
+  "capabilities": {
+    "codec_operations": "declared-by-existing-adapters",
+    "external_network_writes": false,
+    "filesystem_mutation": false,
+    "credential_management": false,
+    "deployment": false
+  }
+}
