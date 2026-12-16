@@ -98,3 +98,34 @@ jobs:
           name: shebang-inventory-v2-${{ matrix.name }}
           path: target/artifacts/shebang-inventory-v2.json
           if-no-files-found: warn
+
+
+  manual-ref-inventory:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: scanner
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_ref }}
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory manually selected branch without executing scripts
+        run: |
+          python scanner/tools/shebang_quarantine_v2.py \
+            --root target \
+            --policy ../scanner/security/shebang-network-policy.v2.json \
+            --output artifacts/shebang-inventory-v2.json \
+            --enforce
+      - name: Upload manually selected branch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shebang-inventory-v2-manual
+          path: target/artifacts/shebang-inventory-v2.json
+          if-no-files-found: warn
