@@ -45,6 +45,8 @@ import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .quarantine import assert_bridge_not_quarantined
+
 ALG = "hmac-sha256"
 _KEY_BYTES = 32
 _DOMAIN = "sqeib-sig-v1:"
@@ -105,15 +107,18 @@ class Identity:
                 "fingerprint": self.fingerprint}
 
     def sign(self, packet: dict) -> dict:
+        assert_bridge_not_quarantined("SQEIB packet signing")
         return {"alg": ALG, "key_id": self.key_id,
                 "mac": mac_for(self.secret, packet)}
 
     def rotate(self) -> "Identity":
         """Fresh secret, same name. Old key_id stays verify-only in
         peers' keyrings until revoked; this object is unchanged."""
+        assert_bridge_not_quarantined("SQEIB identity rotation")
         return Identity(self.name, secrets.token_bytes(_KEY_BYTES))
 
     def save(self, path: str | Path) -> None:
+        assert_bridge_not_quarantined("SQEIB identity file creation")
         path = Path(path)
         data = {"format": "sqeib-identity/1", "name": self.name,
                 "alg": ALG, "key_id": self.key_id,
@@ -145,6 +150,7 @@ class Identity:
 
 
 def generate_identity(name: str) -> Identity:
+    assert_bridge_not_quarantined("SQEIB identity generation")
     return Identity(name, secrets.token_bytes(_KEY_BYTES))
 
 
@@ -204,6 +210,7 @@ class Keyring:
 
     # -- keyring file (for the standalone bundle verifier) --------
     def save(self, path: str | Path) -> None:
+        assert_bridge_not_quarantined("SQEIB keyring file creation")
         data = {"format": "sqeib-keyring/1",
                 "keys": {f"{name}/{key_id}": secret.hex()
                          for (name, key_id), secret
