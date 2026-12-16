@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.olpirt.invalid/symbolic-particle-envelope-0.1.json",
+  "title": "Symbolic Particle Envelope v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "track",
+    "unit_id",
+    "format_id",
+    "format_version",
+    "payload_kind",
+    "byte_length",
+    "encoded_payload",
+    "integrity_digest",
+    "provenance"
+  ],
+  "properties": {
+    "track": {
+      "const": "symbolic-data"
+    },
+    "unit_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "format_id": {
+      "enum": [
+        "OG/0",
+        "Ɣơ/2"
+      ]
+    },
+    "format_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "payload_kind": {
+      "enum": [
+        "bytes",
+        "utf-8"
+      ]
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "encoded_payload": {
+      "type": "string",
+      "maxLength": 8000000
+    },
+    "integrity_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "created_at",
+        "adapter"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format_id": {
+            "const": "OG/0"
+          }
+        },
+        "required": [
+          "format_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format_version": {
+            "const": "0.1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format_id": {
+            "const": "Ɣơ/2"
+          }
+        },
+        "required": [
+          "format_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format_version": {
+            "const": "2"
+          }
+        }
+      }
+    }
+  ]
+}
