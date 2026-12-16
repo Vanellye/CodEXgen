@@ -1,0 +1,6 @@
+{
+  "schema": "shebang-network-policy.v2",
+  "policy_id": "SHEBANG-NETWORK-QUARANTINE-V2-2026-12-16",
+  "default_decision": "DENY",
+  "approvals": []
+}
