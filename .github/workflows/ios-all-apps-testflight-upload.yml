@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: false
+      preflight_only:
+        description: "Check protected credentials and App Store Connect app records without building or uploading"
+        required: true
+        type: boolean
+        default: true
       include_lotus:
         description: "Include standalone LOTUS app"
         required: true
@@ -24,15 +29,15 @@ concurrency:
 
 jobs:
   release:
-    if: inputs.confirm_upload == true
+    if: inputs.confirm_upload == true || inputs.preflight_only == true
     runs-on: macos-15
     environment: testflight-release
     timeout-minutes: 90
     steps:
-      - name: Check out release branch
+      - name: Check out selected release branch
         uses: actions/checkout@v4
         with:
-          ref: feature/ios-all-apps-upload-workflow
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
       - name: Validate protected credentials
         env:
@@ -77,7 +82,60 @@ jobs:
           with open(os.path.join(root,'AuthKey.p8'),'w') as f: f.write(key)
           os.chmod(os.path.join(root,'asc.json'),0o600); os.chmod(os.path.join(root,'AuthKey.p8'),0o600)
           PY
+      - name: Verify ERIA and LOTUS App Store Connect records (read-only)
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
+          INCLUDE_LOTUS: ${{ inputs.include_lotus }}
+        run: |
+          set -euo pipefail
+          ruby <<'RUBY'
+          require "jwt"
+          require "openssl"
+          require "net/http"
+          require "uri"
+          require "json"
+
+          key = OpenSSL::PKey.read(ENV.fetch("PRIVATE_KEY"))
+          now = Time.now.to_i
+          token = JWT.encode(
+            { iss: ENV.fetch("ISSUER_ID"), iat: now, exp: now + 300, aud: "appstoreconnect-v1" },
+            key,
+            "ES256",
+            { kid: ENV.fetch("KEY_ID"), typ: "JWT" }
+          )
+
+          bundle_ids = ["com.vanellye.eria.ios"]
+          bundle_ids << "com.vanellye.lotus.ios" if ENV.fetch("INCLUDE_LOTUS") == "true"
+
+          bundle_ids.each do |bundle_id|
+            uri = URI("https://api.appstoreconnect.apple.com/v1/apps")
+            uri.query = URI.encode_www_form("filter[bundleId]" => bundle_id, "limit" => "10")
+            request = Net::HTTP::Get.new(uri)
+            request["Authorization"] = "Bearer #{token}"
+            request["Accept"] = "application/json"
+            response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, open_timeout: 15, read_timeout: 30) do |http|
+              http.request(request)
+            end
+
+            unless response.is_a?(Net::HTTPSuccess)
+              warn "::error::App Store Connect lookup failed for #{bundle_id} (HTTP #{response.code}). Check API-key access and App Store Connect permissions."
+              exit 1
+            end
+
+            records = JSON.parse(response.body).fetch("data", [])
+            if records.empty?
+              warn "::error::No App Store Connect app record is visible for bundle ID #{bundle_id}. Create/verify the app record and bundle ID in the owning Apple team before upload."
+              exit 1
+            end
+
+            puts "App Store Connect record found: #{bundle_id} (#{records.first.fetch("id")})"
+          end
+          puts "Read-only App Store Connect preflight passed."
+          RUBY
       - name: Archive ERIA with embedded ORCHID keyboard
+        if: inputs.confirm_upload == true
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
@@ -91,6 +149,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/PlugIns/OrchidKeyboard.appex/Info.plist" | grep -Fx 'com.vanellye.eria.ios.orchid-keyboard'
           codesign --verify --deep --strict "$APP"
       - name: Export ERIA IPA
+        if: inputs.confirm_upload == true
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
         run: |
@@ -103,7 +162,7 @@ jobs:
           test -s "$RUNNER_TEMP/export/ERIA/ERIA.ipa"
           shasum -a 256 "$RUNNER_TEMP/export/ERIA/ERIA.ipa" > "$RUNNER_TEMP/export/ERIA/ERIA.ipa.sha256"
       - name: Archive LOTUS
-        if: inputs.include_lotus == true
+        if: inputs.confirm_upload == true && inputs.include_lotus == true
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
@@ -116,7 +175,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" | grep -Fx 'com.vanellye.lotus.ios'
           codesign --verify --deep --strict "$APP"
       - name: Export LOTUS IPA
-        if: inputs.include_lotus == true
+        if: inputs.confirm_upload == true && inputs.include_lotus == true
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
         run: |
@@ -129,6 +188,7 @@ jobs:
           test -s "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa"
           shasum -a 256 "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa" > "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa.sha256"
       - name: Preserve signed IPA artifacts
+        if: inputs.confirm_upload == true
         uses: actions/upload-artifact@v4
         with:
           name: iOS-TestFlight-IPAs-${{ github.run_number }}
@@ -140,9 +200,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload ERIA to TestFlight
+        if: inputs.confirm_upload == true
         run: fastlane pilot upload --api_key_path "$RUNNER_TEMP/asc.json" --ipa "$RUNNER_TEMP/export/ERIA/ERIA.ipa" --skip_waiting_for_build_processing
       - name: Upload LOTUS to TestFlight
-        if: inputs.include_lotus == true
+        if: inputs.confirm_upload == true && inputs.include_lotus == true
         run: fastlane pilot upload --api_key_path "$RUNNER_TEMP/asc.json" --ipa "$RUNNER_TEMP/export/LOTUS/LOTUS.ipa" --skip_waiting_for_build_processing
       - name: Clean temporary credentials
         if: always()
