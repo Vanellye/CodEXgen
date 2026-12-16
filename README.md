@@ -60,6 +60,10 @@ A commit is not proof of a successful build. Check the GitHub Actions result for
 
 Start with the [documentation index](docs/README.md) for technical notes and project literature. The [Geometry & Design library](geometry/README.md) separately organizes geometric intellect, shapes, and constructive designs.
 
+## NOS — Network of Symbiotic Systems
+
+The NOS foundation defines a shared trust, reset, quarantine, restoration, and adapter contract for upstream and downstream bridges. It starts as a specification and inventory; each bridge must be assessed and implemented before it can be called compliant. See [NOS Foundation](NOS/README.md), [Bridge Registry](NOS/BRIDGES/registry.yaml), and [Integration Plan](NOS/INTEGRATION-PLAN.md).
+
 ## Important boundaries
 
 - Git publishing and other remote actions must remain user-authorized.
