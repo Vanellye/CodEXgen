@@ -6,64 +6,52 @@ import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-/**
- * Converts a transmitted raw PCM16 payload into a standard RIFF/WAVE file.
- *
- * Input contract: signed 16-bit little-endian PCM, mono or stereo.
- * The endpoint only creates a local file when writeWavFile is explicitly called.
- */
+/** Integrity-checked PCM16 to RIFF/WAVE. File creation is explicit and rollback-safe. */
 class WavAudioTransmissionEndpoint(
     private val sampleRateHz: Int = 44_100,
     private val channels: Int = 1
 ) : InternalTransmissionEndpoint {
-
-    init {
-        require(sampleRateHz in 8_000..192_000) { "Unsupported sample rate" }
-        require(channels == 1 || channels == 2) { "Only mono or stereo PCM is supported" }
-    }
+    init { validateFormat(sampleRateHz, channels) }
 
     override fun receive(frame: TransmissionFrame): ByteArray {
         require(frame.hasValidIntegrity()) { "Audio transmission integrity check failed" }
         return encodePcm16(frame.payload(), sampleRateHz, channels)
     }
 
-    /** Writes a received PCM transmission as a .wav file and returns the created file. */
     fun writeWavFile(frame: TransmissionFrame, destination: File): File {
-        val wavBytes = receive(frame)
-        destination.parentFile?.mkdirs()
-        FileOutputStream(destination).use { it.write(wavBytes) }
+        val bytes=receive(frame)
+        val parent=destination.absoluteFile.parentFile?:error("Destination needs a parent")
+        require(parent.exists()||parent.mkdirs())
+        val temp=File.createTempFile(".sigilwave-",".part",parent)
+        val backup=if(destination.exists())File.createTempFile(".sigilwave-backup-",".bak",parent) else null
+        try {
+            FileOutputStream(temp).use { it.write(bytes);it.flush();it.fd.sync() }
+            if(backup!=null){require(backup.delete());require(destination.renameTo(backup)){"Could not stage previous WAV"}}
+            if(!temp.renameTo(destination)){
+                if(backup!=null)backup.renameTo(destination)
+                error("Could not publish complete WAV")
+            }
+            backup?.delete()
+        } finally { if(temp.exists())temp.delete();if(backup?.exists()==true)backup.delete() }
         return destination
     }
 
     companion object {
-        private const val HEADER_BYTES = 44
-
-        fun encodePcm16(pcm: ByteArray, sampleRateHz: Int, channels: Int): ByteArray {
-            require(sampleRateHz in 8_000..192_000) { "Unsupported sample rate" }
-            require(channels == 1 || channels == 2) { "Only mono or stereo PCM is supported" }
-            require(pcm.size % (2 * channels) == 0) {
-                "PCM payload must contain complete 16-bit sample frames"
-            }
-            val byteRate = sampleRateHz * channels * 2
-            val blockAlign = channels * 2
-            val out = ByteArrayOutputStream(HEADER_BYTES + pcm.size)
-            val header = ByteBuffer.allocate(HEADER_BYTES).order(ByteOrder.LITTLE_ENDIAN)
-            header.put("RIFF".toByteArray(Charsets.US_ASCII))
-            header.putInt(36 + pcm.size)
-            header.put("WAVE".toByteArray(Charsets.US_ASCII))
-            header.put("fmt ".toByteArray(Charsets.US_ASCII))
-            header.putInt(16)
-            header.putShort(1.toShort())
-            header.putShort(channels.toShort())
-            header.putInt(sampleRateHz)
-            header.putInt(byteRate)
-            header.putShort(blockAlign.toShort())
-            header.putShort(16.toShort())
-            header.put("data".toByteArray(Charsets.US_ASCII))
-            header.putInt(pcm.size)
-            out.write(header.array())
-            out.write(pcm)
-            return out.toByteArray()
+        fun encodePcm16(pcm:ByteArray,sampleRateHz:Int,channels:Int):ByteArray {
+            validateFormat(sampleRateHz,channels)
+            require(pcm.size%(2*channels)==0){"Incomplete PCM sample frame"}
+            require(pcm.size<=Int.MAX_VALUE-44){"PCM payload too large"}
+            val h=ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+            h.put("RIFF".toByteArray(Charsets.US_ASCII));h.putInt(36+pcm.size)
+            h.put("WAVE".toByteArray(Charsets.US_ASCII));h.put("fmt ".toByteArray(Charsets.US_ASCII))
+            h.putInt(16);h.putShort(1);h.putShort(channels.toShort());h.putInt(sampleRateHz)
+            h.putInt(sampleRateHz*channels*2);h.putShort((channels*2).toShort());h.putShort(16)
+            h.put("data".toByteArray(Charsets.US_ASCII));h.putInt(pcm.size)
+            return ByteArrayOutputStream(44+pcm.size).apply{write(h.array());write(pcm)}.toByteArray()
+        }
+        private fun validateFormat(rate:Int,channels:Int){
+            require(rate in 8_000..192_000){"Unsupported sample rate"}
+            require(channels==1||channels==2){"Only mono or stereo is supported"}
         }
     }
 }

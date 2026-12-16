@@ -1,25 +1,13 @@
 # Transmission Audio Contract
 
-## Flow
+This is the compatibility entry point for ERIA's PCM16 transmission path. Expanded implementation and test corpus: [SIGILWAVE](../SIGILWAVE/README.md).
 
-1. The sender places raw signed PCM16 audio bytes in a `TransmissionFrame`.
-2. The frame's SHA-256 integrity is checked by the internal transceiver.
-3. `WavAudioTransmissionEndpoint` converts the received payload to a standard RIFF/WAVE byte stream and can write it to a caller-selected local file.
-4. `TransmissionAudioPlayer.play(file)` is a separate, explicit local playback action.
+The sender places signed PCM16 little-endian bytes in a `TransmissionFrame`; the transceiver validates its digest; `WavAudioTransmissionEndpoint` encodes mono/stereo PCM16 as RIFF/WAVE. File creation is explicit and atomic. Playback remains a separate explicit action through `TransmissionAudioPlayer.play(file)`.
 
-## PCM format
+Supported rates: 8–192 kHz; mono/stereo; complete sample frames only. Compressed formats require a separately reviewed decoder. The endpoint does not resample or synthesize missing samples.
 
-- Signed 16-bit little-endian PCM.
-- 8 kHz through 192 kHz sample rate.
-- Mono or stereo.
-- Payload must contain complete sample frames.
+SIGILWAVE adds deterministic QUIET, PRE_QUIET, POST_QUIET, LOUD, CONTINUOUS, INTERMITTENT and synthetic UNKNOWN fixtures; signal metrics; explicit PRESERVE, PEAK_NORMALIZE, SOFT_LIMIT and EDGE_FADE candidates; SHA-256 lineage; and a local-first document-tree Freedom Bridge.
 
-The WAV writer does not resample, decode compressed audio, or synthesize missing samples. If the sender transmits compressed MP3/AAC/Opus bytes, those bytes must be decoded to PCM before this endpoint is used.
+Its playback-suitability value is an engineering heuristic, not a calibrated probability or listener-preference prediction. Original audio is preserved. No mic/camera capture, network sniffing, Bluetooth routing, call-audio routing, or remote Git mutation is enabled by this contract.
 
-## Authorization and boundaries
-
-Receiving a transmission does not create a file or start playback by itself. The caller must explicitly invoke `writeWavFile` to create a file and separately invoke `TransmissionAudioPlayer.play` to play it. Playback is local through Android's media stack. This implementation does not send audio to Bluetooth, a remote service, a webhook, or another device, and it does not change call-audio routing.
-
-## Verification
-
-`WavAudioTransmissionTest` verifies RIFF/WAVE headers, sample rate, payload length, malformed PCM rejection, and the in-memory transceiver-to-WAV path. Android-device playback still requires a device/emulator run.
+Run `./gradlew :app:testDebugUnitTest`. Device playback still needs emulator/device verification.

@@ -1,0 +1,40 @@
+{
+  "schema_version": "sigilwave-fixture-manifest/0.1",
+  "generator": "WavCorpusGenerator",
+  "sample_rate_hz": 8000,
+  "channels": 1,
+  "bit_depth": 16,
+  "duration_ms": 500,
+  "synthetic": true,
+  "note": "Deterministic test fixtures, not captured observations or evidence of physical events.",
+  "fixtures": [
+    {
+      "file": "quiet.wav",
+      "stream_class": "QUIET"
+    },
+    {
+      "file": "pre_quiet.wav",
+      "stream_class": "PRE_QUIET"
+    },
+    {
+      "file": "post_quiet.wav",
+      "stream_class": "POST_QUIET"
+    },
+    {
+      "file": "loud.wav",
+      "stream_class": "LOUD"
+    },
+    {
+      "file": "continuous.wav",
+      "stream_class": "CONTINUOUS"
+    },
+    {
+      "file": "intermittent.wav",
+      "stream_class": "INTERMITTENT"
+    },
+    {
+      "file": "unknown.wav",
+      "stream_class": "UNKNOWN"
+    }
+  ]
+}
