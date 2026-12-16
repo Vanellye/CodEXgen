@@ -47,14 +47,36 @@ class OrchidSymbolImeService : InputMethodService() {
         database = OrchidSymbolDatabase(applicationContext)
     }
 
+    /** Keep the IME docked on Fold cover/inner displays and in landscape. */
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        shift = false
+        updateLetterLabels()
+        searchSafeClearFocus()
+    }
+
+    override fun onFinishInputView(finishingInput: Boolean) {
+        searchSafeClearFocus()
+        shift = false
+        super.onFinishInputView(finishingInput)
+    }
+
     override fun onCreateInputView(): View =
         runCatching { buildInputView() }.getOrElse { error -> buildFallbackInputView(error) }
+
+    private fun searchSafeClearFocus() {
+        if (::search.isInitialized) search.clearFocus()
+    }
 
     private fun buildInputView(): View {
         applyPreferences()
         letterKeys.clear()
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            isFocusable = true
+            isFocusableInTouchMode = true
             setPadding(dp(5), dp(5), dp(5), dp(7))
             setBackgroundColor(panelColor)
         }
@@ -89,6 +111,11 @@ class OrchidSymbolImeService : InputMethodService() {
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
             setPadding(dp(12), 0, dp(12), 0)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+            showSoftInputOnFocus = false
+            isFocusable = true
+            isFocusableInTouchMode = true
             background = rounded(Color.rgb(42, 44, 51), 10)
         }
         symbolPanel.addView(search, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42)))
@@ -109,7 +136,8 @@ class OrchidSymbolImeService : InputMethodService() {
         val symbolResults = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         symbolScroll.addView(symbolResults)
         symbolPanel.addView(symbolScroll, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, dp(if (keyHeight >= 52) 202 else 174)
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(if (resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) 72 else 108)
         ))
         root.addView(symbolPanel)
         keyboardPanel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -136,6 +164,7 @@ class OrchidSymbolImeService : InputMethodService() {
                         background = rounded(Color.rgb(35, 38, 45), 9)
                     }
                     val glyphButton = keyButton(entry.glyph, "${entry.name}, ${entry.meaning}") {
+                        search.clearFocus()
                         currentInputConnection?.commitText(entry.glyph, 1)
                         registry.recordRecent(entry.id)
                         root.announceForAccessibility("${entry.name} inserted")
@@ -194,10 +223,7 @@ class OrchidSymbolImeService : InputMethodService() {
             letterKeys.add(key to letter)
             bottom.addView(key, weightedParams())
         }
-        bottom.addView(keyButton("⌫", "Delete") {
-            currentInputConnection?.deleteSurroundingTextInCodePoints(1, 0)
-            vibrateKey()
-        }, weightedParams(1.25f))
+        bottom.addView(keyButton("⌫", "Delete") { deleteKey() }, weightedParams(1.25f))
         keyboardPanel.addView(bottom)
 
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -236,7 +262,7 @@ class OrchidSymbolImeService : InputMethodService() {
                     setPadding(dp(1), 0, dp(1), 0)
                     setOnClickListener {
                         when (character) {
-                            '⌫' -> currentInputConnection?.deleteSurroundingText(1, 0)
+                            '⌫' -> deleteKey()
                             '⇧' -> Unit
                             else -> currentInputConnection?.commitText(character.toString(), 1)
                         }
@@ -292,7 +318,9 @@ class OrchidSymbolImeService : InputMethodService() {
     private fun renderSymbols() { symbolSearchRenderer?.invoke(search.text?.toString().orEmpty()) }
     private fun showSymbols(show: Boolean) {
         symbolPanel.visibility = if (show) View.VISIBLE else View.GONE
-        keyboardPanel.visibility = if (show) View.GONE else View.VISIBLE
+        // Keep QWERTY visible: it is also the input surface for the symbol search box.
+        keyboardPanel.visibility = View.VISIBLE
+        if (!show) search.clearFocus()
     }
 
     private fun launchStudio() {
@@ -327,13 +355,52 @@ class OrchidSymbolImeService : InputMethodService() {
     private fun labelFor(letter: Char) = if (shift) letter.uppercaseChar().toString() else letter.toString()
 
     private fun commitKey(value: String) {
-        currentInputConnection?.commitText(if (value.length == 1 && value[0].isLetter()) {
+        // Route key presses to ORCHID's own search field while it owns focus.
+        if (::search.isInitialized && symbolPanel.visibility == View.VISIBLE && search.hasFocus()) {
+            val editable = search.text ?: return
+            val start = search.selectionStart.coerceAtLeast(0)
+            val end = search.selectionEnd.coerceAtLeast(0)
+            val from = minOf(start, end).coerceIn(0, editable.length)
+            val to = maxOf(start, end).coerceIn(from, editable.length)
+            editable.replace(from, to, value)
+            search.setSelection((from + value.length).coerceAtMost(editable.length))
+            vibrateKey()
+            return
+        }
+        val output = if (value.length == 1 && value[0].isLetter()) {
             if (shift) value.uppercase() else value.lowercase()
-        } else value, 1)
+        } else value
+        currentInputConnection?.commitText(output, 1)
+        if (shift && value.length == 1 && value[0].isLetter()) {
+            shift = false
+            updateLetterLabels()
+        }
+        vibrateKey()
+    }
+
+    private fun deleteKey() {
+        if (::search.isInitialized && symbolPanel.visibility == View.VISIBLE && search.hasFocus()) {
+            val editable = search.text ?: return
+            val start = search.selectionStart.coerceAtLeast(0)
+            val end = search.selectionEnd.coerceAtLeast(0)
+            if (start != end) editable.delete(minOf(start, end), maxOf(start, end))
+            else if (start > 0) {
+                val previous = Character.offsetByCodePoints(editable, start, -1)
+                editable.delete(previous, start)
+            }
+            return
+        }
+        val connection = currentInputConnection ?: return
+        if (!connection.deleteSurroundingTextInCodePoints(1, 0)) connection.deleteSurroundingText(1, 0)
         vibrateKey()
     }
 
     private fun sendEnter() {
+        if (::search.isInitialized && symbolPanel.visibility == View.VISIBLE && search.hasFocus()) {
+            search.clearFocus()
+            root.requestFocus()
+            return
+        }
         val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
         if (action != null && action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
             currentInputConnection?.performEditorAction(action)

@@ -55,6 +55,10 @@ State transitions are explicit. No timeout, silence, missing response, inferred 
 - No branch merge, force update, release, deployment, external message, data deletion, or irreversible change occurs without explicit, action-specific authorization.
 - If the scope changes materially, return to READY and obtain renewed authorization.
 
+## Automated validation
+
+The repository CI validates that this protocol retains its canonical cycle, task states, evidence discipline, and stop/recovery rules. This check validates the written contract only: it does not launch tasks, grant permissions, approve changes, or replace ordinary GitHub review and repository controls.
+
 ## Evidence and origin discipline
 
 For each consequential task, record what is available:

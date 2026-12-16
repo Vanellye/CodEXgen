@@ -8,11 +8,11 @@ ORCHID is a versioned, multilingual symbolic language system. It defines glyph i
 
 The Chronoglyph generation introduces a time-flexible language model: linear, cyclic, branching, layered, elastic-scale, reversible, and unresolved temporal descriptions. These are representational models, not claims that physical time can be reversed or that possible futures are predetermined.
 
-## Governance change: PONS decoupling
+## Release governance
 
-This ORCHID subsystem has no PONS runtime, package, API, approval token, or authorization dependency. PONS is not required to parse, render, search, translate, or locally compose language expressions.
+ORCHID core operations are self-contained and do not depend on an external governance service, issuer, signature verifier, approval token, or authorization API. Parsing, rendering, searching, translating, and local composition remain available without such a service.
 
-PONS removal is scoped to the ORCHID subsystem introduced by this branch. It does not authorize deleting or disabling PONS elsewhere in CodEXgen or unrelated systems.
+Human review remains required before publishing a shared canonical vocabulary release, changing canonical meanings, or distributing a keyboard update. Local drafts and personal dictionaries may be created without central approval. Release decisions are explicit, attributable, reversible by issuing a successor release, and recorded in an append-only release ledger. No secret or hidden write path is permitted.
 
 Human review remains required before publishing a shared canonical vocabulary release, changing canonical meanings, or distributing a keyboard update. Local drafts and personal dictionaries may be created without central approval. Release decisions are explicit, attributable, reversible by issuing a successor release, and recorded in an append-only release ledger. No secret or hidden write path is permitted.
 
@@ -99,7 +99,7 @@ The next expansion must give every new symbol a new canonical ID. Glyph reuse wi
 - Locale tests cover RTL, shaping, combining marks, fallback, and accessibility labels.
 - Keyboard adapters never modify text without user confirmation.
 - Release validation rejects duplicate IDs, broken parent references, invalid successor chains, and semantic overwrite.
-- No ORCHID module imports or calls PONS.
+- Core ORCHID operations have no external governance-service dependency.
 
 ## Non-goals
 
