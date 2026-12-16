@@ -175,6 +175,8 @@ def run_client(db_dir: Path, port: int) -> int:
 
 
 def main() -> int:
+    # Block the CLI before argument handling or filesystem side effects.
+    assert_bridge_not_quarantined('SQEIB endpoint node main entry')
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["server", "client"])
     ap.add_argument("--db-dir", required=True)
