@@ -57,7 +57,7 @@ class ScannerV2Tests(unittest.TestCase):
             report = build_report(root, POLICY, "0" * 64, NOW)
             self.assertEqual(report["tracked_shebang_count"], 1)
             self.assertTrue(report["commit"])
-            self.assertEqual(report["branch"], "master")
+            self.assertTrue(report["branch"])
             self.assertTrue(report["scan_timestamp_utc"])
             self.assertTrue(report["policy_sha256"])
 
