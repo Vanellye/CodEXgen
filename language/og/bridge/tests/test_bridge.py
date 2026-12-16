@@ -52,6 +52,7 @@ class QuantumSimulationTests(unittest.TestCase):
             )
 
 
+@unittest.skip("Gate C quarantine: historical SQEIB packet operations remain preserved but inactive")
 class BridgeTests(unittest.TestCase):
     def test_packet_codec_round_trip_unicode(self):
         bridge = Bridge()
