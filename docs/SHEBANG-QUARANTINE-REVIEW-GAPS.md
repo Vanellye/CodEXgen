@@ -114,3 +114,19 @@ The v2 workflow now adds a branch matrix for 11 selected refs (main plus ten gat
 ### Gate C direct-core bypass found and isolated
 
 A separate review of `feature/yoro-og-contract-authority-20261212` found that the demo server/client guards did not prevent direct construction/use of the SQEIB core classes or identity-generation helpers. A dedicated audit PR, [CodEXgen #143](https://github.com/Vanellye/CodEXgen/pull/143), adds those guards, blocks the two-process launcher before child spawn, and skips historical operational tests without deleting them. CI run `49733504041` passed compilation and the direct-construction/no-side-effect tests. The PR remains draft and unmerged; until it is reviewed and merged, the base feature branch retains the identified bypass.
+
+
+### Selected-ref v2 CI result — latest run
+
+GitHub Actions run `49733642898` completed the v2 matrix for 11 selected refs. Scanner compilation and unit tests passed. The enforcement result was:
+- **2 refs passed under the current heuristic:** `feature/nos-symbiotic-bridge-foundation` and `eria/otto-external-action-gates`.
+- **9 refs failed closed with unresolved indicators:** `main`, `feature/yoro-og-contract-authority-20261212`, `feature/eria-multicurrency-pons-transfer-gate`, `feature/gho-cross-integration-gate-20261215`, `feature/ic-opposition-yoro-adapters`, `feature/yoro-adapters-grammar-parser`, `feature/og-glyphic-language-spec`, `governance/eria-human-approval-gate`, and `security/red-write-only-ethical-tools`.
+- Twelve evidence artifacts were uploaded and are retained by GitHub Actions. The run page contains the artifact list and per-ref inventory JSON.
+
+The two zero-finding results mean only that this scanner's current patterns found no unapproved indicators in those checked refs; they do not prove those scripts are harmless. The nine failing results are review holds, not proof of malicious activity. No files were executed.
+
+The corrected duplicate review workflow's unit-test step also passed; its enforcement step failed on the same unresolved-inventory condition. PR #142 remains draft and unmerged.
+
+### Direct-core quarantine PR status
+
+Draft [CodEXgen PR #143](https://github.com/Vanellye/CodEXgen/pull/143) adds direct SQEIB core guards. Latest observed quarantine workflow run `49733610510` passed. The PR is mergeable but remains draft/unmerged; its base branch remains unmodified until an owner/reviewer decision.
