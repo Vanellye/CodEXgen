@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "ERIA-DNA-TRANSIENT-001",
+  "status": "coordinates_and_official_wwpdb_validation_reports_downloaded_checksums_verified",
+  "evidence_policy": {
+    "classes": [
+      "measured",
+      "derived",
+      "simulated",
+      "literature",
+      "hypothesis"
+    ],
+    "rule": "A deposited crystallographic structure is a literature-sourced experimental model; it is not evidence for a universal resonance frequency or biological response to an external signal."
+  },
+  "models": [
+    {
+      "model_id": "RCSB-PDB-1ZF0",
+      "conformation": "B-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "1ZF0",
+      "url": "https://www.rcsb.org/structure/1ZF0",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 1.5,
+      "released": "2005-05-10",
+      "evidence_class": "literature",
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Crystallographic construct and conditions are specific to this entry.",
+        "Does not establish a universal DNA mode or external-frequency coupling."
+      ],
+      "coordinate_file": "reference-models/1zf0.cif",
+      "coordinate_sha256": "bcd8f46f4ff095092e5175264eb3a38accce3b44fc42013149c60cf9a6e642ff",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/1zf0.cif",
+      "validation_report_status": "official_wwpdb_reports_downloaded_sha256_verified_cif_parsed",
+      "atom_site_records": 570,
+      "entity_sequence": "CCGTTAACGG",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86",
+      "validation_report_date": "2026-03-08T17:17:00Z",
+      "validation_report_url": "https://files.rcsb.org/pub/pdb/validation_reports/zf/1zf0/1zf0_validation.pdf.gz",
+      "validation_summary_metrics": {
+        "clashscore": 6.29,
+        "bond_rmsz": 0.28,
+        "acentric_outliers": 0,
+        "centric_outliers": 0,
+        "percent_rsrz_outliers": 0
+      },
+      "validation_report_sha256": {
+        "summary_pdf": "63b36b1ba71eab03b3c40ea2acee76569427b5c80665ab9889fe247f8d4e8fc4",
+        "full_pdf": "19769b3093f3a101ddc9a88082eb70e0c86c4f7018442393b1fb7c0322eb6125",
+        "validation_cif": "e844a58d00e43eb14812d33a668622a8838b4e5b3dca0859b6ca1f430c452a4d",
+        "validation_xml": "f68bc0fb5cb0691dc30e0c9fb7e357bceee10d5e521e2091ee78048c3a10b4f1"
+      }
+    },
+    {
+      "model_id": "RCSB-PDB-339D",
+      "conformation": "A-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "339D",
+      "url": "https://www.rcsb.org/structure/339D",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 2.2,
+      "released": "1997-07-21",
+      "evidence_class": "literature",
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Eight-residue crystallographic construct; sequence and crystal conditions constrain interpretation.",
+        "Not directly interchangeable with B-DNA or Z-DNA measurements."
+      ],
+      "coordinate_file": "reference-models/339d.cif",
+      "coordinate_sha256": "632c9c4067540d91d7297210673a7dc8a6a88e342c71c4584f7dcb3ca7faf7e4",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/339d.cif",
+      "validation_report_status": "official_wwpdb_reports_downloaded_sha256_verified_cif_parsed",
+      "atom_site_records": 178,
+      "entity_sequence": "GCGCGCGC",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86",
+      "validation_report_date": "2026-03-05T06:53:00Z",
+      "validation_report_url": "https://files.rcsb.org/pub/pdb/validation_reports/39/339d/339d_validation.pdf.gz",
+      "validation_summary_metrics": {
+        "clashscore": 7.78,
+        "bond_rmsz": 0.47,
+        "acentric_outliers": 1,
+        "centric_outliers": 0,
+        "percent_rsrz_outliers": 0
+      },
+      "validation_report_sha256": {
+        "summary_pdf": "e8766f01a087db9195c3576c62f5d9c7cb158108ac69fe7a9d297167e9776249",
+        "full_pdf": "5bee86f0d1e97a8557135ea41c7146ea7a6c91801957eb52fa930c95f7f37f65",
+        "validation_cif": "92acac13f1ef3140ca2227e71e533cdf6815dc3ed56044b90109812ee248b647",
+        "validation_xml": "ed33b735a5db7a3ee270b274c23c813598a2736a1640516e6aa984009e6f43b4"
+      }
+    },
+    {
+      "model_id": "RCSB-PDB-1ZNA",
+      "conformation": "Z-DNA",
+      "source": "RCSB Protein Data Bank",
+      "accession": "1ZNA",
+      "url": "https://www.rcsb.org/structure/1ZNA",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 1.5,
+      "released": "1981-03-18",
+      "evidence_class": "literature",
+      "provenance_status": "downloaded_sha256_verified_mmCIF_parser_passed",
+      "limitations": [
+        "Tetramer crystal model; sequence and crystal conditions constrain interpretation.",
+        "Not directly interchangeable with B-DNA or A-DNA measurements."
+      ],
+      "coordinate_file": "reference-models/1zna.cif",
+      "coordinate_sha256": "d3c4d746fbd0b61662e445b9c87607afc31bf6d7255ead4ad6addc32989ae4de",
+      "retrieved_at_utc": "2026-12-02T04:54:40Z",
+      "source_file_url": "https://files.rcsb.org/download/1zna.cif",
+      "validation_report_status": "official_wwpdb_reports_downloaded_sha256_verified_cif_parsed",
+      "atom_site_records": 242,
+      "entity_sequence": "CGCG",
+      "polymer_type": "polydeoxyribonucleotide",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "model_count": 1,
+      "mmcif_parse_status": "parsed_successfully_with_Biopython_1.86",
+      "validation_report_date": "2026-03-08T10:38:00Z",
+      "validation_report_url": "https://files.rcsb.org/pub/pdb/validation_reports/zn/1zna/1zna_validation.pdf.gz",
+      "validation_summary_metrics": {
+        "clashscore": 56,
+        "bond_rmsz": 0.99,
+        "acentric_outliers": 0,
+        "centric_outliers": 1,
+        "percent_rsrz_outliers": 0
+      },
+      "validation_report_sha256": {
+        "summary_pdf": "1cd02f1992380152467166023576b3c0198e4ddbcb5587b4600bd3fa3b9d4b70",
+        "full_pdf": "33d4ec16112504f32da8ad185fedd82755471e5ba4e2e1b073bfcea6d61c9e4b",
+        "validation_cif": "b75efcd13d39236b83c7cdf77880daa8e7e695acc1d3e4e914253058fc66bca9",
+        "validation_xml": "12c7a2110ac2db679ee4ecd2d4b8dd2472bd4c8c8529fcf65590a613044806a0"
+      }
+    }
+  ],
+  "next_ingestion_requirements": [
+    "Review all report outliers in the context of each construct and crystallographic conditions before structural comparisons.",
+    "Preserve downloaded coordinate and report artifacts unchanged; derived coordinate selections must be separate artifacts.",
+    "Record exact sequence, chain identifiers, ligands, crystal conditions, resolution, and missing atoms/residues in the study interpretation.",
+    "Use independent reference structures for any comparative analysis."
+  ],
+  "artifact": {
+    "workflow_run_id": 46813826118,
+    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813826118",
+    "artifact_id": 15572750339,
+    "artifact_name": "eria-dna-reference-coordinates",
+    "artifact_sha256": "d85bf608d4cc5e77b07a5859c17f75811603fd6c5ff23b58207952ddc579db97",
+    "expires_at": "2027-01-01T04:59:42Z",
+    "manifest": "INGESTION-MANIFEST.txt",
+    "digest_source": "GitHub Actions artifact metadata"
+  },
+  "validation_report_artifact": {
+    "workflow_run_id": 46813826118,
+    "workflow_url": "https://github.com/Vanellye/CodEXgen/actions/runs/46813826118",
+    "artifact_id": 15572029492,
+    "artifact_name": "eria-wwpdb-validation-reports",
+    "artifact_sha256": "31eabe1dcbd7c071ff20756b3d77324fb7ba84b7d3f43bcd476a52877ed60fa0",
+    "expires_at": "2027-01-01T04:59:49Z",
+    "retrieved_files_per_accession": 6,
+    "digest_source": "GitHub Actions artifact metadata"
+  },
+  "ci_verification": {
+    "latest_run_id": 46813826118,
+    "latest_commit": "9c7766954df28db05a15a37864d5bc389cd8a9c7",
+    "branch": "feature/eria-dna-transient-matrix",
+    "all_jobs": "success",
+    "jobs": [
+      "Kotlin / Android unit tests",
+      "Fetch and checksum public PDB references",
+      "Retrieve public wwPDB validation reports"
+    ],
+    "paired_asymmetry_test_run_id": 46813803361
+  }
+}

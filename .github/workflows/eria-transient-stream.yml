@@ -1,0 +1,141 @@
+name: ERIA transient stream verification
+
+on:
+  push:
+    branches:
+      - feature/eria-dna-transient-matrix
+    paths:
+      - "app/src/main/java/com/vanellye/eria/research/**"
+      - "app/src/test/java/com/vanellye/eria/research/**"
+      - "research/dna-transient/**"
+      - "research/dna-sequencing/**"
+      - "tools/dig/**"
+      - ".github/workflows/eria-transient-stream.yml"
+      - "app/build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+  workflow_dispatch:
+
+concurrency:
+  group: eria-transient-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-unit-tests:
+    name: Kotlin / Android unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/eria-dna-transient-matrix
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Run ERIA unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+  dig-ingress-inspection:
+    name: DIG.tool lossless-ingress inspection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/eria-dna-transient-matrix
+      - name: Inspect zero-droppage contract
+        run: bash tools/dig/verify_eria_transient_ingress.sh
+
+  reference-coordinate-ingestion:
+    name: Fetch and checksum public PDB references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch official RCSB mmCIF coordinate files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reference-models
+          for id in 1zf0 339d 1zna; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              "https://files.rcsb.org/download/${id}.cif" \
+              --output "reference-models/${id}.cif"
+            test -s "reference-models/${id}.cif"
+            grep -q "^data_" "reference-models/${id}.cif"
+            grep -q "_atom_site\." "reference-models/${id}.cif"
+          done
+          sha256sum reference-models/*.cif | sort -k2 > reference-models/SHA256SUMS
+          {
+            echo "retrieved_at_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "source: https://files.rcsb.org/download/{1zf0,339d,1zna}.cif"
+            echo "format: PDBx/mmCIF"
+            echo
+            cat reference-models/SHA256SUMS
+          } > reference-models/INGESTION-MANIFEST.txt
+      - name: Upload immutable retrieval artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eria-dna-reference-coordinates
+          path: reference-models/
+          if-no-files-found: error
+          retention-days: 30
+
+  validation-report-ingestion:
+    name: Retrieve public wwPDB validation reports
+    runs-on: ubuntu-latest
+    steps:
+      - name: Discover and retrieve released-entry validation reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-reports
+          for id in 1zf0 339d 1zna; do
+            shard="${id:1:2}"
+            base="https://files.rcsb.org/pub/pdb/validation_reports/${shard}/${id}"
+            out="validation-reports/${id}"
+            mkdir -p "$out"
+            index="$out/index.html"
+            if curl --fail --location --retry 2 "$base/" --output "$index"; then
+              grep -Eo 'href="[^"]+"' "$index" | cut -d'"' -f2 | \
+                grep -Ei 'validation.*\.(pdf|xml|cif)(\.gz)?$' | sort -u > "$out/discovered-files.txt" || true
+            else
+              : > "$out/discovered-files.txt"
+            fi
+            while IFS= read -r name; do
+              [ -n "$name" ] || continue
+              case "$name" in
+                http*) url="$name" ;;
+                *) url="$base/$name" ;;
+              esac
+              file="$out/$(basename "${name%%\?*}")"
+              if curl --fail --location --retry 2 "$url" --output "$file"; then
+                if [[ "$file" == *.gz ]]; then gzip -t "$file"; fi
+              else
+                rm -f "$file"
+              fi
+            done < "$out/discovered-files.txt"
+            for name in "${id}_validation.pdf.gz" "${id}_full_validation.pdf.gz" "${id}_validation.xml.gz"; do
+              file="$out/$name"
+              if [ ! -s "$file" ] && curl --fail --location --retry 2 "$base/$name" --output "$file"; then
+                gzip -t "$file"
+              else
+                [ -s "$file" ] || rm -f "$file"
+              fi
+            done
+            count=$(find "$out" -maxdepth 1 -type f ! -name 'index.html' ! -name 'discovered-files.txt' | wc -l)
+            echo "$id retrieved_report_files=$count" >> validation-reports/REPORT-STATUS.txt
+          done
+          find validation-reports -type f ! -name 'SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > validation-reports/SHA256SUMS
+      - name: Upload wwPDB report retrieval record
+        uses: actions/upload-artifact@v4
+        with:
+          name: eria-wwpdb-validation-reports
+          path: validation-reports/
+          if-no-files-found: error
+          retention-days: 30
