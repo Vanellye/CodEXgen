@@ -68,3 +68,11 @@ bridges:
     status: "needs-assessment"
     controls: ["provider-allowlist", "scoped-credentials", "egress-policy", "audit"]
     next_step: "Inventory each provider and its actual permission scope before enabling writes."
+
+  - id: "nos-stream-intelligence"
+    domain: "cross-domain-streams"
+    direction: ["upstream", "downstream", "local"]
+    mode: "planned"
+    status: "not-implemented"
+    controls: ["authorization", "schema-validation", "sequence-and-replay-defense", "quiet-loud-window-classification", "privacy-minimization", "quarantine", "checkpoint-recovery"]
+    next_step: "Inventory owned stream sources and implement one adapter at a time; do not activate sensors or capture traffic without explicit authorization."
