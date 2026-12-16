@@ -53,6 +53,7 @@ class IdentityTests(unittest.TestCase):
             Identity.load(path)
 
 
+@unittest.skip('Historical signing/transmission suite retained; Gate C quarantine blocks operation.')
 class SigningTests(unittest.TestCase):
     def test_signed_roundtrip_all_four_checks(self):
         bridge = signed_bridge()
@@ -137,6 +138,7 @@ class SigningTests(unittest.TestCase):
         self.assertTrue(bridge.b.verify_lineage())
 
 
+@unittest.skip('Historical durable bridge suite retained; Gate C quarantine blocks operation.')
 class LegacyStoreTests(unittest.TestCase):
     def test_legacy_unsigned_history_then_signed_supersession(self):
         d = tempfile.mkdtemp(prefix="sqeib-legacy-")
@@ -166,6 +168,7 @@ class LegacyStoreTests(unittest.TestCase):
         again.close()
 
 
+@unittest.skip('Historical active bridge/export suite retained; Gate C quarantine blocks operation.')
 class ExportTests(unittest.TestCase):
     def _signed_durable(self):
         d = tempfile.mkdtemp(prefix="sqeib-export-")
@@ -287,6 +290,7 @@ def _sig_mutations(packet, other_sig, rng):
     return cases
 
 
+@unittest.skip('Historical packet handshake suite retained; Gate C quarantine blocks operation.')
 class SignatureFuzzTests(unittest.TestCase):
     def test_signature_mutations_never_accepted(self):
         rng = random.Random(20261212)
