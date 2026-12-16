@@ -49,6 +49,7 @@ from dataclasses import dataclass, field
 from . import og_codec
 from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
+from .quarantine import assert_bridge_not_quarantined
 
 GENESIS = "GENESIS"
 # Agreed measurement angle for packet correlation tags. Any fixed
@@ -324,7 +325,8 @@ class Bridge:
         self.channel = ClassicalChannel(tamper=tamper)
 
     def transmit(self, payload: bytes) -> tuple[dict, bool, str]:
-        """A emits a superseding packet; B verifies; heads advance on accept."""
+        """Disabled by the controlling Gate C quarantine order."""
+        assert_bridge_not_quarantined("in-memory SQEIB transmission")
         packet = self.a.emit(payload)
         wire = self.channel.send(packet)
         accepted, reason = self.b.receive(wire)
