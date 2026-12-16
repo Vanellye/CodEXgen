@@ -74,3 +74,10 @@ An isolated v2 implementation is now present on `audit/shebang-quarantine-review
 GitHub branch enumeration returned 191 CodEXgen branches across two pages. The code-search queries performed for Gate C, SQEIB, handshake and automation-core were against the repository's default-branch index; they are leads, not a full content scan of all 191 refs. The default-branch tree contains SQEIB bridge/store/demo files, the Gate C quarantine record, and the shebang v1 scanner. The branch `feature/yoro-og-contract-authority-20261212` is a previously identified handshake-related quarantine ref.
 
 **Remaining:** a complete per-ref content inventory of all 191 branches, plus a separate Termux/device filesystem and process inventory. No claim of global script quarantine or handset network blocking is made.
+
+
+## Adjacent repository discovered outside CodEXgen
+
+The Vercel-linked Vortex preview points to `Vanellye/olpirt-stride-next`, commit `96d1aec6fc21022ffcd34afee6d55d5f3bda9a93`, branch `feature/vortex-ethics-gateway-contracts-20261212`. Its tree contains `gateway-go/dig.sh` (blob `29b4b4e356035ba4cf1f8bfdd34e24143def7249`), a Termux shebang script that builds and starts the local CANIS gateway and sends HTTP requests to `127.0.0.1:8080`. It was not executed. It is outside the CodEXgen scanner's tracked-file scope and should be inventoried separately before any execution approval.
+
+The same commit's `gateway-go/compose.yaml` publishes host port 8080 on loopback only; the Go server listens on `:8080` inside the container. The deployment guide describes a possible reverse-proxy setup, but no live host or active reverse-proxy route was verified. The related Vercel deployment is a READY preview with target `null`, and the Vercel project reported `live: false` with zero project routing rules. This is an adjacent CANIS gateway, not confirmed Gate C. No repository code or deployment was modified or stopped.
