@@ -207,3 +207,10 @@ Evidence (local, deterministic seeds; hosted CI re-runs on push):
   bidirectional are design work, not present code.
 - Hardware pair source is future work behind the same interface;
   the simulation interface (`measure(side, seq, angle)`) is the seam.
+
+
+---
+
+## Quarantine addendum — 2026-12-16
+
+**Status: QUARANTINED / FROZEN.** This addendum supersedes the prior stage status for operational purposes. SQEIB is no longer authorized to transmit packets, sync peers, create endpoint sockets, or perform client/server handshakes. The TCP demo entrypoints now fail closed through sqeib/quarantine.py before creating a database directory, binding a socket, or connecting to a peer. Historical implementation, keys, stores, fixtures, and commits are preserved and are not purged. The in-memory packet and lineage code remains available only as historical source/test material; its presence is not operational authorization. No runtime override exists. Reopening requires a new owner decision and separately reviewed authority record.
