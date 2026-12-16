@@ -61,7 +61,7 @@ def main() -> int:
         if not first.startswith(b"#!"):
             continue
         rel = path.relative_to(root).as_posix()
-        remote_exec = [p.pattern.decode("ascii") for p in REMOTE_EXEC if p.search(data)]
+        remote_exec = [] if rel == SELF_PATH else [p.pattern.decode("ascii") for p in REMOTE_EXEC if p.search(data)]
         network = [] if rel == SELF_PATH else [p.pattern.decode("ascii") for p in NETWORK_REVIEW if p.search(data)]
         status = "QUARANTINED_SOURCE_GUARD" if rel in FROZEN_NETWORK_PATHS else (
             "QUARANTINE_REVIEW" if remote_exec else (
