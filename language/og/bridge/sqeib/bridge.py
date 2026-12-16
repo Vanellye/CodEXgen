@@ -49,6 +49,7 @@ from dataclasses import dataclass, field
 from . import og_codec
 from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
+from .quarantine import assert_bridge_not_quarantined
 
 GENESIS = "GENESIS"
 # Agreed measurement angle for packet correlation tags. Any fixed
@@ -104,6 +105,7 @@ class Endpoint:
         state; the next emission supersedes the same head again,
         while the rejection stays in the log forever.
         """
+        assert_bridge_not_quarantined("SQEIB packet emission")
         seq = self._emit_seq
         self._emit_seq += 1
         outcome = self.source.measure(self.side, seq, TAG_ANGLE)
@@ -143,6 +145,7 @@ class Endpoint:
         accepted into the lineage, or rejected into the log with its
         reason. Nothing is silently dropped (zero-droppage).
         """
+        assert_bridge_not_quarantined("SQEIB packet receipt")
         self.received_count += 1
         ok, reason = self._verify(packet)
         if ok:
@@ -292,6 +295,7 @@ class ClassicalChannel:
         self.in_flight: list = []
 
     def send(self, packet: dict) -> dict:
+        assert_bridge_not_quarantined("SQEIB classical-channel send")
         wire = json.loads(_canonical(packet))  # serialize/deserialize round-trip
         if self.tamper is not None:
             wire = self.tamper(wire)
@@ -305,6 +309,7 @@ class Bridge:
     def __init__(self, pair_id: str = "sqeib-pair-0001", seed: int = 20261212,
                  tamper=None, identity_a: Identity | None = None,
                  identity_b: Identity | None = None):
+        assert_bridge_not_quarantined("SQEIB Bridge construction")
         source = EntangledPairSource(pair_id=pair_id, seed=seed)
         # Symmetric keyrings: each endpoint holds both secrets so it
         # can verify the peer (and audit its own lineage). Labelled
@@ -325,6 +330,7 @@ class Bridge:
 
     def transmit(self, payload: bytes) -> tuple[dict, bool, str]:
         """A emits a superseding packet; B verifies; heads advance on accept."""
+        assert_bridge_not_quarantined("SQEIB Bridge transmission")
         packet = self.a.emit(payload)
         wire = self.channel.send(packet)
         accepted, reason = self.b.receive(wire)
