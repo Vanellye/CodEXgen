@@ -51,7 +51,16 @@ Status: phased plan; this document does not claim that unimplemented bridges are
 
 New adapters are built from the contract, not copied from legacy implementations. Require threat model, data-flow map, capability list, owner, test plan, and rollback plan before connection.
 
-## Phase 6 — Continuous evolution
+## Phase 6 — Stream intelligence
+
+1. Inventory authorized code, build, network, application, device, audio, scientific, and simulation streams.
+2. Define modality-specific QUIET, PRE_QUIET, POST_QUIET, and LOUD thresholds; never reuse thresholds across unlike modalities.
+3. Preserve raw observations and distinguish them from normalized, filtered, simulated, and interpreted outputs.
+4. Add stream IDs, sequence/offset tracking, clock quality, bounded queues, backpressure, replay defense, and resumable checkpoints.
+5. Hold unknown-origin or malformed inputs for provenance review; do not infer hidden or extraordinary causes.
+6. Connect ERIA audio and approved scientific datasets as separate, consented adapters.
+
+## Phase 7 — Continuous evolution
 
 Convert safe findings into regression tests and hardening proposals. Experiments remain sandboxed. Promote only reproducible, reviewed, consented changes.
 
