@@ -63,3 +63,54 @@ The OG/0 codec tests explicitly reject an OG/1 header as unsupported. This estab
 ## 8. GY-v1 archive extraction result
 
 The GY archive was extracted and its README, decoder, manifest, and both binary/armored samples were inspected. The decoder validates the GY signature and truncated SHA-256 integrity field, then reconstructs exact decimal values from signed coefficients and scales. The two samples demonstrate forward and reverse directions for 1.111111. The README itself says the digest is not a digital signature and the sample provenance is descriptive text, not authenticated identity. This archive is therefore a real historical protocol candidate worth retaining in the Golden Egg inventory, but it does not by itself establish that GY-v1 is Ɣơ/1. The original Ɣơ/1 source/fixtures gate remains open until a provenance link explicitly joins the language and protocol artifacts.
+
+
+## 9. Complete ERIA OG adapter archive extraction and provenance review
+
+Archive: `ERIA-OG-Adapters-Ashhsa-Kit.zip`  
+Repository: `Vanellye/CodEXgen`  
+Commit: `13ee45d58449041e85e84535533850480efff6cb`  
+Path: repository root  
+Git blob SHA: `b99ae1275a05b84f7efd8e41cfe53549b029aefe`  
+Stored archive size: 27,922 bytes
+
+The ZIP central directory was parsed and all 26 non-directory entries were extracted for inspection. The inventory includes:
+- Package README and `OG-PACKAGE-SPEC.md`.
+- Package JSON schema, generation policy, source/target policy, canonical IR contract, dependency manifest, and adapter/module templates.
+- Kotlin, C++, Java, JavaScript, and Bash adapter descriptors.
+- Shared adapter fixtures and the `yoro-star-v2.tsv` fixture file.
+- Kotlin/JVM runtime sources, CLI, and runtime tests.
+- Transformation history, Python-retirement migration plan, shell test runner, GitHub Actions workflow, and `.Ashhsa/hashes.hashes`.
+
+### Findings that affect authority
+
+1. The package's `ERIA-OG/1` identifier is the **package/descriptor format**, not proof of a Ɣơ/1 byte codec. The package README and package specification explicitly describe the package as a declarative adapter system.
+2. The only byte codec implemented in the inspected Kotlin runtime is Ɣơ/2 (`Ɣơ/2:`, ☆/k glyphs). Its seven shared vectors cover empty input, zero, one, leading zeroes, high bit, max byte, and mixed bytes.
+3. Adapter descriptors are marked `LEXICAL_ONLY`; source-to-target mappings permit identity preservation and explicitly block cross-language generation pending semantic backends and equivalence fixtures.
+4. The shared adapter fixtures include a Ɣơ/2 round-trip vector, but no historical Ɣơ/1 golden fixture set.
+5. The transformation history references `legacy-yoro-adapter-profiles` only as a source label with `repository-tree-inspection` evidence. It does not identify an original Ɣơ/1 source file, commit, encoder, decoder, or fixture lineage.
+6. The archive contains an `.Ashhsa/hashes.hashes` SHA-256 manifest. Its presence is recorded; independent recomputation of every listed file digest and package digest remains a separate verification task.
+7. The included Kotlin test source asserts adapter validation, exact lexical reconstruction, blocked cross-language mappings, seven Ɣơ/2 vectors, exhaustive one-byte Ɣơ/2 round trips, leading-zero preservation, and deterministic hash-manifest generation. These test sources were inspected but were not executed from the extracted archive in this review.
+
+### Provenance conclusion
+
+The archive's Git blob identity and containing commit are verified repository provenance for this ZIP artifact. Its internal claims do not establish historical Ɣơ/1 authority. In particular, `ERIA-OG/1` must not be renamed or reinterpreted as Ɣơ/1. The archive is a later adapter/package implementation that preserves and tests Ɣơ/2 while referring generally to legacy adapter profiles. Ɣơ/1 remains unresolved and parked pending an independently authenticated origin and original golden fixtures.
+
+
+## 10. GY-v1 adjacency and resemblance hypothesis — non-authoritative
+
+A new repository-history observation strengthens the reason to retain GY-v1 as a lineage candidate, without authenticating it as Ɣơ/1:
+
+- The adapter archive commit `13ee45d58449041e85e84535533850480efff6cb` was authored by Vanellye at `2026-11-20T21:36:38Z`.
+- The GY-v1 / Gamma archive commit `4412dc714bf35296a9e751e2b8c30e0cd6cadede` was authored by the same repository identity at `2026-11-20T21:41:53Z`.
+- The GY-v1 commit is a direct child of the adapter archive commit, and both Git commits report verified signatures.
+
+This establishes a verified chronological and commit-parent relationship between the two archive submissions. It does **not** establish that GY-v1 implements Ɣơ/1: the GY archive has a decimal-record format (GY signature, direction, scale/coefficient, provenance and truncated digest), while the adapter archive implements Ɣơ/2 and labels its package format ERIA-OG/1. Neither archive explicitly declares that GY-v1 is the Ɣơ/1 byte/glyph codec, and no matching historical Ɣơ/1 golden vectors have been authenticated.
+
+Resemblance may therefore be used only to create a **lineage hypothesis**:
+- shared repository history and direct commit adjacency: verified;
+- related Gamma/Ɣ naming and version-1 labels: observed but weak;
+- shared algorithm, byte mapping, or parent/child codec relationship: not established;
+- historical Ɣơ/1 source and fixtures: still missing.
+
+The hypothesis must remain non-authoritative. Do not rename GY-v1 to Ɣơ/1, reinterpret its decimal samples as byte fixtures, or create a compatibility suite from resemblance alone. To upgrade the hypothesis, locate an explicit source reference, release note, author-authenticated mapping, or original fixture that bridges the two formats; then independently reproduce exact bytes and round trips. The Golden Egg root remains unchanged in authority status.
