@@ -1,0 +1,70 @@
+schema_version: "0.1"
+standard: "NOS Foundation Standard v0.1"
+repository: "Vanellye/CodEXgen"
+branch_lineage: "olpirt/stride-next"
+status_note: "Inventory is a planning baseline. Entries are not claims of deployed integrations."
+
+bridges:
+  - id: "git-freedom-bridge"
+    domain: "repository"
+    direction: ["upstream", "downstream"]
+    mode: "wrapped"
+    status: "needs-assessment"
+    controls: ["identity", "least-privilege", "checkpoint", "signed-change", "audit"]
+    next_step: "Map existing Git operations and add policy enforcement without changing remote state."
+
+  - id: "github-connector"
+    domain: "remote-repository"
+    direction: ["upstream", "downstream"]
+    mode: "wrapped"
+    status: "needs-assessment"
+    controls: ["account-scoping", "repository-allowlist", "branch-protection", "review-gate"]
+    next_step: "Inventory connected accounts and repository permissions; never infer ownership from search results."
+
+  - id: "termux-local-bridge"
+    domain: "android-local-runtime"
+    direction: ["upstream", "downstream"]
+    mode: "planned"
+    status: "not-implemented"
+    controls: ["loopback-binding", "device-identity", "token-rotation", "request-signing", "replay-defense"]
+    next_step: "Inspect current local service and port configuration before adding a compatible gateway."
+
+  - id: "android-device-guardian"
+    domain: "android-device"
+    direction: ["upstream", "downstream"]
+    mode: "planned"
+    status: "not-implemented"
+    controls: ["keystore", "app-signature", "backup-integrity", "permission-minimization"]
+    next_step: "Design Keystore-backed identity and recovery flow; do not change installed app identity."
+
+  - id: "eria-code-generation"
+    domain: "code-generation"
+    direction: ["upstream", "downstream"]
+    mode: "planned"
+    status: "not-implemented"
+    controls: ["input-validation", "deterministic-build", "artifact-manifest", "test-gate"]
+    next_step: "Attach source and generated-artifact digests; preserve reproducible outputs."
+
+  - id: "pantheon-node-runtime"
+    domain: "runtime"
+    direction: ["upstream", "downstream"]
+    mode: "read-only"
+    status: "needs-assessment"
+    controls: ["runtime-pinning", "dependency-inventory", "network-isolation"]
+    next_step: "Assess legacy Node.js 11 compatibility and isolation; do not silently upgrade pinned runtime."
+
+  - id: "eria-resonance"
+    domain: "creative-data"
+    direction: ["upstream", "downstream"]
+    mode: "planned"
+    status: "not-implemented"
+    controls: ["data-provenance", "user-consent", "artifact-integrity"]
+    next_step: "Keep creative metadata distinct from sensitive personal or biological claims."
+
+  - id: "external-provider-bridges"
+    domain: "third-party-services"
+    direction: ["upstream", "downstream"]
+    mode: "read-only"
+    status: "needs-assessment"
+    controls: ["provider-allowlist", "scoped-credentials", "egress-policy", "audit"]
+    next_step: "Inventory each provider and its actual permission scope before enabling writes."
