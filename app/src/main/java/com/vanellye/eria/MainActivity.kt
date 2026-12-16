@@ -45,6 +45,12 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.padding(12.dp)
                             ) { Text("ORCHID • Private Symbols & Keyboard") }
                             Button(
+                                onClick = {
+                                    startActivity(Intent(this@MainActivity, ScriptureScrollshipActivity::class.java))
+                                },
+                                modifier = Modifier.padding(horizontal = 12.dp)
+                            ) { Text("God's Word • Scripture & Scrollship") }
+                            Button(
                                 onClick = { showCodeGenerator = true },
                                 modifier = Modifier.padding(horizontal = 12.dp)
                             ) { Text("Open Code Generator") }
