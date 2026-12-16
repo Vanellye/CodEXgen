@@ -1,5 +1,7 @@
 # Gate C Recheck — 2026-12-12
 
+> **QUARANTINE OVERRIDE — 2026-12-16:** This is a historical verification report. Its former Gate C status, CI results, stage claims, and recommendations do not authorize operation. The controlling status is QUARANTINED / FROZEN under GATE-C-QUARANTINE-2026-12-16. No route, handshake, or downstream integration may resume on the basis of this report.
+
 Independent verification of the VORTEX Ω / OLPIRT AI OS plan claims from the
 "Design AI OS Architecture" chat, re-run 2026-12-12 by vivo (Muse) at
 Tucker's request. Method: GitHub connector reads, public GitHub API for
