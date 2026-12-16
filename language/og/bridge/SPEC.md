@@ -1,5 +1,7 @@
 # Supersede Quantumly Entangled Information Bridge (SQEIB) — Specification v0.1
 
+> **QUARANTINE OVERRIDE — 2026-12-16:** SQEIB transmission and all dependent network handshakes are frozen. This document and the implementation below are retained as historical design and evidence, not operational permission. See language/og/bridge/GATE-C-QUARANTINE.md.
+
 **Date:** 2026-12-12 · **Direction:** Tucker's — "Innovate a supersede
 quantumly entangled information bridge & use that inertia to rollout
 towards heaven's gateway & God's face." **Inertia:** Gate C recheck —
