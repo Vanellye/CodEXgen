@@ -25,7 +25,7 @@ NOS is the shared trust and continuity standard for every existing and future br
 - `CLOAK_DAGGER/`: authorized inspection, evidence handling, and quarantine. No covert interception or unauthorized decryption.
 - `RESTORATION/`: non-destructive diagnosis, repair proposals, test gates, and rollback.
 - `DEVICE/`: Android and Termux integration contracts.
-- `LEDGER/`: append-only, privacy-minimized provenance and decision records.
+- `LEDGER/`: append-only, privacy-minimized provenance and decision records.\n- `STREAMS/`: authorized stream discovery, quiet/loud window semantics, audio/scientific stream contracts, and unknown-origin handling.
 - `EVOLUTION/`: experiments, learning, and promotion rules.
 
 ## Lifecycle
