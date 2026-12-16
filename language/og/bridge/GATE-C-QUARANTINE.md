@@ -46,3 +46,17 @@ This is source-level enforcement in the named repositories and branches, not pro
 ## Construction metaphor
 
 The replacement gate is a new structure, not a continuation of old authority. Every brick must have provenance, a test, an owner, a defined purpose, and a rollback path. The preserved history is the foundation record; it is not an executable permission.
+
+
+## Direct-core bypass review — 2026-12-16
+
+A follow-up source review found that the demo server/client guards did not cover direct `Bridge`, `Endpoint`, `ClassicalChannel`, `LineageStore`, `DurableEndpoint`, `DurableBridge`, identity-generation, or two-process-launcher entry points in the older SQEIB feature branch.
+
+A dedicated audit branch, `audit/gate-c-sqeib-core-guards-20261216`, adds guards before those operations and marks historical packet/durable/signing test suites skipped while preserving them in Git history. New tests assert that denied calls do not create a database, key file, directory, socket, or child process.
+
+- Draft review PR: [CodEXgen #143](https://github.com/Vanellye/CodEXgen/pull/143).
+- CI run `49733504041`: source compilation and direct-construction/no-side-effect quarantine tests passed.
+- The PR is not merged. The base branch `feature/yoro-og-contract-authority-20261212` remains unmodified until review and merge. This is not a global shutdown of clones, forks, or running processes.
+
+
+Latest CI verification for the direct-core quarantine branch: run `49733610510` completed successfully. PR #143 remains draft and unmerged; the fix is not yet present on the base feature branch.

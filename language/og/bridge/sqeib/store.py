@@ -37,6 +37,7 @@ from pathlib import Path
 from .bridge import GENESIS, Endpoint, packet_hash, _canonical
 from .identity import Identity, Keyring
 from .quantum import EntangledPairSource
+from .quarantine import assert_bridge_not_quarantined
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS events (
@@ -64,6 +65,7 @@ class LineageStore:
     """Append-only event log for one endpoint."""
 
     def __init__(self, path: str | Path, endpoint: str):
+        assert_bridge_not_quarantined("SQEIB lineage-store construction")
         self.path = str(path)
         self.endpoint = endpoint
         self._db = sqlite3.connect(self.path)
@@ -73,6 +75,7 @@ class LineageStore:
         self._db.commit()
 
     def append(self, kind: str, packet: dict, reason: str | None = None) -> None:
+        assert_bridge_not_quarantined("SQEIB lineage-store append")
         if kind not in ("emitted", "accepted", "rejected"):
             raise ValueError(f"unknown event kind {kind!r}")
         self._db.execute(
@@ -107,6 +110,7 @@ class DurableEndpoint(Endpoint):
                  store: LineageStore, identity: Identity | None = None,
                  keyring: Keyring | None = None,
                  require_signed: bool = False):
+        assert_bridge_not_quarantined("SQEIB durable endpoint construction")
         super().__init__(name=name, side=side, source=source,
                          identity=identity, keyring=keyring,
                          require_signed=require_signed)
@@ -154,11 +158,13 @@ class DurableEndpoint(Endpoint):
             raise StoreCorrupt("lineage verification failed on load")
 
     def emit(self, payload: bytes) -> dict:
+        assert_bridge_not_quarantined("SQEIB durable packet emission")
         packet = super().emit(payload)
         self.store.append("emitted", packet)  # durable before sending
         return packet
 
     def receive(self, packet: dict) -> tuple[bool, str]:
+        assert_bridge_not_quarantined("SQEIB durable packet receipt")
         self.received_count += 1
         ok, reason = self._verify(packet)
         if ok:
@@ -177,6 +183,7 @@ class DurableEndpoint(Endpoint):
         received == accepted + rejected holds on both endpoints,
         live and after replay.
         """
+        assert_bridge_not_quarantined("SQEIB durable transmission outcome")
         if accepted:
             if packet["hash"] == self.head:
                 return  # already recorded (e.g. after reconcile)
@@ -197,6 +204,7 @@ class DurableEndpoint(Endpoint):
         Covers crash-after-peer-accept-before-sender-record. Returns
         the number of packets adopted. Append-only on both sides.
         """
+        assert_bridge_not_quarantined("SQEIB peer-lineage reconciliation")
         adopted = 0
         mine = {p["hash"] for p in self.accepted}
         for packet in peer.accepted:
@@ -224,6 +232,7 @@ class DurableBridge:
                  seed: int = 20261212, tamper=None,
                  identity_a: Identity | None = None,
                  identity_b: Identity | None = None):
+        assert_bridge_not_quarantined("SQEIB DurableBridge construction")
         from .bridge import ClassicalChannel
         db_dir = Path(db_dir)
         db_dir.mkdir(parents=True, exist_ok=True)
@@ -251,6 +260,7 @@ class DurableBridge:
         self.channel = ClassicalChannel(tamper=tamper)
 
     def transmit(self, payload: bytes) -> tuple[dict, bool, str]:
+        assert_bridge_not_quarantined("SQEIB durable bridge transmission")
         packet = self.a.emit(payload)          # persisted pre-send
         wire = self.channel.send(packet)
         accepted, reason = self.b.receive(wire)  # persisted on B

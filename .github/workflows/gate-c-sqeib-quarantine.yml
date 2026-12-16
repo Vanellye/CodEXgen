@@ -1,0 +1,29 @@
+name: Gate C SQEIB Core Quarantine
+
+on:
+  push:
+    branches: [audit/gate-c-sqeib-core-guards-20261216]
+  pull_request:
+    paths:
+      - 'language/og/bridge/sqeib/**'
+      - 'language/og/bridge/demo/**'
+      - 'language/og/bridge/tests/**'
+      - '.github/workflows/gate-c-sqeib-quarantine.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-quarantine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile SQEIB sources without executing them
+        run: |
+          python -m py_compile language/og/bridge/sqeib/*.py
+          python -m py_compile language/og/bridge/demo/*.py
+      - name: Run direct-construction and no-side-effect quarantine tests
+        run: python -m unittest discover -s language/og/bridge/tests -p 'test_*.py' -v
