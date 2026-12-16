@@ -1,0 +1,38 @@
+{
+  "policy_id": "SHEBANG-NETWORK-QUARANTINE-2026-12-16",
+  "state": "NETWORK_EXECUTION_DENIED_BY_DEFAULT",
+  "effective_date": "2026-12-16",
+  "scope": [
+    "tracked shebang scripts",
+    "Termux scripts",
+    "CI scripts",
+    "local gateway launchers",
+    "future script adapters"
+  ],
+  "prohibitions": [
+    "No curl or wget response may be piped to sh, bash, or another interpreter.",
+    "No downloaded file may be made executable or launched without independent owner review and pinned digest verification.",
+    "No shebang script may initiate network access unless an exact path, purpose, endpoint, data classification, and read-only scope are approved.",
+    "No script may use runtime eval or dynamic execution of network-sourced content.",
+    "No credentials, tokens, keys, or private audit contents may be sent to remote endpoints by audit scripts."
+  ],
+  "evidence_requirements": [
+    "path",
+    "sha256",
+    "size",
+    "shebang",
+    "network indicators",
+    "remote execution indicators",
+    "git commit",
+    "branch",
+    "scan timestamp UTC",
+    "review decision"
+  ],
+  "quarantine_behavior": "Preserve source bytes and Git history; deny execution of flagged remote-code paths; do not delete, rewrite, or auto-repair evidence.",
+  "allowlist": [],
+  "limitations": [
+    "Repository CI policy is not an operating-system firewall or process supervisor.",
+    "Already-running scripts and remote deployments require separate operator shutdown.",
+    "The inventory tool is offline and read-only; it does not claim a completed scan until run against a checked-out repository."
+  ]
+}
