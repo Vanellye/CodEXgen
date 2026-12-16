@@ -9,6 +9,12 @@ on:
       - 'security/shebang-network-policy.v2.json'
       - 'security/shebang-v2-tests/**'
       - '.github/workflows/shebang-quarantine-v2.yml'
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: Branch ref to inventory from this repository
+        required: true
+        default: main
 
 permissions:
   contents: read
@@ -33,4 +39,62 @@ jobs:
         with:
           name: shebang-network-inventory-v2
           path: artifacts/shebang-inventory-v2.json
+          if-no-files-found: warn
+
+  selected-ref-inventory:
+    name: Inventory ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: main
+            ref: main
+          - name: yoro-og
+            ref: feature/yoro-og-contract-authority-20261212
+          - name: eria-multicurrency
+            ref: feature/eria-multicurrency-pons-transfer-gate
+          - name: gho-cross-integration
+            ref: feature/gho-cross-integration-gate-20261215
+          - name: nos-bridge
+            ref: feature/nos-symbiotic-bridge-foundation
+          - name: ic-yoro-adapters
+            ref: feature/ic-opposition-yoro-adapters
+          - name: yoro-adapter-parser
+            ref: feature/yoro-adapters-grammar-parser
+          - name: og-glyphic-spec
+            ref: feature/og-glyphic-language-spec
+          - name: eria-otto-gates
+            ref: eria/otto-external-action-gates
+          - name: human-approval-gate
+            ref: governance/eria-human-approval-gate
+          - name: red-write-only-security
+            ref: security/red-write-only-ethical-tools
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          path: scanner
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile inventory tool
+        run: python -m py_compile scanner/tools/shebang_quarantine_v2.py
+      - name: Inventory selected branch without executing scripts
+        run: |
+          python scanner/tools/shebang_quarantine_v2.py \
+            --root target \
+            --policy ../scanner/security/shebang-network-policy.v2.json \
+            --output artifacts/shebang-inventory-v2.json \
+            --enforce
+      - name: Upload branch-specific evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shebang-inventory-v2-${{ matrix.name }}
+          path: target/artifacts/shebang-inventory-v2.json
           if-no-files-found: warn
