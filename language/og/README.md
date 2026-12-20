@@ -80,3 +80,8 @@ The candidate profile yoro-star-exchange/1 is implemented alongside the existing
 - The semantic helper assigns constructive roles to signed values, null, void, gaps, missing values, and empty byte sequences while retaining the original value.
 
 See [POSITIVE-POSSIBILITY-V1.md](POSITIVE-POSSIBILITY-V1.md), the shared [vectors](test-vectors/yoro-positive-possibility-v1.tsv), and the JavaScript, Python, and Kotlin implementations. The existing Ɣơ/2: vectors and adapters remain unchanged.
+
+
+## Self-hosting language-family direction
+
+The intended destination is a native, self-hosting Ɣơ toolchain with Yaro and yoro as composable language profiles. The JavaScript, Python, and Kotlin positive-possibility implementations are temporary conformance bridges only; they are not the target adapters. See [SELF-HOSTING-LANGUAGE-FAMILY.md](SELF-HOSTING-LANGUAGE-FAMILY.md) and the provisional [Yaro × yoro seed example](examples/yaro-yoro-crossbreed.seed.og). The seed syntax is illustrative and is not yet compiler-accepted. Do not retire compatibility implementations until the native compiler passes canonical byte-exact validation and two reproducible self-hosted builds. Preserve historical fixtures and decoders.
