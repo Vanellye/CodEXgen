@@ -85,3 +85,5 @@ See [POSITIVE-POSSIBILITY-V1.md](POSITIVE-POSSIBILITY-V1.md), the shared [vector
 ## Self-hosting language-family direction
 
 The intended destination is a native, self-hosting Ɣơ toolchain with Yaro and yoro as composable language profiles. The JavaScript, Python, and Kotlin positive-possibility implementations are temporary conformance bridges only; they are not the target adapters. See [SELF-HOSTING-LANGUAGE-FAMILY.md](SELF-HOSTING-LANGUAGE-FAMILY.md) and the provisional [Yaro × yoro seed example](examples/yaro-yoro-crossbreed.seed.og). The seed syntax is illustrative and is not yet compiler-accepted. Do not retire compatibility implementations until the native compiler passes canonical byte-exact validation and two reproducible self-hosted builds. Preserve historical fixtures and decoders.
+
+The proposed typed crossbreed registry is documented in [DIALECT-CROSSBREEDS.md](DIALECT-CROSSBREEDS.md). It defines Yaro, yoro, Origin, Direction, Intersection, Motion, Composition, and Four-strand lineage as versioned profiles rather than universal glyph meanings.
