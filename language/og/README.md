@@ -66,3 +66,24 @@ The current codec is a data representation utility. It does not:
 - execute, deploy, or transmit generated artifacts.
 
 See the parent specification and Runflow protocol before any expanded compiler work.
+
+
+## Additive positive-possibility exchange profile
+
+The candidate profile yoro-star-exchange/1 is implemented alongside the existing OG/0 and Ɣơ/2: codecs. It does not replace either format.
+
+- Canonical bytes remain immutable.
+- A zero byte becomes one reversible ☆ exchange token.
+- Nonzero bytes remain two-digit hexadecimal tokens.
+- Each zero receives a separate · record bound to the complete source SHA-256 and zero-based byte offset.
+- Decoding checks the profile, token count, token grammar, exact zero-record coverage, provenance, and digest before returning the original bytes.
+- The semantic helper assigns constructive roles to signed values, null, void, gaps, missing values, and empty byte sequences while retaining the original value.
+
+See [POSITIVE-POSSIBILITY-V1.md](POSITIVE-POSSIBILITY-V1.md), the shared [vectors](test-vectors/yoro-positive-possibility-v1.tsv), and the JavaScript, Python, and Kotlin implementations. The existing Ɣơ/2: vectors and adapters remain unchanged.
+
+
+## Self-hosting language-family direction
+
+The intended destination is a native, self-hosting Ɣơ toolchain with Yaro and yoro as composable language profiles. The JavaScript, Python, and Kotlin positive-possibility implementations are temporary conformance bridges only; they are not the target adapters. See [SELF-HOSTING-LANGUAGE-FAMILY.md](SELF-HOSTING-LANGUAGE-FAMILY.md) and the provisional [Yaro × yoro seed example](examples/yaro-yoro-crossbreed.seed.og). The seed syntax is illustrative and is not yet compiler-accepted. Do not retire compatibility implementations until the native compiler passes canonical byte-exact validation and two reproducible self-hosted builds. Preserve historical fixtures and decoders.
+
+The proposed typed crossbreed registry is documented in [DIALECT-CROSSBREEDS.md](DIALECT-CROSSBREEDS.md). It defines Yaro, yoro, Origin, Direction, Intersection, Motion, Composition, and Four-strand lineage as versioned profiles rather than universal glyph meanings.

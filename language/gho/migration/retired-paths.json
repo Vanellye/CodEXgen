@@ -1,0 +1,64 @@
+{
+  "schema": "gho-retirement-ledger/1",
+  "status": "planned-only-no-deletions",
+  "source_snapshot": {
+    "repository": "Vanellye/CodEXgen",
+    "branch": "feature/yoro-adapters-grammar-parser",
+    "commit": "93f4ef96efd36fc89a748b50d7cc8c69ec71a6a4"
+  },
+  "policy": "Retain all Git blobs and historical decoders. Remove from the active package only after T01-T12 pass and exact reviewed approval.",
+  "entries": [
+    {
+      "path": "language/og/javascript/yoro-parser.mjs",
+      "blob_sha": "5438a2f9c320e92b1a3e60bee7be2cc8c214a546",
+      "status": "planned",
+      "replacement": "language/gho/compiler/parser.gho",
+      "gate": "T01,T03,T06,T08,T10"
+    },
+    {
+      "path": "language/og/javascript/yoro-star-codec.mjs",
+      "blob_sha": "d7cbcabc98716d1eb41c0f1513972743302f34cd",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T06,T08,T10"
+    },
+    {
+      "path": "language/og/kotlin/YoroStarCodec.kt",
+      "blob_sha": "1b62d0eac7225b2fd5984f8400295971a0d136bb",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T06,T08,T10"
+    },
+    {
+      "path": "language/og/python/yoro_star_codec.py",
+      "blob_sha": "4c9f0fd067a5398d2c9fbb8148f317290bd79c62",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T06,T08,T10"
+    },
+    {
+      "path": "language/og/javascript/yoro-positive-possibility.mjs",
+      "blob_sha": "48257f0d1db16894a30c8dffaa8a55339a9b1b2d",
+      "source_commit": "cbfcd821ff529d956f4e1bbe1bfb9917cd5dccad",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T05,T06,T08,T10"
+    },
+    {
+      "path": "language/og/python/yoro_positive_possibility.py",
+      "blob_sha": "4aa02b0de25b9cd56a4d610792f0c1bd07d5c475",
+      "source_commit": "cbfcd821ff529d956f4e1bbe1bfb9917cd5dccad",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T05,T06,T08,T10"
+    },
+    {
+      "path": "language/og/kotlin/YoroPositivePossibility.kt",
+      "blob_sha": "99d6b79a50a63821890ca4cb1a069a89f46b3416",
+      "source_commit": "cbfcd821ff529d956f4e1bbe1bfb9917cd5dccad",
+      "status": "planned",
+      "replacement": "language/gho/compiler/codec.gho",
+      "gate": "T02,T03,T05,T06,T08,T10"
+    }
+  ]
+}
