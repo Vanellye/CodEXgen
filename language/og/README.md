@@ -66,3 +66,17 @@ The current codec is a data representation utility. It does not:
 - execute, deploy, or transmit generated artifacts.
 
 See the parent specification and Runflow protocol before any expanded compiler work.
+
+
+## Additive positive-possibility exchange profile
+
+The candidate profile yoro-star-exchange/1 is implemented alongside the existing OG/0 and Ɣơ/2: codecs. It does not replace either format.
+
+- Canonical bytes remain immutable.
+- A zero byte becomes one reversible ☆ exchange token.
+- Nonzero bytes remain two-digit hexadecimal tokens.
+- Each zero receives a separate · record bound to the complete source SHA-256 and zero-based byte offset.
+- Decoding checks the profile, token count, token grammar, exact zero-record coverage, provenance, and digest before returning the original bytes.
+- The semantic helper assigns constructive roles to signed values, null, void, gaps, missing values, and empty byte sequences while retaining the original value.
+
+See [POSITIVE-POSSIBILITY-V1.md](POSITIVE-POSSIBILITY-V1.md), the shared [vectors](test-vectors/yoro-positive-possibility-v1.tsv), and the JavaScript, Python, and Kotlin implementations. The existing Ɣơ/2: vectors and adapters remain unchanged.
