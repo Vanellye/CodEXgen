@@ -1,0 +1,88 @@
+{
+  "manifest_version": "1.0",
+  "status": "recovery-in-progress",
+  "generated_for_branch": "recovery/gho-language-continuity-20261220",
+  "canonical_promotion_authorized": false,
+  "sources": [
+    {
+      "id": "E-001",
+      "repository": "Vanellye/CodEXgen",
+      "commit": "bb17526501c272517a8128ac0114d4dbf734708e",
+      "commit_timestamp": "2026-11-19T19:36:34Z",
+      "path": "language/og/GLYPH-ALPHABET.md",
+      "blob_sha": "05ca439d3cd913140f38213823605084ebf2e4a3",
+      "profile": "og-base5-syllables/0.1",
+      "evidence": "source text inspected",
+      "establishes": [
+        "base-5 digit ordering 0..4",
+        "0=ba, 1=be, 2=bi, 3=bo, 4=bu",
+        "fixed b onset and vowel-distinguished digits",
+        "four digits per byte, most-significant first"
+      ],
+      "does_not_establish": [
+        "historical 16-vowel inventory",
+        "historical 16-consonant inventory",
+        "256 ordered pair table",
+        "11-bit primitive"
+      ]
+    },
+    {
+      "id": "E-002",
+      "repository": "Vanellye/CodEXgen",
+      "commit": "4630453956106ede36d5cf28ae6df0a825344cc7",
+      "commit_timestamp": "2026-11-19T19:36:52Z",
+      "path": "language/og/fixtures/byte-vectors.json",
+      "observed_blob_sha": "8783605409ce607fc464a998c8dfb04fbc3d2d12",
+      "evidence": "fixture text inspected",
+      "does_not_establish": [
+        "historical 16x16 pair ordering",
+        "11-bit primitive"
+      ]
+    },
+    {
+      "id": "E-003",
+      "repository": "Vanellye/CodEXgen",
+      "initial_commit": "fc292e4e15afbab419d0d3973375affe1ef8d07d",
+      "correction_commit": "92fa2c083d002851a23849a8c589f2be0c682b3e",
+      "path": "language/og/GRAMMAR.md",
+      "evidence": "commit history identified; current grammar text inspected"
+    },
+    {
+      "id": "E-004",
+      "repository": "Vanellye/CodEXgen",
+      "branch": "feature/yoro-self-hosting-language-family-20261220",
+      "commit": "0dec370a2d7477cc5d8d21a431783f849d9de4e9",
+      "path": "language/og/SELF-HOSTING-LANGUAGE-FAMILY.md",
+      "evidence": "source text inspected",
+      "status": "experimental architecture proposal"
+    }
+  ],
+  "unresolved": [
+    "ordered-16-vowel-inventory",
+    "ordered-16-consonant-inventory",
+    "256-pair-assignment-table",
+    "11-bit-primitive",
+    "historical-keyboard-order",
+    "archive-member-inventory",
+    "sqlite-language-records"
+  ],
+  "archive_candidates": [
+    {
+      "name": "ERIA-Genesis-Language-Polyglot-SQLite-Sandbox.zip",
+      "located": true,
+      "extracted_and_inspected": false
+    },
+    {
+      "name": "GAMMA-Language-Genesis.zip",
+      "located": true,
+      "extracted_and_inspected": false
+    }
+  ],
+  "policy": [
+    "Preserve historical bytes and source timestamps.",
+    "Do not infer missing symbols or ordering.",
+    "Keep profiles versioned and mutually distinct.",
+    "Record exact source commit, path, blob hash, and retrieval evidence.",
+    "Do not promote, merge, release, or deploy without separate authorization."
+  ]
+}
