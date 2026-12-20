@@ -111,5 +111,14 @@ fun main(args: Array<String>) {
     check(YoroPositivePossibility.interpretSigned(-1).rawValue == -1L)
     check(YoroPositivePossibility.interpretSigned(-1).positiveRole == "boundary-signal")
     check(YoroPositivePossibility.interpretSigned(0).positiveRole == "origin-reference")
+    check(YoroPositivePossibility.interpretState("null").positiveRole == "explicit-absence")
+    check(YoroPositivePossibility.interpretState("void").positiveRole == "intentional-no-return")
+    check(YoroPositivePossibility.interpretState("gap", capacity = 0).positiveRole == "reserved-capacity")
+    check(YoroPositivePossibility.interpretState("missing").positiveRole == "unresolved-input")
+    check(YoroPositivePossibility.interpretState("bytes", bytes = byteArrayOf()).positiveRole == "preserved-empty-content")
+    val forged = YoroPositivePossibility.encode(byteArrayOf(0, 1)).copy(
+        possibilities = listOf(PossibilityRecord("·", "0".repeat(64), 1))
+    )
+    check(runCatching { YoroPositivePossibility.decode(forged) }.isFailure)
     println("Kotlin positive-possibility vectors passed: $count; exhaustive byte round-trips: 256")
 }
