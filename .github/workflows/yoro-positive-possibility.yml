@@ -1,0 +1,44 @@
+name: Yoro positive-possibility parity
+
+on:
+  pull_request:
+    paths:
+      - "language/og/**"
+      - ".github/workflows/yoro-positive-possibility.yml"
+  push:
+    branches:
+      - "feature/yoro-positive-possibility-v1-20261219"
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test language/og/javascript/test-positive-possibility.mjs
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest language/og/tests/test_positive_possibility.py -v
+
+  kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: curl -fsSL https://github.com/JetBrains/kotlin/releases/download/v2.2.20/kotlin-compiler-2.2.20.zip -o /tmp/kotlin.zip && unzip -q /tmp/kotlin.zip -d /tmp/kotlin-dist
+      - run: /tmp/kotlin-dist/kotlinc/bin/kotlinc language/og/kotlin/YoroPositivePossibility.kt -include-runtime -d /tmp/yoro-positive.jar
+      - run: java -jar /tmp/yoro-positive.jar language/og/test-vectors/yoro-positive-possibility-v1.tsv
