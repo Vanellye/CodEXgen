@@ -1,0 +1,22 @@
+# Provisional Yaro × yoro source seed.
+# Illustrative only: not yet accepted by a compiler or frozen as grammar.
+
+language Ɣơ/seed-1
+
+profile Yaro {
+  intent = preserve-and-ascend
+  semantics = annotations
+}
+
+profile yoro {
+  operations = [read, map, verify, emit]
+  effects = none
+}
+
+module YaroYoroExample {
+  fn preserve_origin(input: Bytes) -> Verified<Bytes> {
+    let origin = yoro.read(input)
+    let meaning = Yaro.role(origin, origin-reference)
+    return yoro.verify(origin, meaning)
+  }
+}
