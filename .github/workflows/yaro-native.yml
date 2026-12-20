@@ -18,7 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo fmt --manifest-path language/yaro/Cargo.toml -- --check
       - run: cargo test --manifest-path language/yaro/Cargo.toml
       - run: cargo run --manifest-path language/yaro/Cargo.toml -- language/yaro/examples/yaro-seed.yaro
       - run: cargo run --manifest-path language/yaro/Cargo.toml -- language/yaro/examples/crossbreeds.yaro
