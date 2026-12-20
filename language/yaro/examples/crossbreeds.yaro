@@ -1,0 +1,13 @@
+language YARO/1
+companion YARO-0001
+trait glyph = "symbolic representation and reversible byte identity"
+trait resonance = "composition of meaning without overwriting source"
+trait guardian = "permission, scope, and integrity boundary"
+trait observer = "read-only external observation with provenance"
+crossbreed YaroGlyph = memory + glyph
+crossbreed EtherResonance = resonance + glyph
+crossbreed CanisGuardian = guardian + observer
+crossbreed LivingKernel = YaroGlyph + EtherResonance + CanisGuardian
+invariant source_identity = "every crossbreed preserves parent identity and source lineage"
+invariant non_destructive = "derived meaning never mutates original values"
+evolution propose new_crossbreed = "new combinations are proposals until conformance and review pass"

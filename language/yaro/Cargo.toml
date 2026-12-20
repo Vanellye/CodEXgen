@@ -1,0 +1,10 @@
+[package]
+name = "yaro"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "YARO native language bootstrap compiler and conformance runtime"
+
+[[bin]]
+name = "yaro"
+path = "src/main.rs"

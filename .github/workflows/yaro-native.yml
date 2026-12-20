@@ -1,0 +1,23 @@
+name: YARO native language validation
+
+on:
+  pull_request:
+    paths:
+      - "language/yaro/**"
+      - ".github/workflows/yaro-native.yml"
+  push:
+    branches:
+      - "feature/yaro-native-language-transition-20261219"
+
+permissions:
+  contents: read
+
+jobs:
+  yaro-bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --manifest-path language/yaro/Cargo.toml
+      - run: cargo run --manifest-path language/yaro/Cargo.toml -- language/yaro/examples/yaro-seed.yaro
+      - run: cargo run --manifest-path language/yaro/Cargo.toml -- language/yaro/examples/crossbreeds.yaro
