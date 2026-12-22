@@ -1,6 +1,6 @@
 # Ɣơ Quantum Root Research Profile QBR/0.1
 
-Status: research contract only; not an implemented quantum or hardware security feature.
+Status: research contract with testable provider interfaces; no real hardware or quantum source is integrated.
 Profile identifier: `yoro-quantum-root/0.1`
 Compatibility: additive to Ɣơ runtime and polyform profiles. This profile MUST NOT redefine OG/0, Ɣơ/1, Ɣơ/2, og-nibble-pairs/0.2, Yoro/Yoro-star-exchange, LMC1, or ERIA.
 
@@ -35,7 +35,18 @@ Non-goals include anti-forensics, stealth, evasion of legitimate security monito
 6. **Quantum entropy:** optional provider interface for entropy acquisition, with health tests and documented source provenance. A deterministic test provider is allowed only in tests and MUST be marked as non-physical.
 7. **Policy decision:** fail closed when a policy requires evidence that is absent, stale, invalid, or unsupported.
 
-## 5. Manifest contract
+## 5. Implemented provider contracts
+
+`language/og/runtime/qbr.py` defines typed, side-effect-free adapter boundaries:
+
+- `HardwareIdentityProvider`: fresh challenge, challenge-bound attestation statement, and verification against a configured policy/trust anchor.
+- `QuantumEntropyProvider`: bounded entropy request with source identity, physical-source declaration, and health status.
+- `obtain_verified_attestation`: rejects mismatched challenges, untrusted providers, unsupported formats, software-only evidence when hardware is required, and failed verification.
+- `obtain_entropy`: rejects wrong source identity, wrong output length, unhealthy output, oversized requests, and non-physical test sources when physical entropy is required.
+
+The test suite uses clearly labelled fake providers to exercise acceptance and rejection paths. These tests verify interface behavior only; they do not establish that any physical device or quantum source exists or is secure.
+
+## 6. Manifest contract
 
 A future canonical manifest should contain:
 - schema and profile identifiers;
@@ -48,16 +59,6 @@ A future canonical manifest should contain:
 - creation time and explicit expiry/revocation policy.
 
 The manifest must use a canonical serialization with strict parsing, bounded lengths, duplicate-field rejection, and domain separation. Unknown mandatory fields fail closed. Never embed private signing keys or symmetric encryption keys in source, binaries, manifests, or test fixtures.
-
-## 6. Provider interfaces
-
-The implementation should define protocols, not bespoke cryptography:
-- `SignatureProvider.sign(message, key_ref)` and `verify(message, signature, public_key)`;
-- `AttestationProvider.challenge()` and `verify_attestation(statement, challenge, policy)`;
-- `EntropyProvider.get_bytes(length)` plus source metadata and health status;
-- `BuildProvenanceProvider.describe_build()`.
-
-Provider outputs must be typed, bounded, versioned, and independently testable. Unsupported providers must return an explicit unsupported result, not simulated success.
 
 ## 7. Quantum research boundary
 
@@ -79,20 +80,24 @@ Quantum physical unclonable functions are an experimental research direction. An
 
 ## 9. Promotion rules
 
-QBR/0.1 remains a research contract until the interfaces, implementation, test fixtures, provider evidence, reproducible builds, and review gates are complete. Production deployment requires a separately reviewed release and a verified rollback path. No change to canonical Ɣơ fixtures or existing profile semantics is permitted as part of this work.
+QBR/0.1 remains a research profile until real provider implementations, hardware evidence, test fixtures, reproducible builds, and review gates are complete. Production deployment requires a separately reviewed release and a verified rollback path. No change to canonical Ɣơ fixtures or existing profile semantics is permitted as part of this work.
 
 ## 10. Current implementation status
 
 | Capability | Status |
 |---|---|
-| QBR profile contract | Proposed in this document |
+| QBR/0.1 research profile | Documented |
+| Typed hardware identity provider interface | Implemented; test doubles only |
+| Challenge binding and policy validation | Implemented; test doubles only |
+| Typed entropy provider interface | Implemented; test doubles only |
+| Entropy size, provenance and health checks | Implemented; test doubles only |
 | Quantum entropy hardware | Not implemented |
+| Hardware attestation adapter/trust anchors | Not implemented |
 | QPUF | Research-only; not implemented |
-| Hardware attestation | Not implemented |
 | Post-quantum signature adapter | Not implemented |
 | Canonical signed manifest | Not implemented |
 | Reproducible-build gate for QBR | Not implemented |
 | Confidentiality/key management | Not implemented |
 | Production deployment | Not authorized by this document |
 
-The profile must never describe a proposed interface as an implemented security control.
+The profile must never describe a test double or proposed provider as an implemented physical security control.
