@@ -24,7 +24,6 @@ This seed does not create threads, enforce operating-system resource limits, per
 
 Do not treat this seed as proof of self-maintenance, self-hosting, cryptographic security, or production readiness. Preserve all existing language profiles and canonical fixtures.
 
-
 ## Polyform semantic exchange
 
 The additive `yoro-polyform-exchange/0.1` prototype provides lossless representation transforms:
@@ -42,3 +41,7 @@ The transformations are not semantic equivalence for arbitrary programs. They es
 Unsigned forms detect accidental or unauthenticated modification through the source digest, but a digest alone does not stop an attacker from replacing both data and digest. When a caller supplies an external secret key of at least 32 bytes, the prototype adds HMAC-SHA-256 authentication and rejects altered forms or missing/wrong keys. Keys are never embedded in the form.
 
 This module does not encrypt payloads, hide metadata, or make artifacts undiscoverable. Confidentiality requires a separately reviewed authenticated-encryption envelope, key lifecycle, access control, and auditable authorization. The intended protection is against unauthorized reading and modification—not evasion of legitimate monitoring.
+
+## Quantum Root research profile QBR/0.1
+
+The additive `qbr.py` module defines typed provider contracts for hardware identity attestation and physical entropy. It validates challenge binding, provider identity, policy, source identity, exact output length, and health status. Unit tests use fake providers only. No hardware identity module, quantum random-number generator, post-quantum signature implementation, or QPUF is integrated. See `QUANTUM-ROOT-RESEARCH-0.1.md` for the complete research boundary and promotion gates.
