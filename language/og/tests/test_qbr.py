@@ -93,5 +93,32 @@ class QBRProviderContractTests(unittest.TestCase):
             obtain_entropy(FakeEntropyProvider(physical=True), 4097)
 
 
+    def test_attestation_rejects_non_string_provider_id(self):
+        with self.assertRaises(QBRError):
+            AttestationStatement(7, True, b"C" * 32, b"evidence", "test-format/1")
+
+    def test_attestation_rejects_non_boolean_hardware_flag(self):
+        with self.assertRaises(QBRError):
+            AttestationStatement("provider", "yes", b"C" * 32, b"evidence", "test-format/1")
+
+    def test_policy_rejects_mutable_or_malformed_provider_allowlist(self):
+        with self.assertRaises(QBRError):
+            AttestationPolicy({"provider"})
+        with self.assertRaises(QBRError):
+            AttestationPolicy(frozenset({7}))
+
+    def test_policy_rejects_non_boolean_hardware_requirement(self):
+        with self.assertRaises(QBRError):
+            AttestationPolicy(frozenset({"provider"}), require_hardware_backed=1)
+
+    def test_entropy_rejects_non_string_source_id(self):
+        with self.assertRaises(QBRError):
+            EntropySample(b"x", 9, True, "healthy")
+
+    def test_entropy_rejects_non_boolean_physical_claim(self):
+        with self.assertRaises(QBRError):
+            EntropySample(b"x", "source", "yes", "healthy")
+
+
 if __name__ == "__main__":
     unittest.main()
