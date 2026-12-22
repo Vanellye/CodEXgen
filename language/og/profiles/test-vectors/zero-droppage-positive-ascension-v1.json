@@ -6,7 +6,10 @@
     "exact_numeric_representation": true,
     "zero_collapse": false,
     "event_order": "strictly-increasing-event-index",
-    "numeric_sort": false
+    "source_order_mutated": false,
+    "source_stream_numeric_sort": false,
+    "positive_projection_sort": "exact-rational-ascending",
+    "projection_ties": "stable-source-order"
   },
   "vectors": [
     {
