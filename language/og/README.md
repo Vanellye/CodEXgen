@@ -26,6 +26,7 @@
 - [Compiler roadmap](COMPILER-ROADMAP.md)
 - [Local quickstart](QUICKSTART.md)
 - [Reference codec](reference/og_codec.py)
+- [Runtime seed primitives](runtime/README.md)
 - [Unit tests](tests/test_og_codec.py)
 - [Examples](examples/)
 
