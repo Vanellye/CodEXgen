@@ -6,6 +6,7 @@ This is a pure encoder/decoder prototype. It does not execute code or write file
 from __future__ import annotations
 
 import argparse
+import string
 import sys
 from typing import Iterable
 
@@ -46,6 +47,22 @@ def _glyphs_to_byte(token: str) -> int:
     if value > 255:
         raise OgCodecError("decoded byte exceeds 255")
     return value
+
+
+def _strict_hex_to_bytes(value: str) -> bytes:
+    """Decode compact hexadecimal without whitespace or oversized allocation."""
+    if not isinstance(value, str):
+        raise OgCodecError("hexadecimal input must be text")
+    if len(value) > MAX_BYTES * 2:
+        raise OgCodecError(f"hexadecimal input exceeds the {MAX_BYTES}-byte limit")
+    if len(value) % 2:
+        raise OgCodecError("input must be an even-length hexadecimal string")
+    if any(char not in string.hexdigits for char in value):
+        raise OgCodecError("input must contain only hexadecimal digits")
+    try:
+        return bytes.fromhex(value)
+    except ValueError as exc:
+        raise OgCodecError("input must be an even-length hexadecimal string") from exc
 
 
 def encode(data: bytes) -> str:
@@ -115,17 +132,12 @@ def _cli(argv: Iterable[str] | None = None) -> int:
 
     try:
         if args.command == "encode":
-            try:
-                raw = bytes.fromhex(args.hex_bytes)
-            except ValueError as exc:
-                raise OgCodecError("input must be an even-length hexadecimal string") from exc
-            print(encode(raw))
+            print(encode(_strict_hex_to_bytes(args.hex_bytes)))
+        elif args.document.startswith("OG/0:"):
+            raw = _strict_hex_to_bytes(args.document[5:])
+            print(raw.hex())
         else:
-            if args.document.startswith("OG/0:"):
-                raw = bytes.fromhex(args.document[5:])
-                print(raw.hex())
-            else:
-                print(decode(args.document).hex())
+            print(decode(args.document).hex())
         return 0
     except (OgCodecError, TypeError, ValueError) as exc:
         print(f"og-codec: error: {exc}", file=sys.stderr)

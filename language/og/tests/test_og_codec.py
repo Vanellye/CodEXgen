@@ -1,8 +1,12 @@
+import contextlib
+import io
 import random
 import unittest
 
 from language.og.reference.og_codec import (
+    MAX_BYTES,
     OgCodecError,
+    _cli,
     decode,
     encode,
 )
@@ -33,7 +37,7 @@ class OgCodecTests(unittest.TestCase):
                 self.assertEqual(decode(encode(original)), original)
 
     def test_non_canonical_spacing_rejected(self):
-        encoded = encode(b"\x01").replace(", ", ",")
+        encoded = encode(b"\x01\x02").replace(", ", ",")
         with self.assertRaises(OgCodecError):
             decode(encoded)
 
@@ -53,7 +57,6 @@ class OgCodecTests(unittest.TestCase):
             decode(encoded)
 
     def test_byte_overflow_rejected(self):
-        # uuuu is base-5 624, above the byte range.
         encoded = encode(b"\x01").replace("ba-ba-ba-be", "bu-bu-bu-bu")
         with self.assertRaises(OgCodecError):
             decode(encoded)
@@ -108,10 +111,7 @@ class OgCodecTests(unittest.TestCase):
             decode(extra)
 
     def test_payload_with_invalid_digit_count_rejected(self):
-        encoded = encode(bytes([0])).replace(
-            "ba-ba-ba-ba",
-            "ba-ba-ba",
-        )
+        encoded = encode(bytes([0])).replace("ba-ba-ba-ba", "ba-ba-ba")
         with self.assertRaises(OgCodecError):
             decode(encoded)
 
@@ -119,6 +119,20 @@ class OgCodecTests(unittest.TestCase):
         encoded = encode(bytes([0, 1])).replace(", ", ",  ")
         with self.assertRaises(OgCodecError):
             decode(encoded)
+
+    def test_compact_cli_rejects_oversized_hex_before_decode(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            status = _cli(["decode", "OG/0:" + ("00" * (MAX_BYTES + 1))])
+        self.assertEqual(status, 2)
+        self.assertIn("limit", stderr.getvalue())
+
+    def test_compact_cli_rejects_noncanonical_hex(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            status = _cli(["decode", "OG/0:00 01"])
+        self.assertEqual(status, 2)
+        self.assertIn("hexadecimal", stderr.getvalue())
 
 
 if __name__ == "__main__":
