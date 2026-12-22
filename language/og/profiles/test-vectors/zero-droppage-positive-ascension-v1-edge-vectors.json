@@ -1,0 +1,122 @@
+{
+  "profile": "zero-droppage-positive-ascension/1",
+  "ir": "zero-droppage-positive-ascension-ir/1",
+  "status": "experimental-edge-conformance-vectors",
+  "execution": "declarative-only",
+  "numeric_oracle": "exact-decimal-rational",
+  "vectors": [
+    {
+      "id": "binary32-underflow-risk",
+      "sourceLexeme": "1e-45",
+      "declaredPrecisionBits": 32,
+      "exactValue": "1/10^45",
+      "expected": "DIG_DEEPER",
+      "sourceRetained": true,
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "binary64-underflow-risk",
+      "sourceLexeme": "1e-324",
+      "declaredPrecisionBits": 64,
+      "exactValue": "1/10^324",
+      "expected": "DIG_DEEPER",
+      "sourceRetained": true,
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "below-binary32-quantum",
+      "sourceLexeme": "1/8589934592",
+      "declaredPrecisionBits": 32,
+      "exactValue": "1/2^33",
+      "expected": "DIG_DEEPER",
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "exactly-at-binary32-quantum",
+      "sourceLexeme": "1/4294967296",
+      "declaredPrecisionBits": 32,
+      "exactValue": "1/2^32",
+      "expected": "POSITIVE_BOUNDARY_EQUAL",
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "above-binary32-quantum",
+      "sourceLexeme": "3/8589934592",
+      "declaredPrecisionBits": 32,
+      "exactValue": "3/2^33",
+      "expected": "POSITIVE_ABOVE_QUANTUM",
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "exact-decimal-ordering",
+      "input": ["0.1", "0.09", "0.100", "0.010"],
+      "expectedAscending": ["0.010", "0.09", "0.1", "0.100"],
+      "expectedStableTieGroups": [["0.1", "0.100"]],
+      "sourceOrderMustRemainUnchanged": true
+    },
+    {
+      "id": "same-value-distinct-lexemes",
+      "input": ["1.0", "1.00", "10e-1"],
+      "expectedAscending": ["1.0", "1.00", "10e-1"],
+      "tieOrder": "stable-source-order",
+      "lexemesPreserved": true
+    },
+    {
+      "id": "missing-precision-metadata",
+      "sourceLexeme": "7e-400",
+      "declaredPrecisionBits": null,
+      "expected": "RETAIN_UNRESOLVED",
+      "sourceRetained": true
+    },
+    {
+      "id": "non-finite-value",
+      "sourceLexeme": "NaN",
+      "expected": "REJECT_NON_FINITE_AND_AUDIT"
+    },
+    {
+      "id": "malformed-coefficient",
+      "sourceLexeme": "1..7",
+      "expected": "REJECT_MALFORMED_AND_AUDIT"
+    },
+    {
+      "id": "resource-limit-exceeded",
+      "sourceLexeme": "1e-999999999999999999999",
+      "expected": "RETAIN_UNRESOLVED_NO_TRUNCATION"
+    },
+    {
+      "id": "source-zero-preserved",
+      "sourceLexeme": "0.000",
+      "expected": "SOURCE_ZERO",
+      "lexemePreserved": true
+    },
+    {
+      "id": "negative-never-positive-coerced",
+      "sourceLexeme": "-9e-300",
+      "expected": "NEGATIVE",
+      "signPreserved": true
+    },
+    {
+      "id": "ten-split-does-not-overwrite-zero",
+      "sourceLexeme": "10",
+      "expected": {"kind": "POLARITY_SPLIT", "positiveLane": 1, "negativeLane": 0},
+      "sourceZeroRecordUnchanged": true
+    },
+    {
+      "id": "eleven-incomplete-evidence",
+      "sourceLexeme": "11",
+      "divergence": {"propertyId": "p-11", "sourceReference": "fixture://11", "sourceDigest": null, "ruleVersion": "zero-droppage-positive-ascension/1"},
+      "expected": "REJECT_INCOMPLETE_INDEPENDENT_EVIDENCE"
+    },
+    {
+      "id": "eleven-complete-evidence",
+      "sourceLexeme": "11",
+      "divergence": {"propertyId": "p-11", "sourceReference": "fixture://11", "sourceDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ruleVersion": "zero-droppage-positive-ascension/1"},
+      "expected": "ACCEPT_DIVERGENT_EXCEPTION"
+    },
+    {
+      "id": "ledger-accounting",
+      "counts": {"received": 12, "accepted": 7, "rejected": 2, "unresolved": 3},
+      "expectedInvariant": "received=accepted+rejected+unresolved"
+    }
+  ]
+}
