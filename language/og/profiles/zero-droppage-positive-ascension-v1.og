@@ -1,0 +1,102 @@
+Ɣơ/PROFILE
+id:zero-droppage-positive-ascension/1
+status:EXPERIMENTAL
+parent: pantheon-positive-possibility/1
+authority: independent-successor
+source_mutation:false
+execution:DECLARATIVE_ONLY
+
+[RAW_SOURCE]
+retain_exact_bytes:true
+retain_original_lexeme:true
+retain_sign:true
+retain_scale:true
+retain_source_offset:true
+retain_source_digest:true
+missing_is_not_zero:true
+null_is_not_zero:true
+empty_is_not_zero:true
+zero_is_not_missing:true
+
+[ASCENDING_STREAM]
+source_order_key:event_index
+source_order_rule:STRICTLY_INCREASING
+source_order_mutation:false
+positive_projection:ASCENDING_EXACT_VALUE
+projection_sort:EXACT_RATIONAL_ASCENDING
+projection_ties:STABLE_SOURCE_ORDER
+numeric_sort:true_on_derived_projection_only
+clock_regression:FLAG_AND_PRESERVE
+dropped_candidate_policy:RETAIN_AND_REEVALUATE
+
+[POSITIVE_DOMAIN]
+integer_values:1..9
+fractional_values:EXACT_COEFFICIENT_1..9_WITH_EXPLICIT_SCALE
+rounding:FORBIDDEN
+implicit_zero_substitution:FORBIDDEN
+implicit_sign_change:FORBIDDEN
+
+[SUB_BINARY_RECOVERY]
+comparison:EXACT_RATIONAL
+binary_format:EXPLICIT_IEEE754_BINARY32_OR_BINARY64
+binary32_minimum_positive_subnormal:1/(2^149)
+binary64_minimum_positive_subnormal:1/(2^1074)
+quantum_source:FORMAT_DEFINED_MINIMUM_SUBNORMAL
+precision_bits_are_not_the_underflow_exponent:true
+trigger:POSITIVE_NONZERO_MAGNITUDE_LT_FORMAT_MINIMUM_SUBNORMAL
+marker:DIG_DEEPER
+actions:
+  - retain_original_representation
+  - inspect_exact_coefficient_and_scale
+  - reevaluate_without_rounding
+  - emit_candidate_with_source_provenance
+  - preserve_unresolved_if_not_classifiable
+zero_collapse:FORBIDDEN
+unknown_binary_format:RETAIN_UNRESOLVED
+
+[TEN_BOUNDARY]
+token:10
+meaning:POLARITY_SPLIT
+positive_lane:1
+negative_lane:0
+negative_lane_semantics:POLARITY_SENTINEL_ONLY
+source_zero_semantics:EXPLICIT_SOURCE_ZERO
+source_zero_may_be_rewritten:false
+split_is_not_arithmetic_coercion:true
+
+[DIVERGENT_EXCEPTION]
+token:11
+meaning:ADJACENT_POSITIVE_ONES
+allowed_only_if:INDEPENDENT_DIVERGENCE_EVIDENCE
+required_evidence:
+  - divergence_property_id
+  - source_reference
+  - source_digest
+  - evaluation_rule_version
+without_evidence:REJECT
+all_other_integer_tokens:REJECT_UNLESS_FUTURE_PROFILE
+
+[ZERO_DROPPAGE]
+account_every_input:true
+account_every_output:true
+account_every_rejection:true
+unresolved_is_retained:true
+recovery_is_a_new_event:true
+lineage_is_append_only:true
+
+[FAIL_CLOSED]
+unknown_profile:REJECT
+unknown_token:REJECT
+missing_binary_format:RETAIN_UNRESOLVED
+invalid_digest:REJECT
+ambiguous_divergence:REJECT
+overflow:RETAIN_UNRESOLVED
+non_finite:REJECT
+decoded_content_execution:false
+
+[CONFORMANCE]
+fixtures:test-vectors/zero-droppage-positive-ascension-v1.json
+edge_fixtures:test-vectors/zero-droppage-positive-ascension-v1-edge-vectors.json
+historical_profiles_mutated:false
+runtime_claim:NONE
+promotion_requires:INDEPENDENT_REVIEW_AND_RUNTIME_CONFORMANCE
