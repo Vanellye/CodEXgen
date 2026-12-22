@@ -18,7 +18,7 @@ fields:
   event_index:UNSIGNED_MONOTONIC_INTEGER
   source_offset:OPTIONAL_UNSIGNED_INTEGER
   source_digest:REQUIRED_DIGEST
-  declared_precision_bits:OPTIONAL_UNSIGNED_INTEGER
+  binary_format:OPTIONAL_IEEE754_BINARY32_OR_BINARY64
 
 [TYPE:EXACT_MAGNITUDE]
 fields:
@@ -31,7 +31,7 @@ binary_float_conversion:FORBIDDEN
 [TYPE:EVALUATION]
 fields:
   classification:SOURCE_ZERO|NULL|EMPTY|POSITIVE|NEGATIVE|POLARITY_SPLIT|DIVERGENT|UNRESOLVED|REJECTED
-  marker: NONE|DIG_DEEPER
+  marker:NONE|DIG_DEEPER
   exact_magnitude:OPTIONAL_EXACT_MAGNITUDE
   source_record_ref:REQUIRED_FOR_NONEMPTY_INPUT
   rule_version:REQUIRED
@@ -63,9 +63,12 @@ rules:
   - explicit source zero remains SOURCE_ZERO
   - positive coefficients 1..9 with explicit scale remain exact positive candidates
   - negative sign remains NEGATIVE and is never rewritten positive
-  - compare exact positive magnitude with 1/(2^declared_precision_bits) only when precision metadata exists
-  - when exact positive magnitude is below that quantum, emit DIG_DEEPER and reevaluate from exact source representation
-  - missing precision metadata does not imply zero and yields retained UNRESOLVED when threshold classification is requested
+  - binary32 minimum positive subnormal quantum is exactly 1/(2^149)
+  - binary64 minimum positive subnormal quantum is exactly 1/(2^1074)
+  - select the quantum only from explicit binary_format metadata
+  - positive magnitude below the format quantum emits DIG_DEEPER and is reevaluated from exact source representation
+  - unknown or missing binary format never implies zero; retain UNRESOLVED
+  - equality with the quantum is representable and is not classified below it
   - non-finite and malformed values reject with reason and audit record
 
 [OP:PROJECT_ASCENDING]
@@ -113,8 +116,8 @@ implicit_truncation:FORBIDDEN
 
 [CONFORMANCE_GATE]
 requires:
-  - exact_rational_boundary_vectors
-  - subnormal_and_underflow_vectors
+  - exact_rational_boundary_vectors_for_binary32_and_binary64_subnormals
+  - just_below_equal_and_just_above_minimum_subnormal
   - source_lexeme_and_byte_preservation
   - event_ledger_accounting
   - independent_divergence_evidence_validation
