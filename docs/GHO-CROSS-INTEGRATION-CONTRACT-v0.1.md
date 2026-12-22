@@ -15,6 +15,7 @@ Adapters MUST identify the exact profile in every serialized or exchanged record
 - `yoro-star-v2` / `Ɣơ/2:` — bit-glyph profile.
 - `yoro-star-exchange/1` — exchange-view representation.
 - `pantheon-positive-possibility/1` — semantic metadata layer.
+- `zero-droppage-positive-ascension/1` — experimental, provenance-preserving numeric interpretation layer; not a byte codec and not a replacement for any historical profile.
 
 These profiles are not interchangeable. A consumer MUST reject an unknown profile, unsupported version, malformed prefix, invalid symbol, truncated record, or ambiguous encoding. It MUST NOT guess a fallback profile.
 
