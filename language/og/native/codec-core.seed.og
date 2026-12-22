@@ -9,7 +9,7 @@ module OgByteCodec {
     type Byte = U8;
     type GlyphDigit = U8;
     type ByteGlyph = List<GlyphDigit>;
-    type CodecError = InvalidByte | InvalidGlyph | Overflow | LengthMismatch | ResourceLimit;
+    type CodecError = enum { InvalidByte, InvalidGlyph, Overflow, LengthMismatch, ResourceLimit };
 
     const MAX_BYTES: U32 = 1000000;
     const DIGIT_ZERO: GlyphDigit = 0;
@@ -38,10 +38,10 @@ module OgByteCodec {
             }
         }
         let value: U16 =
-            (digits[0] * 125) +
-            (digits[1] * 25) +
-            (digits[2] * 5) +
-            digits[3];
+            (U16(digits[0]) * 125) +
+            (U16(digits[1]) * 25) +
+            (U16(digits[2]) * 5) +
+            U16(digits[3]);
         if (value > 255) {
             return Err(Overflow);
         }
@@ -52,11 +52,7 @@ module OgByteCodec {
         if (length(input) > MAX_BYTES) {
             return Err(ResourceLimit);
         }
-        let output: List<ByteGlyph> = [];
-        for value in input {
-            output.push(encode_byte(value)?);
-        }
-        return Ok(output);
+        return map(input, encode_byte);
     }
 
     fn decode_payload(input: List<ByteGlyph>, declared_length: U32)
@@ -67,10 +63,6 @@ module OgByteCodec {
         if (length(input) != declared_length) {
             return Err(LengthMismatch);
         }
-        let output: List<Byte> = [];
-        for token in input {
-            output.push(decode_byte(token)?);
-        }
-        return Ok(output);
+        return map(input, decode_byte);
     }
 }
