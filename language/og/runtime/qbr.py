@@ -28,8 +28,12 @@ class AttestationStatement:
     format: str
 
     def __post_init__(self) -> None:
+        if not isinstance(self.provider_id, str) or not isinstance(self.format, str):
+            raise QBRError("attestation provider and format must be strings")
         if not self.provider_id.strip() or not self.format.strip():
             raise QBRError("attestation provider and format must be identified")
+        if not isinstance(self.hardware_backed, bool):
+            raise QBRError("hardware_backed must be a boolean")
         if not isinstance(self.challenge, bytes) or len(self.challenge) < MIN_CHALLENGE_BYTES:
             raise QBRError("attestation challenge must contain at least 32 bytes")
         if not isinstance(self.statement, bytes) or not self.statement:
@@ -44,6 +48,18 @@ class AttestationPolicy:
     accepted_formats: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
+        if not isinstance(self.accepted_providers, frozenset) or any(
+            not isinstance(item, str) or not item.strip()
+            for item in self.accepted_providers
+        ):
+            raise QBRError("accepted_providers must be a frozenset of non-empty strings")
+        if not isinstance(self.accepted_formats, frozenset) or any(
+            not isinstance(item, str) or not item.strip()
+            for item in self.accepted_formats
+        ):
+            raise QBRError("accepted_formats must be a frozenset of non-empty strings")
+        if not isinstance(self.require_hardware_backed, bool):
+            raise QBRError("require_hardware_backed must be a boolean")
         if not self.accepted_providers:
             raise QBRError("at least one trusted provider must be configured")
 
@@ -76,6 +92,10 @@ def obtain_verified_attestation(
     policy: AttestationPolicy,
 ) -> AttestationStatement:
     """Obtain and validate evidence; reject software-only or stale responses."""
+    if not isinstance(policy, AttestationPolicy):
+        raise QBRError("an explicit attestation policy is required")
+    if not isinstance(getattr(provider, "provider_id", None), str) or not provider.provider_id.strip():
+        raise QBRError("provider identity must be a non-empty string")
     challenge = provider.create_challenge()
     if not isinstance(challenge, bytes) or len(challenge) < MIN_CHALLENGE_BYTES:
         raise QBRError("provider returned an invalid challenge")
@@ -106,8 +126,10 @@ class EntropySample:
     def __post_init__(self) -> None:
         if not isinstance(self.data, bytes):
             raise QBRError("entropy data must be bytes")
-        if not self.source_id.strip():
+        if not isinstance(self.source_id, str) or not self.source_id.strip():
             raise QBRError("entropy source must be identified")
+        if not isinstance(self.physical_source, bool):
+            raise QBRError("physical_source must be a boolean")
         if self.health_status not in {"healthy", "failed", "unknown"}:
             raise QBRError("unsupported entropy health status")
 
@@ -130,6 +152,8 @@ def obtain_entropy(
     require_physical: bool = True,
 ) -> EntropySample:
     """Validate provider output; deterministic test sources cannot pass as physical."""
+    if not isinstance(getattr(provider, "source_id", None), str) or not provider.source_id.strip():
+        raise QBRError("entropy provider identity must be a non-empty string")
     if isinstance(length, bool) or not isinstance(length, int):
         raise TypeError("length must be an integer")
     if length < 1 or length > MAX_ENTROPY_BYTES:
