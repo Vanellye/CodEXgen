@@ -1,0 +1,142 @@
+{
+  "profile": "zero-droppage-positive-ascension/1",
+  "status": "experimental-conformance-fixtures",
+  "invariants": {
+    "source_bytes_immutable": true,
+    "exact_numeric_representation": true,
+    "zero_collapse": false,
+    "event_order": "strictly-increasing-event-index",
+    "numeric_sort": false
+  },
+  "vectors": [
+    {
+      "id": "positive-1-through-9",
+      "input": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "expected": "POSITIVE_CANDIDATE",
+      "accepted": true
+    },
+    {
+      "id": "scaled-positive-coefficients",
+      "input": [
+        "1e-3",
+        "9e-12"
+      ],
+      "expected": "POSITIVE_CANDIDATE_WITH_SCALE",
+      "accepted": true,
+      "requiresExactScale": true
+    },
+    {
+      "id": "sub-binary-positive",
+      "input": "1e-40",
+      "declaredPrecisionBits": 32,
+      "expected": "DIG_DEEPER_THEN_POSITIVE_CANDIDATE",
+      "accepted": true,
+      "sourceLexemePreserved": true
+    },
+    {
+      "id": "ten-polarity-split",
+      "input": "10",
+      "expected": {
+        "kind": "POLARITY_SPLIT",
+        "positiveLane": 1,
+        "negativeLane": 0,
+        "negativeLaneIsSentinel": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "eleven-with-divergence",
+      "input": "11",
+      "divergence": {
+        "propertyId": "divergence.fixture.1",
+        "sourceReference": "fixture://divergence/1",
+        "sourceDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ruleVersion": "zero-droppage-positive-ascension/1"
+      },
+      "expected": "DIVERGENT_ADJACENT_ONES",
+      "accepted": true
+    },
+    {
+      "id": "eleven-without-divergence",
+      "input": "11",
+      "expected": "REJECT_MISSING_DIVERGENCE_EVIDENCE",
+      "accepted": false
+    },
+    {
+      "id": "twelve-reserved",
+      "input": "12",
+      "expected": "REJECT_UNASSIGNED_TOKEN",
+      "accepted": false
+    },
+    {
+      "id": "source-zero-retained",
+      "input": "0",
+      "expected": "EXPLICIT_SOURCE_ZERO_UNCHANGED",
+      "accepted": true,
+      "sourceLexemePreserved": true
+    },
+    {
+      "id": "negative-value",
+      "input": "-4",
+      "expected": {
+        "kind": "NEGATIVE_POLARITY",
+        "polaritySentinel": 0,
+        "magnitude": "4"
+      },
+      "accepted": true,
+      "sourceLexemePreserved": true
+    },
+    {
+      "id": "null-distinct",
+      "input": null,
+      "expected": "EXPLICIT_NULL_UNCHANGED",
+      "accepted": true
+    },
+    {
+      "id": "empty-distinct",
+      "input": "",
+      "expected": "EXPLICIT_EMPTY_UNCHANGED",
+      "accepted": true
+    },
+    {
+      "id": "event-order",
+      "input": [
+        {
+          "eventIndex": 1,
+          "value": "9"
+        },
+        {
+          "eventIndex": 2,
+          "value": "1"
+        }
+      ],
+      "expected": "PRESERVE_EVENT_ORDER_NOT_NUMERIC_SORT",
+      "accepted": true
+    },
+    {
+      "id": "duplicate-event-index",
+      "input": [
+        {
+          "eventIndex": 2,
+          "value": "1"
+        },
+        {
+          "eventIndex": 2,
+          "value": "9"
+        }
+      ],
+      "expected": "REJECT_NON_ASCENDING_EVENT_INDEX",
+      "accepted": false
+    }
+  ]
+}
