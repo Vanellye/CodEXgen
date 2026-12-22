@@ -25,7 +25,7 @@
     },
     {
       "id": "below-binary32-quantum",
-      "sourceLexeme": "1/8589934592",
+      "sourceLexeme": "1.16415321826934814453125e-10",
       "declaredPrecisionBits": 32,
       "exactValue": "1/2^33",
       "expected": "DIG_DEEPER",
@@ -33,7 +33,7 @@
     },
     {
       "id": "exactly-at-binary32-quantum",
-      "sourceLexeme": "1/4294967296",
+      "sourceLexeme": "2.3283064365386962890625e-10",
       "declaredPrecisionBits": 32,
       "exactValue": "1/2^32",
       "expected": "POSITIVE_BOUNDARY_EQUAL",
@@ -41,7 +41,7 @@
     },
     {
       "id": "above-binary32-quantum",
-      "sourceLexeme": "3/8589934592",
+      "sourceLexeme": "3.49245965480804443359375e-10",
       "declaredPrecisionBits": 32,
       "exactValue": "3/2^33",
       "expected": "POSITIVE_ABOVE_QUANTUM",
