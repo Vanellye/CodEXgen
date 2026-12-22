@@ -19,9 +19,13 @@ empty_is_not_zero:true
 zero_is_not_missing:true
 
 [ASCENDING_STREAM]
-order_key:event_index
-order_rule:STRICTLY_INCREASING
-numeric_sort:false
+source_order_key:event_index
+source_order_rule:STRICTLY_INCREASING
+source_order_mutation:false
+positive_projection:ASCENDING_EXACT_VALUE
+projection_sort:EXACT_RATIONAL_ASCENDING
+projection_ties:STABLE_SOURCE_ORDER
+numeric_sort:true_on_derived_projection_only
 clock_regression:FLAG_AND_PRESERVE
 dropped_candidate_policy:RETAIN_AND_REEVALUATE
 
