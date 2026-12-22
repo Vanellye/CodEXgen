@@ -6,67 +6,102 @@
   "numeric_oracle": "exact-decimal-rational",
   "vectors": [
     {
-      "id": "binary32-underflow-risk",
+      "id": "binary32-below-minimum-subnormal",
       "sourceLexeme": "1e-45",
-      "declaredPrecisionBits": 32,
+      "binaryFormat": "binary32",
       "exactValue": "1/10^45",
+      "minimumPositiveSubnormal": "1/2^149",
       "expected": "DIG_DEEPER",
       "sourceRetained": true,
       "mustNotBecomeZero": true
     },
     {
-      "id": "binary64-underflow-risk",
-      "sourceLexeme": "1e-324",
-      "declaredPrecisionBits": 64,
-      "exactValue": "1/10^324",
-      "expected": "DIG_DEEPER",
-      "sourceRetained": true,
-      "mustNotBecomeZero": true
-    },
-    {
-      "id": "below-binary32-quantum",
-      "sourceLexeme": "1.16415321826934814453125e-10",
-      "declaredPrecisionBits": 32,
-      "exactValue": "1/2^33",
-      "expected": "DIG_DEEPER",
-      "mustNotBecomeZero": true
-    },
-    {
-      "id": "exactly-at-binary32-quantum",
-      "sourceLexeme": "2.3283064365386962890625e-10",
-      "declaredPrecisionBits": 32,
-      "exactValue": "1/2^32",
+      "id": "binary32-exact-minimum-subnormal",
+      "sourceLexeme": "0.00000000000000000000000000000000000000000000140129846432481707092372958328991613128026194187651577175706828388979108268586060148663818836212158203125",
+      "binaryFormat": "binary32",
+      "exactValue": "1/2^149",
       "expected": "POSITIVE_BOUNDARY_EQUAL",
       "mustNotBecomeZero": true
     },
     {
-      "id": "above-binary32-quantum",
-      "sourceLexeme": "3.49245965480804443359375e-10",
-      "declaredPrecisionBits": 32,
-      "exactValue": "3/2^33",
+      "id": "binary32-above-minimum-subnormal",
+      "sourceLexeme": "2e-45",
+      "binaryFormat": "binary32",
+      "exactValue": "2/10^45",
+      "minimumPositiveSubnormal": "1/2^149",
       "expected": "POSITIVE_ABOVE_QUANTUM",
       "mustNotBecomeZero": true
     },
     {
+      "id": "binary64-below-minimum-subnormal",
+      "sourceLexeme": "1e-324",
+      "binaryFormat": "binary64",
+      "exactValue": "1/10^324",
+      "minimumPositiveSubnormal": "1/2^1074",
+      "expected": "DIG_DEEPER",
+      "sourceRetained": true,
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "binary64-exact-minimum-subnormal",
+      "sourceLexeme": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004940656458412465441765687928682213723650598026143247644255856825006755072702087518652998363616359923797965646954457177309266567103559397963987747960107818781263007131903114045278458171678489821036887186360569987307230500063874091535649843873124733972731696151400317153853980741262385655911710266585566867681870395603106249319452715914924553293054565444011274801297099995419319894090804165633245247571478690147267801593552386115501348035264934720193790268107107491703332226844753335720832431936092382893458368060106011506169809753078342277318329247904982524730776375927247874656084778203734469699533647017972677717585125660551199131504891101451037862738167250955837389733598993664809941164205702637090279242767544565229087538682506419718265533447265625",
+      "binaryFormat": "binary64",
+      "exactValue": "1/2^1074",
+      "expected": "POSITIVE_BOUNDARY_EQUAL",
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "binary64-above-minimum-subnormal",
+      "sourceLexeme": "5e-324",
+      "binaryFormat": "binary64",
+      "exactValue": "5/10^324",
+      "minimumPositiveSubnormal": "1/2^1074",
+      "expected": "POSITIVE_ABOVE_QUANTUM",
+      "mustNotBecomeZero": true
+    },
+    {
+      "id": "missing-binary-format",
+      "sourceLexeme": "7e-400",
+      "binaryFormat": null,
+      "expected": "RETAIN_UNRESOLVED",
+      "sourceRetained": true
+    },
+    {
       "id": "exact-decimal-ordering",
-      "input": ["0.1", "0.09", "0.100", "0.010"],
-      "expectedAscending": ["0.010", "0.09", "0.1", "0.100"],
-      "expectedStableTieGroups": [["0.1", "0.100"]],
+      "input": [
+        "0.1",
+        "0.09",
+        "0.100",
+        "0.010"
+      ],
+      "expectedAscending": [
+        "0.010",
+        "0.09",
+        "0.1",
+        "0.100"
+      ],
+      "expectedStableTieGroups": [
+        [
+          "0.1",
+          "0.100"
+        ]
+      ],
       "sourceOrderMustRemainUnchanged": true
     },
     {
       "id": "same-value-distinct-lexemes",
-      "input": ["1.0", "1.00", "10e-1"],
-      "expectedAscending": ["1.0", "1.00", "10e-1"],
+      "input": [
+        "1.0",
+        "1.00",
+        "10e-1"
+      ],
+      "expectedAscending": [
+        "1.0",
+        "1.00",
+        "10e-1"
+      ],
       "tieOrder": "stable-source-order",
       "lexemesPreserved": true
-    },
-    {
-      "id": "missing-precision-metadata",
-      "sourceLexeme": "7e-400",
-      "declaredPrecisionBits": null,
-      "expected": "RETAIN_UNRESOLVED",
-      "sourceRetained": true
     },
     {
       "id": "non-finite-value",
@@ -98,24 +133,43 @@
     {
       "id": "ten-split-does-not-overwrite-zero",
       "sourceLexeme": "10",
-      "expected": {"kind": "POLARITY_SPLIT", "positiveLane": 1, "negativeLane": 0},
+      "expected": {
+        "kind": "POLARITY_SPLIT",
+        "positiveLane": 1,
+        "negativeLane": 0
+      },
       "sourceZeroRecordUnchanged": true
     },
     {
       "id": "eleven-incomplete-evidence",
       "sourceLexeme": "11",
-      "divergence": {"propertyId": "p-11", "sourceReference": "fixture://11", "sourceDigest": null, "ruleVersion": "zero-droppage-positive-ascension/1"},
+      "divergence": {
+        "propertyId": "p-11",
+        "sourceReference": "fixture://11",
+        "sourceDigest": null,
+        "ruleVersion": "zero-droppage-positive-ascension/1"
+      },
       "expected": "REJECT_INCOMPLETE_INDEPENDENT_EVIDENCE"
     },
     {
       "id": "eleven-complete-evidence",
       "sourceLexeme": "11",
-      "divergence": {"propertyId": "p-11", "sourceReference": "fixture://11", "sourceDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "ruleVersion": "zero-droppage-positive-ascension/1"},
+      "divergence": {
+        "propertyId": "p-11",
+        "sourceReference": "fixture://11",
+        "sourceDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ruleVersion": "zero-droppage-positive-ascension/1"
+      },
       "expected": "ACCEPT_DIVERGENT_EXCEPTION"
     },
     {
       "id": "ledger-accounting",
-      "counts": {"received": 12, "accepted": 7, "rejected": 2, "unresolved": 3},
+      "counts": {
+        "received": 12,
+        "accepted": 7,
+        "rejected": 2,
+        "unresolved": 3
+      },
       "expectedInvariant": "received=accepted+rejected+unresolved"
     }
   ]
