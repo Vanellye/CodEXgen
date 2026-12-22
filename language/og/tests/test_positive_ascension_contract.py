@@ -80,13 +80,14 @@ class PositiveAscensionContractTests(unittest.TestCase):
         self.assertEqual(self.vectors["null-distinct"]["expected"], "EXPLICIT_NULL_UNCHANGED")
         self.assertEqual(self.vectors["empty-distinct"]["expected"], "EXPLICIT_EMPTY_UNCHANGED")
 
-    def test_event_order_is_not_numeric_sort(self):
-        self.assertIn("order_key:event_index", self.profile_text)
-        self.assertIn("numeric_sort:false", self.profile_text)
-        self.assertEqual(
-            self.vectors["event-order"]["expected"],
-            "PRESERVE_EVENT_ORDER_NOT_NUMERIC_SORT",
-        )
+    def test_positive_projection_ascends_without_mutating_source_order(self):
+        self.assertIn("source_order_mutation:false", self.profile_text)
+        self.assertIn("projection_sort:EXACT_RATIONAL_ASCENDING", self.profile_text)
+        self.assertIn("projection_ties:STABLE_SOURCE_ORDER", self.profile_text)
+        vector = self.vectors["event-order"]
+        self.assertEqual(vector["expected"], "ASCENDING_PROJECTION_WITH_SOURCE_ORDER_RETAINED")
+        self.assertEqual(vector["expectedAscendingProjection"], ["1", "9"])
+        self.assertEqual(vector["sourceEventOrderRetained"], [1, 2])
         self.assertFalse(self.vectors["duplicate-event-index"]["accepted"])
 
     def test_every_vector_has_a_unique_id_and_expected_result(self):
