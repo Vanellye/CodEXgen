@@ -120,8 +120,16 @@
           "value": "1"
         }
       ],
-      "expected": "PRESERVE_EVENT_ORDER_NOT_NUMERIC_SORT",
-      "accepted": true
+      "expected": "ASCENDING_PROJECTION_WITH_SOURCE_ORDER_RETAINED",
+      "accepted": true,
+      "expectedAscendingProjection": [
+        "1",
+        "9"
+      ],
+      "sourceEventOrderRetained": [
+        1,
+        2
+      ]
     },
     {
       "id": "duplicate-event-index",
