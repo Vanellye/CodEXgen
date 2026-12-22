@@ -29,6 +29,7 @@ module       = "language", "Ɣơ/native-0.1", ";",
                "module", identifier, "{", { declaration }, "}" ;
 declaration  = type_decl | const_decl | fn_decl | capability_decl ;
 type_decl    = "type", identifier, "=", type_expr, ";" ;
+              (* enum declarations are type expressions *)
 const_decl   = "const", identifier, ":", type_expr, "=", expression, ";" ;
 capability_decl = "capability", identifier, "(", [ type_list ], ")", ";" ;
 fn_decl      = "fn", identifier, "(", [ parameters ], ")", "->", type_expr, block ;
@@ -37,15 +38,17 @@ parameter    = identifier, ":", type_expr ;
 type_list    = type_expr, { ",", type_expr } ;
 type_expr    = identifier | "List", "<", type_expr, ">"
              | "Result", "<", type_expr, ",", type_expr, ">"
-             | "Option", "<", type_expr, ">" ;
+             | "Option", "<", type_expr, ">"
+             | "enum", "{", identifier, { ",", identifier }, "}" ;
 block        = "{", { statement }, "}" ;
 statement    = "let", identifier, ":", type_expr, "=", expression, ";"
              | "return", expression, ";"
              | "if", "(", expression, ")", block, [ "else", block ]
              | "for", identifier, "in", expression, block
              | expression, ";" ;
-expression   = literal | identifier | call | unary | binary | list | "(" , expression , ")" ;
+expression   = literal | identifier | call | index | unary | binary | list | "(" , expression , ")" ;
 call         = identifier, "(", [ arguments ], ")" ;
+index        = expression, "[", expression, "]" ;
 arguments    = expression, { ",", expression } ;
 unary        = ("!" | "-"), expression ;
 binary       = expression, operator, expression ;
@@ -53,7 +56,7 @@ list         = "[", [ arguments ], "]" ;
 literal      = integer | string | "true" | "false" | "☆" | "k" ;
 ```
 
-This grammar is intentionally a first contract draft. Operator precedence, generics, numeric overflow, iteration bounds, error propagation and canonical AST serialization must be fully specified before compiler acceptance.
+This grammar is intentionally a first contract draft. Precedence is: unary; multiplicative (* / %); additive (+ -); comparisons; equality; &&; ||. Binary operators are left-associative. Integer operations are checked for overflow; division by zero is an error. List indexing is zero-based and bounds checked. Iteration order is list order. Built-ins such as length, map, U8, U16, Ok and Err require typed standard-library signatures. Error propagation, generic inference and canonical AST serialization must be fully specified before compiler acceptance.
 
 ## Effect and capability rules
 
