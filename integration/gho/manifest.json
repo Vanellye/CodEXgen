@@ -7,7 +7,13 @@
   },
   "consumer": {
     "name": "CodEXgen",
-    "runtime": ["JavaScript", "Python", "Kotlin", "C99", "Android"],
+    "runtime": [
+      "JavaScript",
+      "Python",
+      "Kotlin",
+      "C99",
+      "Android"
+    ],
     "adapter_revision": "feature/gho-cross-integration-gate-20261215",
     "deployment_status": "CONTRACT_ADDED"
   },
@@ -16,7 +22,8 @@
     "og-nibble-pairs/0.2",
     "yoro-star-exchange/1",
     "pantheon-positive-possibility/1",
-    "yoro-star-v2"
+    "yoro-star-v2",
+    "zero-droppage-positive-ascension/1"
   ],
   "invariants": {
     "source_bytes_immutable": true,
@@ -26,17 +33,26 @@
     "external_actions_default": "read-only"
   },
   "ethical_interlock": {
-    "lifecycle": ["NOTICE", "CONSENT", "SCOPE", "VERIFY", "AUTHORIZE", "ACT", "AUDIT"],
+    "lifecycle": [
+      "NOTICE",
+      "CONSENT",
+      "SCOPE",
+      "VERIFY",
+      "AUTHORIZE",
+      "ACT",
+      "AUDIT"
+    ],
     "verified_in_this_revision": false,
     "reason": "Contract declared; each runtime gate still requires independent implementation and tests."
   },
   "conformance": {
     "fixture_corpus": "test-vectors/pantheon-byte-vectors.tsv",
-    "results": "not-run-in-this-revision",
+    "results": "existing-profile-results-not-reused; positive-ascension-specification-tests-pending-ci",
     "missing_evidence": [
       "Cross-runtime contract tests for the new ethical lifecycle",
       "Termux execution report from the owner's device",
-      "Independent review of Android and native adapter enforcement"
+      "Independent review of Android and native adapter enforcement",
+      "Native .og execution engine and runtime conformance for zero-droppage-positive-ascension/1"
     ]
   },
   "capabilities": {
@@ -45,5 +61,20 @@
     "filesystem_mutation": false,
     "credential_management": false,
     "deployment": false
+  },
+  "experimental_profiles": {
+    "zero-droppage-positive-ascension/1": {
+      "status": "SPECIFICATION_AND_FIXTURES_ADDED; NATIVE_RUNTIME_NOT_IMPLEMENTED",
+      "branch": "feature/zero-droppage-positive-ascension-v1",
+      "scope": "isolated numeric interpretation profile",
+      "source_mutation": false,
+      "runtime_conformance": "not-run",
+      "notes": [
+        "DIG_DEEPER preserves exact source values and reevaluates sub-binary magnitudes without rounding to zero.",
+        "10 is a polarity split; negative-lane zero is a sentinel and never overwrites source zero.",
+        "11 requires independent divergence evidence.",
+        "Only 1..9 are ordinary positive integer candidates; other integer tokens are rejected pending a future profile."
+      ]
+    }
   }
 }
