@@ -130,7 +130,7 @@ class EntropySample:
             raise QBRError("entropy source must be identified")
         if not isinstance(self.physical_source, bool):
             raise QBRError("physical_source must be a boolean")
-        if self.health_status not in {"healthy", "failed", "unknown"}:
+        if not isinstance(self.health_status, str) or self.health_status not in {"healthy", "failed", "unknown"}:
             raise QBRError("unsupported entropy health status")
 
 
