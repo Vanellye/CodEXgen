@@ -1,0 +1,76 @@
+# Ɣơ native codec core — source seed
+# Profile: yoro-native-source/0.1
+# Status: design seed; NOT accepted by an executable compiler yet.
+# OG/0 remains the immutable wire format og-base5-syllables/0.1.
+
+language Ɣơ/native-0.1;
+
+module OgByteCodec {
+    type Byte = U8;
+    type GlyphDigit = U8;
+    type ByteGlyph = List<GlyphDigit>;
+    type CodecError = InvalidByte | InvalidGlyph | Overflow | LengthMismatch | ResourceLimit;
+
+    const MAX_BYTES: U32 = 1000000;
+    const DIGIT_ZERO: GlyphDigit = 0;
+    const DIGIT_ONE: GlyphDigit = 1;
+    const DIGIT_TWO: GlyphDigit = 2;
+    const DIGIT_THREE: GlyphDigit = 3;
+    const DIGIT_FOUR: GlyphDigit = 4;
+
+    fn encode_byte(value: Byte) -> Result<ByteGlyph, CodecError> {
+        let d3: U8 = value / 125;
+        let r3: U8 = value % 125;
+        let d2: U8 = r3 / 25;
+        let r2: U8 = r3 % 25;
+        let d1: U8 = r2 / 5;
+        let d0: U8 = r2 % 5;
+        return Ok([d3, d2, d1, d0]);
+    }
+
+    fn decode_byte(digits: ByteGlyph) -> Result<Byte, CodecError> {
+        if (length(digits) != 4) {
+            return Err(InvalidGlyph);
+        }
+        for digit in digits {
+            if (digit > DIGIT_FOUR) {
+                return Err(InvalidGlyph);
+            }
+        }
+        let value: U16 =
+            (digits[0] * 125) +
+            (digits[1] * 25) +
+            (digits[2] * 5) +
+            digits[3];
+        if (value > 255) {
+            return Err(Overflow);
+        }
+        return Ok(U8(value));
+    }
+
+    fn encode_payload(input: List<Byte>) -> Result<List<ByteGlyph>, CodecError> {
+        if (length(input) > MAX_BYTES) {
+            return Err(ResourceLimit);
+        }
+        let output: List<ByteGlyph> = [];
+        for value in input {
+            output.push(encode_byte(value)?);
+        }
+        return Ok(output);
+    }
+
+    fn decode_payload(input: List<ByteGlyph>, declared_length: U32)
+        -> Result<List<Byte>, CodecError> {
+        if (declared_length > MAX_BYTES) {
+            return Err(ResourceLimit);
+        }
+        if (length(input) != declared_length) {
+            return Err(LengthMismatch);
+        }
+        let output: List<Byte> = [];
+        for token in input {
+            output.push(decode_byte(token)?);
+        }
+        return Ok(output);
+    }
+}
