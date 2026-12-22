@@ -5,6 +5,13 @@ They do not change OG/0, Ɣơ/2, the unresolved Ɣơ/1 authority record, or any 
 fixture. The corpus is a specification-level conformance target, not proof that a
 native .og interpreter exists.
 
+Files:
+- `zero-droppage-positive-ascension-v1.json` — base domain and preservation vectors.
+- `zero-droppage-positive-ascension-v1-edge-vectors.json` — exact-rational boundary,
+  underflow-risk, stable-tie, unresolved, and audit-accounting vectors.
+- `../zero-droppage-positive-ascension-v1-ir.og` — declarative typed IR contract.
+  It is not executable source until a reviewed .og grammar and interpreter exist.
+
 Important distinctions:
 
 - The original source lexeme and bytes remain immutable, including literal zero.
@@ -12,6 +19,8 @@ Important distinctions:
   of source data to numeric zero.
 - `DIG_DEEPER` requests exact, scale-aware reevaluation below a declared binary
   quantum. It must not round a positive value to zero.
+- Numeric comparison is exact rational arithmetic; IEEE-754 conversion is forbidden
+  in the evaluator path. Capacity limits produce retained unresolved records.
 - Original stream order follows strictly increasing event indices and is never mutated.
 - The derived positive projection is sorted by exact numeric value ascending; ties retain source order.
 - `11` requires independently identified divergence evidence. It is rejected
@@ -19,6 +28,7 @@ Important distinctions:
 - Values outside the declared domain are retained or rejected explicitly; they
   are never silently coerced.
 
-The repository's existing Python unittest framework validates fixture integrity
-and profile invariants until a native .og execution engine is independently
-implemented. No runtime or production conformance claim is made here.
+The repository's existing Python unittest framework validates the original profile
+and fixture contract only. It does not execute this IR. Native .og execution,
+edge-vector runtime conformance, and production behavior remain unimplemented and
+must be independently verified before promotion.
