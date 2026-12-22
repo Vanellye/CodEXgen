@@ -49,13 +49,17 @@
     "reason": "Contract declared; each runtime gate still requires independent implementation and tests."
   },
   "conformance": {
-    "fixture_corpus": "test-vectors/pantheon-byte-vectors.tsv",
-    "results": "existing-profile-results-not-reused; positive-ascension-specification-tests-pending-ci",
+    "fixture_corpus": "language/og/profiles/test-vectors/zero-droppage-positive-ascension-v1.json",
+    "edge_fixture_corpus": "language/og/profiles/test-vectors/zero-droppage-positive-ascension-v1-edge-vectors.json",
+    "typed_ir": "language/og/profiles/zero-droppage-positive-ascension-v1-ir.og",
+    "results": "declarative profile tests exist; native runtime and edge-vector execution not run",
     "missing_evidence": [
-      "Cross-runtime contract tests for the new ethical lifecycle",
+      "Native .og parser/interpreter for the positive-ascension IR",
+      "Executable exact-rational edge-vector conformance",
+      "Independent runtime implementation and review",
       "Termux execution report from the owner's device",
       "Independent review of Android and native adapter enforcement",
-      "Native .og execution engine and runtime conformance for zero-droppage-positive-ascension/1"
+      "Target Android runtime integration and device-level persistence tests"
     ]
   },
   "capabilities": {
@@ -67,13 +71,18 @@
   },
   "experimental_profiles": {
     "zero-droppage-positive-ascension/1": {
-      "status": "SPECIFICATION_AND_FIXTURES_ADDED; NATIVE_RUNTIME_NOT_IMPLEMENTED",
+      "status": "EXPERIMENTAL_DECLARATIVE_PROFILE_AND_TYPED_IR; NATIVE_RUNTIME_NOT_IMPLEMENTED",
+      "ir": "language/og/profiles/zero-droppage-positive-ascension-v1-ir.og",
+      "base_vectors": "language/og/profiles/test-vectors/zero-droppage-positive-ascension-v1.json",
+      "edge_vectors": "language/og/profiles/test-vectors/zero-droppage-positive-ascension-v1-edge-vectors.json",
       "branch": "feature/zero-droppage-positive-ascension-v1",
       "scope": "isolated numeric interpretation profile",
       "source_mutation": false,
       "runtime_conformance": "not-run",
       "notes": [
+        "Exact decimal-rational evaluation is specified without host floating-point conversion.",
         "DIG_DEEPER preserves exact source values and reevaluates sub-binary magnitudes without rounding to zero.",
+        "Resource-limit overflow remains unresolved with provenance; it is never truncated.",
         "10 is a polarity split; negative-lane zero is a sentinel and never overwrites source zero.",
         "11 requires independent divergence evidence.",
         "Only 1..9 are ordinary positive integer candidates; other integer tokens are rejected pending a future profile."
