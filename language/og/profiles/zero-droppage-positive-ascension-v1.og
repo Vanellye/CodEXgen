@@ -38,8 +38,12 @@ implicit_sign_change:FORBIDDEN
 
 [SUB_BINARY_RECOVERY]
 comparison:EXACT_RATIONAL
-binary_quantum:1/(2^declared_precision_bits)
-trigger:POSITIVE_NONZERO_MAGNITUDE_LT_BINARY_QUANTUM
+binary_format:EXPLICIT_IEEE754_BINARY32_OR_BINARY64
+binary32_minimum_positive_subnormal:1/(2^149)
+binary64_minimum_positive_subnormal:1/(2^1074)
+quantum_source:FORMAT_DEFINED_MINIMUM_SUBNORMAL
+precision_bits_are_not_the_underflow_exponent:true
+trigger:POSITIVE_NONZERO_MAGNITUDE_LT_FORMAT_MINIMUM_SUBNORMAL
 marker:DIG_DEEPER
 actions:
   - retain_original_representation
@@ -48,6 +52,7 @@ actions:
   - emit_candidate_with_source_provenance
   - preserve_unresolved_if_not_classifiable
 zero_collapse:FORBIDDEN
+unknown_binary_format:RETAIN_UNRESOLVED
 
 [TEN_BOUNDARY]
 token:10
@@ -82,7 +87,7 @@ lineage_is_append_only:true
 [FAIL_CLOSED]
 unknown_profile:REJECT
 unknown_token:REJECT
-missing_precision_metadata:RETAIN_UNRESOLVED
+missing_binary_format:RETAIN_UNRESOLVED
 invalid_digest:REJECT
 ambiguous_divergence:REJECT
 overflow:RETAIN_UNRESOLVED
@@ -91,6 +96,7 @@ decoded_content_execution:false
 
 [CONFORMANCE]
 fixtures:test-vectors/zero-droppage-positive-ascension-v1.json
+edge_fixtures:test-vectors/zero-droppage-positive-ascension-v1-edge-vectors.json
 historical_profiles_mutated:false
 runtime_claim:NONE
 promotion_requires:INDEPENDENT_REVIEW_AND_RUNTIME_CONFORMANCE
