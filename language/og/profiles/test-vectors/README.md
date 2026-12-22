@@ -1,0 +1,24 @@
+# Positive Ascension fixture corpus
+
+These fixtures define the experimental profile `zero-droppage-positive-ascension/1`.
+They do not change OG/0, Ɣơ/2, the unresolved Ɣơ/1 authority record, or any historical
+fixture. The corpus is a specification-level conformance target, not proof that a
+native .og interpreter exists.
+
+Important distinctions:
+
+- The original source lexeme and bytes remain immutable, including literal zero.
+- The `0` in the ten-boundary negative lane is a polarity sentinel, not a rewrite
+  of source data to numeric zero.
+- `DIG_DEEPER` requests exact, scale-aware reevaluation below a declared binary
+  quantum. It must not round a positive value to zero.
+- Stream order follows strictly increasing event indices; values are not sorted
+  numerically.
+- `11` requires independently identified divergence evidence. It is rejected
+  without that evidence.
+- Values outside the declared domain are retained or rejected explicitly; they
+  are never silently coerced.
+
+The repository's existing Python unittest framework validates fixture integrity
+and profile invariants until a native .og execution engine is independently
+implemented. No runtime or production conformance claim is made here.
