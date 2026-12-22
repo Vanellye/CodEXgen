@@ -12,8 +12,8 @@ Important distinctions:
   of source data to numeric zero.
 - `DIG_DEEPER` requests exact, scale-aware reevaluation below a declared binary
   quantum. It must not round a positive value to zero.
-- Stream order follows strictly increasing event indices; values are not sorted
-  numerically.
+- Original stream order follows strictly increasing event indices and is never mutated.
+- The derived positive projection is sorted by exact numeric value ascending; ties retain source order.
 - `11` requires independently identified divergence evidence. It is rejected
   without that evidence.
 - Values outside the declared domain are retained or rejected explicitly; they
