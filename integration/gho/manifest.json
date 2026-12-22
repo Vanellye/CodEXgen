@@ -30,7 +30,10 @@
     "profile_guessing": false,
     "decoded_content_executable_by_default": false,
     "unknown_profile_fails_closed": true,
-    "external_actions_default": "read-only"
+    "external_actions_default": "read-only",
+    "source_order_mutated": false,
+    "positive_projection_sort": "exact-rational-ascending",
+    "projection_ties": "stable-source-order"
   },
   "ethical_interlock": {
     "lifecycle": [
