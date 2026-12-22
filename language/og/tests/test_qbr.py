@@ -115,6 +115,10 @@ class QBRProviderContractTests(unittest.TestCase):
         with self.assertRaises(QBRError):
             EntropySample(b"x", 9, True, "healthy")
 
+    def test_entropy_rejects_non_string_health_status(self):
+        with self.assertRaises(QBRError):
+            EntropySample(b"x", "source", True, ["healthy"])
+
     def test_entropy_rejects_non_boolean_physical_claim(self):
         with self.assertRaises(QBRError):
             EntropySample(b"x", "source", "yes", "healthy")
