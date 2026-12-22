@@ -23,3 +23,22 @@ This seed does not create threads, enforce operating-system resource limits, per
 6. Port the accepted semantics into the minimal systems-language bootstrap, then implement the native Ɣơ compiler and require two byte-identical self-hosted builds.
 
 Do not treat this seed as proof of self-maintenance, self-hosting, cryptographic security, or production readiness. Preserve all existing language profiles and canonical fixtures.
+
+
+## Polyform semantic exchange
+
+The additive `yoro-polyform-exchange/0.1` prototype provides lossless representation transforms:
+
+- **Anagram / permutation:** reorder bytes with a complete, explicit inverse-position map.
+- **Reverse:** a convenience permutation that reverses byte order.
+- **Flip:** bitwise complement each byte; applying the complement again restores it.
+- **Intertwine:** keep multiple named strands independently reversible.
+- **Exchange:** each form restores to the same canonical source byte sequence and is checked against its SHA-256 digest.
+
+The transformations are not semantic equivalence for arbitrary programs. They establish byte-for-byte identity for the supplied payload. A future typed IR must separately prove that source-level rewrites preserve program meaning.
+
+### Tamper resistance and privacy
+
+Unsigned forms detect accidental or unauthenticated modification through the source digest, but a digest alone does not stop an attacker from replacing both data and digest. When a caller supplies an external secret key of at least 32 bytes, the prototype adds HMAC-SHA-256 authentication and rejects altered forms or missing/wrong keys. Keys are never embedded in the form.
+
+This module does not encrypt payloads, hide metadata, or make artifacts undiscoverable. Confidentiality requires a separately reviewed authenticated-encryption envelope, key lifecycle, access control, and auditable authorization. The intended protection is against unauthorized reading and modification—not evasion of legitimate monitoring.
