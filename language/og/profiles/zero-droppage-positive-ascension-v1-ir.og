@@ -1,0 +1,123 @@
+Ɣơ/IR
+id:zero-droppage-positive-ascension-ir/1
+profile:zero-droppage-positive-ascension/1
+status:EXPERIMENTAL
+execution:DECLARATIVE_ONLY
+numeric_model:EXACT_DECIMAL_RATIONAL
+host_float_dependency:false
+source_mutation:false
+
+[TYPE:SOURCE_RECORD]
+fields:
+  source_id:OPAQUE_IDENTIFIER
+  source_bytes:IMMUTABLE_BYTE_SEQUENCE
+  source_lexeme:IMMUTABLE_UTF8
+  sign:EXPLICIT_SIGN
+  coefficient_digits:NONEMPTY_DECIMAL_DIGIT_SEQUENCE
+  decimal_scale:SIGNED_INTEGER
+  event_index:UNSIGNED_MONOTONIC_INTEGER
+  source_offset:OPTIONAL_UNSIGNED_INTEGER
+  source_digest:REQUIRED_DIGEST
+  declared_precision_bits:OPTIONAL_UNSIGNED_INTEGER
+
+[TYPE:EXACT_MAGNITUDE]
+fields:
+  numerator:NONNEGATIVE_ARBITRARY_PRECISION_INTEGER
+  denominator:POSITIVE_ARBITRARY_PRECISION_INTEGER
+invariant:gcd(numerator,denominator)=1
+construction:coefficient_times_power_of_ten_scale
+binary_float_conversion:FORBIDDEN
+
+[TYPE:EVALUATION]
+fields:
+  classification:SOURCE_ZERO|NULL|EMPTY|POSITIVE|NEGATIVE|POLARITY_SPLIT|DIVERGENT|UNRESOLVED|REJECTED
+  marker: NONE|DIG_DEEPER
+  exact_magnitude:OPTIONAL_EXACT_MAGNITUDE
+  source_record_ref:REQUIRED_FOR_NONEMPTY_INPUT
+  rule_version:REQUIRED
+  evidence_refs:APPEND_ONLY_LIST
+  reason_code:REQUIRED
+
+[OP:PARSE_DECIMAL_EXACT]
+input:SOURCE_RECORD
+output:EXACT_MAGNITUDE_OR_UNRESOLVED
+rules:
+  - parse coefficient and scale as decimal strings and signed integer metadata
+  - preserve original lexeme and sign without normalization overwrite
+  - reject malformed digit sequences
+  - retain unresolved when digit or scale limits are exceeded
+  - never route through IEEE754 or host floating-point parsing
+
+[OP:COMPARE_EXACT]
+inputs:EXACT_MAGNITUDE,EXACT_MAGNITUDE
+output:LESS|EQUAL|GREATER
+rules:
+  - compare rational cross-products using arbitrary precision integers
+  - never round, truncate, underflow, or coerce to zero
+  - if implementation capacity is exceeded, return UNRESOLVED with provenance
+
+[OP:EVALUATE_POSITIVE]
+input:SOURCE_RECORD
+output:EVALUATION
+rules:
+  - explicit source zero remains SOURCE_ZERO
+  - positive coefficients 1..9 with explicit scale remain exact positive candidates
+  - negative sign remains NEGATIVE and is never rewritten positive
+  - compare exact positive magnitude with 1/(2^declared_precision_bits) only when precision metadata exists
+  - when exact positive magnitude is below that quantum, emit DIG_DEEPER and reevaluate from exact source representation
+  - missing precision metadata does not imply zero and yields retained UNRESOLVED when threshold classification is requested
+  - non-finite and malformed values reject with reason and audit record
+
+[OP:PROJECT_ASCENDING]
+input:APPEND_ONLY_EVENT_LEDGER
+output:DERIVED_POSITIVE_PROJECTION
+rules:
+  - source ledger order is immutable and indexed strictly increasingly
+  - include only classified positive candidates
+  - sort by exact rational magnitude ascending
+  - preserve stable source order for equal magnitudes
+  - retain unresolved, rejected, null, empty, and source-zero records in audit ledger
+  - projection is derived and never replaces source ledger
+
+[OP:POLARITY_SPLIT]
+trigger:EXACT_TOKEN_10
+output:POLARITY_SPLIT
+positive_lane:1
+negative_lane:0
+negative_lane_role:POLARITY_SENTINEL_ONLY
+source_zero_mutation:false
+arithmetic_coercion:false
+
+[OP:DIVERGENT_EXCEPTION]
+trigger:EXACT_TOKEN_11
+required_independent_evidence:
+  - divergence_property_id
+  - source_reference
+  - source_digest
+  - evaluation_rule_version
+verification:ALL_FIELDS_REQUIRED_AND_CROSS_CHECKED
+missing_or_non_independent_evidence:REJECT_AND_AUDIT
+
+[OP:ACCOUNTING]
+invariant:received=accepted+rejected+unresolved
+recovery_event:APPEND_ONLY
+lineage_mutation:FORBIDDEN
+silent_drop:FORBIDDEN
+
+[RESOURCE_LIMITS]
+max_coefficient_digits:IMPLEMENTATION_DEFINED_AND_VERSIONED
+max_abs_scale:IMPLEMENTATION_DEFINED_AND_VERSIONED
+max_precision_bits:IMPLEMENTATION_DEFINED_AND_VERSIONED
+limit_exceeded:RETAIN_UNRESOLVED
+implicit_truncation:FORBIDDEN
+
+[CONFORMANCE_GATE]
+requires:
+  - exact_rational_boundary_vectors
+  - subnormal_and_underflow_vectors
+  - source_lexeme_and_byte_preservation
+  - event_ledger_accounting
+  - independent_divergence_evidence_validation
+  - deterministic_replay
+  - independent_runtime_implementation
+promotion:BLOCKED_UNTIL_ALL_GATES_PASS
