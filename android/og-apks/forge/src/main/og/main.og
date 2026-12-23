@@ -3,5 +3,6 @@
     "profile=experimental-og-shell-0.1";
     "entry=android-native-activity";
     "wolves=SENTINEL,TRACKER,RESTORER";
-    "telemetry=disabled-until-consent-contract";
+    "artifact_intake=SAF-user-selected-only-not-yet-enabled";
+    "telemetry=local-ring-opt-in-disabled-by-default";
 }
