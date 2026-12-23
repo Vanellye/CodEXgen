@@ -1,0 +1,54 @@
+name: Ɣơ Native APK Shells
+
+on:
+  pull_request:
+    paths:
+      - 'android/og-apks/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/yoro-native-apks.yml'
+  push:
+    branches:
+      - 'build/og-native-apk-shells-20261222'
+    paths:
+      - 'android/og-apks/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/yoro-native-apks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble-three-debug-apks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install pinned Android build tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Assemble all isolated debug APKs
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon -p android/og-apks \
+            :forge:assembleDebug \
+            :aegis:assembleDebug \
+            :omega:assembleDebug
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: yoro-native-debug-apks
+          if-no-files-found: error
+          path: |
+            android/og-apks/forge/build/outputs/apk/debug/forge-debug.apk
+            android/og-apks/aegis/build/outputs/apk/debug/aegis-debug.apk
+            android/og-apks/omega/build/outputs/apk/debug/omega-debug.apk
