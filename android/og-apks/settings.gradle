@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'YoroNativeApks'
+include ':forge', ':aegis', ':omega'
+project(':forge').projectDir = file('forge')
+project(':aegis').projectDir = file('aegis')
+project(':omega').projectDir = file('omega')
