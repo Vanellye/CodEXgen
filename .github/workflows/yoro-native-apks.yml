@@ -42,8 +42,19 @@ jobs:
             android/og-apks/shared/native/telemetry_test.cpp \
             -o /tmp/yoro-telemetry-test
           /tmp/yoro-telemetry-test
+      - name: Verify Android SDK command-line tools
+        run: |
+          test -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --version
       - name: Accept Android SDK licenses
-        run: yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+        shell: bash
+        run: |
+          set +e
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/tmp/yoro-sdk-licenses.log
+          sdk_status=${PIPESTATUS[1]}
+          set -e
+          cat /tmp/yoro-sdk-licenses.log
+          exit "${sdk_status}"
       - name: Install pinned Android build tools
         run: |
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
@@ -54,10 +65,27 @@ jobs:
       - name: Assemble all isolated debug APKs
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon -p android/og-apks \
+          ./gradlew --no-daemon --stacktrace -p android/og-apks \
             :forge:assembleDebug \
             :aegis:assembleDebug \
             :omega:assembleDebug
+      - name: Verify APK identities and hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT="${ANDROID_HOME}/build-tools/35.0.0/aapt"
+          for item in \
+            "forge:com.vanellye.nullvoidforge" \
+            "aegis:com.vanellye.aegisnexus" \
+            "omega:com.vanellye.omegagenesis"; do
+            module="${item%%:*}"
+            expected="${item#*:}"
+            apk="android/og-apks/${module}/build/outputs/apk/debug/${module}-debug.apk"
+            test -s "${apk}"
+            actual=$("${AAPT}" dump badging "${apk}" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+            test "${actual}" = "${expected}"
+            sha256sum "${apk}"
+          done
       - name: Upload debug APKs
         uses: actions/upload-artifact@v4
         with:
