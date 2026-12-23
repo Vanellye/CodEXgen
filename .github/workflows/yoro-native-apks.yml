@@ -1,0 +1,97 @@
+name: Ɣơ Native APK Shells
+
+on:
+  pull_request:
+    paths:
+      - 'android/og-apks/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/yoro-native-apks.yml'
+  push:
+    branches:
+      - 'build/og-native-apk-shells-20261222'
+    paths:
+      - 'android/og-apks/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/workflows/yoro-native-apks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble-three-debug-apks:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test local diagnostics bridge
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror \
+            -I android/og-apks/shared/native \
+            android/og-apks/shared/native/telemetry.cpp \
+            android/og-apks/shared/native/telemetry_test.cpp \
+            -o /tmp/yoro-telemetry-test
+          /tmp/yoro-telemetry-test
+      - name: Verify Android SDK command-line tools
+        run: |
+          test -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --version
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: |
+          set +e
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/tmp/yoro-sdk-licenses.log
+          sdk_status=${PIPESTATUS[1]}
+          set -e
+          cat /tmp/yoro-sdk-licenses.log
+          exit "${sdk_status}"
+      - name: Install pinned Android build tools
+        run: |
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1"
+      - name: Assemble all isolated debug APKs
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace -p android/og-apks \
+            :forge:assembleDebug \
+            :aegis:assembleDebug \
+            :omega:assembleDebug
+      - name: Verify APK identities and hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT="${ANDROID_HOME}/build-tools/35.0.0/aapt"
+          for item in \
+            "forge:com.vanellye.nullvoidforge" \
+            "aegis:com.vanellye.aegisnexus" \
+            "omega:com.vanellye.omegagenesis"; do
+            module="${item%%:*}"
+            expected="${item#*:}"
+            apk="android/og-apks/${module}/build/outputs/apk/debug/${module}-debug.apk"
+            test -s "${apk}"
+            actual=$("${AAPT}" dump badging "${apk}" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
+            test "${actual}" = "${expected}"
+            sha256sum "${apk}"
+          done
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: yoro-native-debug-apks
+          if-no-files-found: error
+          path: |
+            android/og-apks/forge/build/outputs/apk/debug/forge-debug.apk
+            android/og-apks/aegis/build/outputs/apk/debug/aegis-debug.apk
+            android/og-apks/omega/build/outputs/apk/debug/omega-debug.apk
