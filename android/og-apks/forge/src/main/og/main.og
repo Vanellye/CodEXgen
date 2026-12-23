@@ -1,0 +1,7 @@
+§ forge {
+    "Null Void Forge";
+    "profile=experimental-og-shell-0.1";
+    "entry=android-native-activity";
+    "wolves=SENTINEL,TRACKER,RESTORER";
+    "telemetry=disabled-until-consent-contract";
+}
