@@ -1,5 +1,6 @@
 #include <android_native_app_glue.h>
 #include <android/native_window.h>
+#include "telemetry.hpp"
 #include <cstdint>
 
 #ifndef OG_ACCENT
@@ -19,11 +20,34 @@ static void render(ANativeWindow* window) {
     }
     ANativeWindow_unlockAndPost(window);
 }
-static void handle_cmd(android_app* app, int32_t cmd) {
-    if (cmd == APP_CMD_INIT_WINDOW && app->window != nullptr) render(app->window);
+
+static void record(android_app* app, yoro::telemetry::EventKind kind) {
+    auto* diagnostics = static_cast<yoro::telemetry::LocalDiagnostics*>(app->userData);
+    if (diagnostics != nullptr)
+        diagnostics->record(kind, yoro::telemetry::monotonic_time_ns());
 }
+
+static void handle_cmd(android_app* app, int32_t cmd) {
+    switch (cmd) {
+        case APP_CMD_START: record(app, yoro::telemetry::EventKind::ActivityStart); break;
+        case APP_CMD_RESUME: record(app, yoro::telemetry::EventKind::ActivityResume); break;
+        case APP_CMD_PAUSE: record(app, yoro::telemetry::EventKind::ActivityPause); break;
+        case APP_CMD_STOP: record(app, yoro::telemetry::EventKind::ActivityStop); break;
+        case APP_CMD_INIT_WINDOW:
+            record(app, yoro::telemetry::EventKind::WindowReady);
+            if (app->window != nullptr) render(app->window);
+            break;
+        case APP_CMD_LOW_MEMORY: record(app, yoro::telemetry::EventKind::LowMemory); break;
+        case APP_CMD_CONFIG_CHANGED: record(app, yoro::telemetry::EventKind::ConfigurationChanged); break;
+        case APP_CMD_DESTROY: record(app, yoro::telemetry::EventKind::ActivityDestroy); break;
+        default: break;
+    }
+}
+
 void android_main(android_app* app) {
     app_dummy();
+    yoro::telemetry::LocalDiagnostics diagnostics;
+    app->userData = &diagnostics;
     app->onAppCmd = handle_cmd;
     while (true) {
         int events = 0;
