@@ -1,14 +1,14 @@
 /** Ɣơ parser prototype: syntax to AST only; never evaluates source. */
-const tokenPattern = /\\s+|"(?:\\\\.|[^"\\\\])*"|[A-Za-z_][A-Za-z0-9_]*|☆|k|∞|△|§|∴|&|→|[{}(),;=]/uy;
+const tokenPattern = /\s+|"(?:\\.|[^"\\])*"|[A-Za-z_][A-Za-z0-9_]*|☆|k|∞|△|§|∴|&|→|[{}(),;=]/uy;
 export function tokenize(source) {
   const tokens = [];
   let offset = 0;
   while (offset < source.length) {
     tokenPattern.lastIndex = offset;
     const match = tokenPattern.exec(source);
-    if (!match) throw new SyntaxError(`Unexpected character at ${offset}`);
+    if (!match) throw new SyntaxError("Unexpected character at " + offset);
     offset = tokenPattern.lastIndex;
-    if (!/^\\s+$/u.test(match[0])) tokens.push(match[0]);
+    if (!/^\s+$/u.test(match[0])) tokens.push(match[0]);
   }
   return tokens;
 }
@@ -18,7 +18,7 @@ export function parse(source) {
   const peek = () => tokens[i];
   const take = expected => {
     const got = tokens[i++];
-    if (expected !== undefined && got !== expected) throw new SyntaxError(`Expected ${expected}, got ${got}`);
+    if (expected !== undefined && got !== expected) throw new SyntaxError("Expected " + expected + ", got " + got);
     return got;
   };
   const expression = () => {
