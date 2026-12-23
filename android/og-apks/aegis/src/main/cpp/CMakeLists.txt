@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(aegis_native LANGUAGES C CXX)
-set(NATIVE_APP_GLUE_DIR "${ANDROID_NDK}/sources/android/native_app_glue")
+set(NATIVE_APP_GLUE_DIR "${CMAKE_ANDROID_NDK}/sources/android/native_app_glue")
 add_library(android_native_app_glue STATIC "${NATIVE_APP_GLUE_DIR}/android_native_app_glue.c")
 target_include_directories(android_native_app_glue PUBLIC "${NATIVE_APP_GLUE_DIR}")
 add_library(aegis SHARED
