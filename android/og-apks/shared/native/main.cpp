@@ -8,6 +8,7 @@
 
 static void render(ANativeWindow* window) {
     if (window == nullptr) return;
+    if (ANativeWindow_setBuffersGeometry(window, 0, 0, WINDOW_FORMAT_RGBA_8888) != 0) return;
     ANativeWindow_Buffer buffer{};
     if (ANativeWindow_lock(window, &buffer, nullptr) != 0) return;
     const uint32_t color = 0xFF000000u | (static_cast<uint32_t>(OG_ACCENT) & 0x00FFFFFFu);
