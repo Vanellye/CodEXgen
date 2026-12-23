@@ -36,10 +36,10 @@ jobs:
           java-version: '17'
       - name: Test local diagnostics bridge
         run: |
-          g++ -std=c++17 -Wall -Wextra -Werror \\
-            -I android/og-apks/shared/native \\
-            android/og-apks/shared/native/telemetry.cpp \\
-            android/og-apks/shared/native/telemetry_test.cpp \\
+          g++ -std=c++17 -Wall -Wextra -Werror \
+            -I android/og-apks/shared/native \
+            android/og-apks/shared/native/telemetry.cpp \
+            android/og-apks/shared/native/telemetry_test.cpp \
             -o /tmp/yoro-telemetry-test
           /tmp/yoro-telemetry-test
       - name: Accept Android SDK licenses
