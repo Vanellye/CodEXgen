@@ -3,6 +3,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.vanellye.omegagenesis'
     compileSdk 35
+    ndkVersion '27.2.12479018'
     defaultConfig {
         applicationId 'com.vanellye.omegagenesis'
         minSdk 26
