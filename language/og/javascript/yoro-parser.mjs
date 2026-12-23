@@ -1,5 +1,5 @@
 /** Ɣơ parser prototype: syntax to AST only; never evaluates source. */
-const tokenPattern = /\s+|"(?:\\.|[^"\\])*"|☆|k|∞|△|§|∴|&|→|[A-Za-z_][A-Za-z0-9_]*|[{}(),;=]/uy;
+const tokenPattern = /\\s+|"(?:\\\\.|[^"\\\\])*"|[A-Za-z_][A-Za-z0-9_]*|☆|k|∞|△|§|∴|&|→|[{}(),;=]/uy;
 export function tokenize(source) {
   const tokens = [];
   let offset = 0;
@@ -8,7 +8,7 @@ export function tokenize(source) {
     const match = tokenPattern.exec(source);
     if (!match) throw new SyntaxError(`Unexpected character at ${offset}`);
     offset = tokenPattern.lastIndex;
-    if (!/^\s+$/u.test(match[0])) tokens.push(match[0]);
+    if (!/^\\s+$/u.test(match[0])) tokens.push(match[0]);
   }
   return tokens;
 }
@@ -42,6 +42,7 @@ export function parse(source) {
     if (t === "∴") { take(); return { type: "Derived", expression: expression() }; }
     if (t === "§") {
       take(); const name = take();
+      if (!name || !/^[A-Za-z_][A-Za-z0-9_]*$/u.test(name)) throw new SyntaxError("Expected scope identifier");
       take("{"); const body = [];
       while (peek() !== "}") {
         if (peek() === undefined) throw new SyntaxError("Unclosed scope");
