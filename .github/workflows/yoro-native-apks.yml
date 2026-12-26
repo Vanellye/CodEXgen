@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - 'build/og-native-apk-shells-20261222'
+      - 'build/individual-reprogrammed-apks-20261226'
     paths:
       - 'android/og-apks/**'
       - 'gradle/**'
