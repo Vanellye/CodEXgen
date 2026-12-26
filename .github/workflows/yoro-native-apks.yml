@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - 'build/og-native-apk-shells-20261222'
+      - 'build/individual-reprogrammed-apks-20261226'
     paths:
       - 'android/og-apks/**'
       - 'gradle/**'
@@ -62,14 +63,14 @@ jobs:
             "build-tools;35.0.0" \
             "ndk;27.2.12479018" \
             "cmake;3.22.1"
-      - name: Assemble all isolated debug APKs
+      - name: Recompile all three APKs from source
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace -p android/og-apks \
+          ./gradlew --no-daemon --stacktrace -p android/og-apks clean \
             :forge:assembleDebug \
             :aegis:assembleDebug \
             :omega:assembleDebug
-      - name: Verify APK identities and hashes
+      - name: Verify APK identities, native libraries, and hashes
         shell: bash
         run: |
           set -euo pipefail
@@ -84,14 +85,28 @@ jobs:
             test -s "${apk}"
             actual=$("${AAPT}" dump badging "${apk}" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")
             test "${actual}" = "${expected}"
+            unzip -l "${apk}" | grep -q 'lib/arm64-v8a/lib'
+            echo "Verified ${module}: ${expected}"
             sha256sum "${apk}"
           done
-      - name: Upload debug APKs
+      - name: Upload Null Void Forge APK
         uses: actions/upload-artifact@v4
         with:
-          name: yoro-native-debug-apks
+          name: null-void-forge-debug-apk
           if-no-files-found: error
-          path: |
-            android/og-apks/forge/build/outputs/apk/debug/forge-debug.apk
-            android/og-apks/aegis/build/outputs/apk/debug/aegis-debug.apk
-            android/og-apks/omega/build/outputs/apk/debug/omega-debug.apk
+          path: android/og-apks/forge/build/outputs/apk/debug/forge-debug.apk
+          compression-level: 0
+      - name: Upload Aegis Nexus APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-nexus-debug-apk
+          if-no-files-found: error
+          path: android/og-apks/aegis/build/outputs/apk/debug/aegis-debug.apk
+          compression-level: 0
+      - name: Upload Omega Genesis APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-genesis-debug-apk
+          if-no-files-found: error
+          path: android/og-apks/omega/build/outputs/apk/debug/omega-debug.apk
+          compression-level: 0
