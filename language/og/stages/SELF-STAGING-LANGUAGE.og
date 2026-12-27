@@ -1,0 +1,21 @@
+Ɣơ og/skew-1
+name: Ɣơ Self-Staging Language
+status: design-stage, awaiting-human-verification
+ancestry: og-q-native d10798c9, zero-droppage, positive-ascending
+law: copy-and-set, blueflame-diagnosis, ethics-tethered
+
+stage-1: language writes candidate modules in Ɣơ/.og only
+stage-2: candidate compiles with ogc.wasm, tests must pass
+stage-3: ancestry receipt hash-chained, supersede never erase
+stage-4: quarantine until Tucker human verification
+stage-5: verified candidate breeds next generation, self-rebuild byte-check
+
+features:
+- self-writing: templates + mutation within ethics, diagnosis not fire
+- self-staging: draft -> test -> receipt -> quarantine -> verified
+- replacement path: adapters from legacy languages into .og, legacy preserved
+- quantum roots: simulated qubits now (h x z s cx measure undo), real QPU only named+approved
+- speed: wasm native, zero-droppage split 3d/4d, no step limit in compiled code (untrusted never run)
+
+honest-limit: design contract, not yet executing self-writing; interpreter/compiler seed verified
+gate: Tucker verification before any candidate becomes baseline
