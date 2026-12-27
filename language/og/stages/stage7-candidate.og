@@ -1,0 +1,9 @@
+fn main() {
+  let st = q_cx(q_h(q_new(2), 0), 0, 1);
+  let a = q_measure(st, 0, 1);
+  let b = q_measure(a[1], 1, 6);
+  if a[0] != b[0] { return fail("stage7 bell failed"); }
+  let done = write(utf8("ok stage7 live candidate
+"));
+  return 0;
+}
