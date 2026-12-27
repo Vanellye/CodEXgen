@@ -2,7 +2,7 @@ name: Yaero parser conformance
 on:
   push:
     branches:
-      - feature/yaero-parser-conformance-phase1
+      - 'feature/yaero-*'
   pull_request:
     paths:
       - "language/yaero/**"
@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: "22"
       - name: Run parser conformance tests
-        run: node --test language/yaero/javascript/parser.test.mjs
+        run: node --test language/yaero/javascript/*.test.mjs
