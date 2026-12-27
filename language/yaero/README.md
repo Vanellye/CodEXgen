@@ -19,6 +19,6 @@ The word *atomic* describes software semantics and transaction boundaries. It do
 
 The Ɣơ/2 reversible byte profile and experimental JavaScript parser are the compatibility foundation. Ŷæṛö adds the source-analysis, IR, reversible grammar, and migration architecture without replacing historical formats.
 
-The reversible and quantum-aware grammar is an additive draft profile. It specifies typed states, inverse operations, tensor composition, superposition, and explicit measurement barriers. It is a language specification proposal, not a claim that a complete compiler or hardware backend exists.
+The reversible and quantum-aware grammar is an additive draft profile. A first non-evaluating JavaScript parser now covers a subset of the grammar, emits source-spanned AST nodes, and has an initial Node test suite. Typed semantic validation, the full grammar, optimizer, simulator, and hardware adapters remain pending. See [Implementation and deployment sequence](IMPLEMENTATION-DEPLOYMENT-SEQUENCE.md) for release gates.
 
 See [Atomic IR](ATOMIC-IR.md), [Reversible and quantum-aware grammar](REVERSIBLE-QUANTUM-GRAMMAR.md), [Legacy migration](LEGACY-MIGRATION.md), and [Quantum analysis](QUANTUM-ANALYSIS.md).
