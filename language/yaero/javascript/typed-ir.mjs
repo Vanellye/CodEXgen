@@ -54,6 +54,11 @@ function infer(expr,env,diagnostics) {
       return value ?? {kind:"Unknown"};
     }
     case "Index": {
+      if (expr.target?.type === "Identifier" && ["zero_state","basis_state"].includes(expr.target.name)) {
+        const n=expr.indices.length===1 ? expr.indices[0]?.value : null;
+        if (!Number.isSafeInteger(n)||n<1) diagnostics.push(fail("E_STATE_DIMENSION","State constructor requires a positive integer register size",spanOf(expr)));
+        return {kind:"State",of:"Register",qubits:Number.isSafeInteger(n)?n:null};
+      }
       const base=infer(expr.target,env,diagnostics);
       const indices=expr.indices.map(x=>infer(x,env,diagnostics));
       if (base.kind !== "Register") diagnostics.push(fail("E_INDEX_TYPE","Only a Register can be indexed",spanOf(expr)));
@@ -116,8 +121,9 @@ function lowerStatement(stmt,env,diagnostics,options) {
       return [{kind:"Bind",name:stmt.name,valueType:declared,value:lowerExpression(stmt.value),sourceSpan:spanOf(stmt)}];
     }
     case "Apply": {
-      const op=stmt.operation?.name;
+      const op=stmt.operation?.name ?? stmt.operation?.value?.name;
       const targetType=infer(stmt.target,env,diagnostics);
+      if (stmt.operation?.type === "Inverse") infer(stmt.operation,env,diagnostics);
       const arity=GATE_ARITY[op];
       if (!arity) diagnostics.push(fail("E_GATE_UNREGISTERED","Gate has no registered semantic contract: "+(op??"<expression>"),spanOf(stmt)));
       if (arity===1 && targetType.kind!=="Qubit") diagnostics.push(fail("E_GATE_TARGET","Single-qubit gate requires one indexed qubit",spanOf(stmt.target)));
@@ -159,6 +165,12 @@ function lowerExpression(expr) {
 export function optimizeReversible(ir) {
   const diagnostics=[], optimized=[];
   for(const node of ir.body) {
+    if (node.kind === "Scope") {
+      const nested=optimizeReversible({ ...ir, body:node.body });
+      diagnostics.push(...nested.optimization.diagnostics);
+      optimized.push({ ...node, body:nested.body });
+      continue;
+    }
     const prev=optimized[optimized.length-1];
     if(node.kind==="ApplyGate"&&prev?.kind==="ApplyGate"&&node.gate===prev.gate&&SELF_INVERSE.has(node.gate)&&canonicalSerialize(node.targets)===canonicalSerialize(prev.targets)&&!node.inverse&&!prev.inverse) {
       optimized.pop();
