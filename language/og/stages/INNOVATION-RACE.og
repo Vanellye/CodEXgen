@@ -1,0 +1,8 @@
+Ɣơ og/skew-1
+stage3: self-writing candidate cdcef3be, ran ok, 0.052s
+buddy-mcp: og_compile_run tool design, quarantine, Tucker gate
+legacy-adapters: JS/Python/Kotlin -> .og, legacy preserved zero droppage
+bench: native wasm stage3 52ms local
+quantum: gates h x z s cx measure undo simulated, QPU named+approved only
+safety: memory-free + step-limit design owed, untrusted never run
+gate: human verification before baseline/PR
