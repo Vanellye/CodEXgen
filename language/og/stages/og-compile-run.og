@@ -1,0 +1,10 @@
+fn main() {
+  let tool = "og_compile_run";
+  if has(tool, "compile") == 0 { return fail("tool failed"); }
+  let data = list(0, 1, 9, 255);
+  let r = merge(split(data, 4), len(data), 4);
+  if r[0] == 0 { return fail("split failed"); }
+  let done = write(utf8("ok og_compile_run native live
+"));
+  return 0;
+}

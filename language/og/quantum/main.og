@@ -1,0 +1,5 @@
+# The compiler as a command: source text on standard input, WebAssembly on standard output.
+fn main() {
+  let done = write(build(text(read())));
+  return 0;
+}

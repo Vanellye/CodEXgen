@@ -1,0 +1,10 @@
+fn stage_one() {
+  let data = list(1, 2, 3, 0, 255);
+  let r = merge(split(data, 3), len(data), 3);
+  if r[0] == 0 { return fail("stage1 split failed"); }
+  let st = q_h(q_new(1), 0);
+  let m = q_measure(st, 0, 0);
+  let done = write(utf8("ok stage1 self-staged candidate\n"));
+  return 0;
+}
+fn main() { return stage_one(); }

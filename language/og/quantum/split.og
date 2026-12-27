@@ -1,0 +1,57 @@
+# Split bytes into a 3D or 4D workspace and back. A cell is list(position, symbol).
+# Zero droppage: a zero bit is a stored cell. Merge returns list(1, bytes), or list(0) if damaged.
+fn coord(i, dims) {
+  let point = list();
+  for axis in 0 .. dims {
+    let value = 0;
+    let scale = 1;
+    let n = i;
+    let pos = 0;
+    repeat {
+      if pos % dims == axis {
+        let value = value + n % 2 * scale;
+        let scale = scale * 2;
+      }
+      let n = n / 2;
+      let pos = pos + 1;
+    } until n == 0 max 60;
+    let point = push(point, value);
+  }
+  return point;
+}
+fn split(bytes, dims) {
+  let cells = list();
+  for i in 0 .. len(bytes) {
+    let weight = 128;
+    for j in 0 .. 8 {
+      let symbol = "☆";
+      if bytes[i] / weight % 2 == 1 { let symbol = "k"; }
+      let cells = push(cells, list(coord(i * 8 + j, dims), symbol));
+      let weight = weight / 2;
+    }
+  }
+  return cells;
+}
+fn same_list(a, b) {
+  if len(a) != len(b) { return 0; }
+  for i in 0 .. len(a) { if a[i] != b[i] { return 0; } }
+  return 1;
+}
+fn merge(cells, length, dims) {
+  if len(cells) != length * 8 { return list(0); }
+  let bytes = list();
+  let value = 0;
+  for i in 0 .. len(cells) {
+    let cell = cells[i];
+    if same_list(cell[0], coord(i, dims)) == 0 { return list(0); }
+    let bit = 0;
+    if cell[1] == "k" { let bit = 1; }
+    if bit == 0 { if cell[1] != "☆" { return list(0); } }
+    let value = value * 2 + bit;
+    if i % 8 == 7 {
+      let bytes = push(bytes, value);
+      let value = 0;
+    }
+  }
+  return list(1, bytes);
+}

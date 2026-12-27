@@ -1,0 +1,8 @@
+fn main() {
+  let data = list(0, 5, 9, 255);
+  let r = merge(split(data, 3), len(data), 3);
+  if r[0] == 0 { return fail("stage5 failed"); }
+  let done = write(utf8("ok stage5 live candidate
+"));
+  return 0;
+}

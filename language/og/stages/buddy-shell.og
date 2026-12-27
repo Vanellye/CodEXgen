@@ -1,0 +1,11 @@
+fn q() { return text(list(34)); }
+fn jt(a, b) { return text(join(utf8(a), utf8(b))); }
+fn main() {
+  let req = text(read());
+  if has(req, "/") {
+    let sent = write(utf8(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt("{", q()), "jsonrpc"), q()), ":"), q()), "2.0"), q()), ","), q()), "id"), q()), ":2,"), q()), "result"), q()), ":{"), q()), "tools"), q()), ":[{"), q()), "name"), q()), ":"), q()), "og_compile_run"), q()), ","), q()), "description"), q()), ":"), q()), "Native compile run"), q()), ","), q()), "inputSchema"), q()), ":{"), q()), "type"), q()), ":"), q()), "object"), q()), ","), q()), "properties"), q()), ":{}}}]}}\n")));
+    return 0;
+  }
+  let sent = write(utf8(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt(jt("{", q()), "jsonrpc"), q()), ":"), q()), "2.0"), q()), ","), q()), "id"), q()), ":1,"), q()), "result"), q()), ":{"), q()), "protocolVersion"), q()), ":"), q()), "2025-06-18"), q()), ","), q()), "capabilities"), q()), ":{"), q()), "tools"), q()), ":{}},"), q()), "serverInfo"), q()), ":{"), q()), "name"), q()), ":"), q()), "buddy-og-native"), q()), ","), q()), "version"), q()), ":"), q()), "1.0.0"), q()), "}}}\n")));
+  return 0;
+}

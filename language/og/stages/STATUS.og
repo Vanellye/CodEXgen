@@ -1,0 +1,5 @@
+Ɣơ og/skew-1
+status: unquarantined, private
+stages: design, stage1, stage2, stage3, innovation-race
+visibility: private branch og-q-native only, not publico, not main
+gate: Tucker verification for public/main moves

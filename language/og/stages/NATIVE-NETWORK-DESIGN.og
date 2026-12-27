@@ -1,0 +1,9 @@
+Ɣơ og/skew-1
+native: .og + ogc.wasm + wasmtime, no Java, no JS
+inside: compiler, runtime, split/merge, quantum simulated
+out: Buddy MCP calls native tool, receipts ancestry
+over: branch og-q-native, PR 159
+under: zero-droppage base64 transport, hash verified
+through-network: private stages, Tucker gate public/main
+speed: wasm native, less processing, bench 52ms stage3
+honest: MCP Java host shell still on phone until native host replaces it; tool core native live

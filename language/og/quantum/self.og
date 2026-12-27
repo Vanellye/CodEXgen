@@ -1,0 +1,226 @@
+# The self-hosting compiler: Ɣơ (numbers, text, lists) to WebAssembly.
+# Needs lex.og, parse.og, compile.og and runtime.og. A number n is stored as 2n+1.
+fn raw(n) { return join(list(66), sleb(n)); }
+fn untag(c) { return join(c, join(raw(1), list(135))); }
+fn retag(c) { return join(c, join(raw(1), join(list(134), join(raw(1), list(132))))); }
+# functions 0 to 2 are imported from the system, so the program's own start at 3
+fn call_named(c, wanted, names) { return join(c, join(list(16), leb(position(names, wanted) + 3))); }
+fn builtin(w) {
+  if w == "len" { return "rt_len"; }
+  if w == "slice" { return "rt_slice"; }
+  if w == "has" { return "rt_has"; }
+  if w == "push" { return "rt_push"; }
+  if w == "join" { return "rt_join"; }
+  if w == "utf8" { return "rt_utf8"; }
+  if w == "code" { return "rt_code"; }
+  if w == "fail" { return "rt_fail"; }
+  if w == "read" { return "rt_read"; }
+  if w == "write" { return "rt_out"; }
+  if w == "text" { return "rt_text"; }
+  if w == "random" { return "rt_random"; }
+  return w;
+}
+fn s_values(items, locals, names, arities) {
+  let c = list();
+  for i in 0 .. len(items) { let c = join(c, s_value(items[i], locals, names, arities)); }
+  return c;
+}
+# a new object, then one append per item; items is a list of code sequences
+fn s_build(maker, items, names) {
+  let c = call_named(raw(2 * len(items) + 1), maker, names);
+  for i in 0 .. len(items) { let c = call_named(join(c, items[i]), "rt_app", names); }
+  return c;
+}
+# call an imported function: every argument and the result are 32-bit
+fn s_system(id, args) {
+  let c = list();
+  for i in 0 .. len(args) { let c = join(c, join(untag(args[i]), list(167))); }
+  return retag(join(c, list(16, id, 173)));
+}
+fn s_raw_word(w, args, names) {
+  if w == "__fd_read" { return s_system(0, args); }
+  if w == "__fd_write" { return s_system(1, args); }
+  if w == "__random" { return s_system(2, args); }
+  if w == "__load8" { return retag(join(untag(args[0]), list(167, 49, 0, 0))); }
+  if w == "__load_raw" { return retag(join(untag(args[0]), list(167, 41, 3, 0))); }
+  if w == "__store8" {
+    let c = join(untag(args[0]), list(167));
+    return join(join(c, untag(args[1])), join(list(60, 0, 0), raw(1)));
+  }
+  if w == "__store_raw" {
+    let c = join(untag(args[0]), list(167));
+    return join(join(c, untag(args[1])), join(list(55, 3, 0), raw(1)));
+  }
+  if w == "__trap" { return list(0); }
+  if w == "__load" { return join(untag(args[0]), list(167, 41, 3, 0)); }
+  if w == "__store" {
+    let c = join(untag(args[0]), list(167));
+    return join(join(c, args[1]), join(list(55, 3, 0), raw(1)));
+  }
+  if w == "__isnum" { return retag(join(args[0], join(raw(1), list(131)))); }
+  if w == "__ptr" { return retag(args[0]); }
+  if w == "__obj" { return untag(args[0]); }
+  if w == "__same" { return retag(join(join(args[0], args[1]), list(81, 173))); }
+  return fail("unknown raw word");
+}
+fn s_value(e, locals, names, arities) {
+  let kind = e[0];
+  if kind == "lit" {
+    let w = e[1];
+    if code(slice(w, 0, 1)) == 34 {
+      let chars = list();
+      for i in 1 .. len(w) - 1 { let chars = push(chars, raw(2 * code(w[i]) + 1)); }
+      return s_build("rt_str", chars, names);
+    }
+    return raw(2 * number(w) + 1);
+  }
+  if kind == "var" { return get(position(locals, e[1])); }
+  if kind == "index" {
+    let c = join(get(position(locals, e[1])), s_value(e[2], locals, names, arities));
+    return call_named(c, "rt_at", names);
+  }
+  if kind == "bin" {
+    let op = e[1];
+    let a = s_value(e[2], locals, names, arities);
+    let b = s_value(e[3], locals, names, arities);
+    let c = join(a, b);
+    if op == "+" { return join(push(c, 124), join(raw(1), list(125))); }
+    if op == "-" { return join(push(c, 125), join(raw(1), list(124))); }
+    if op == "==" { return call_named(c, "rt_eq", names); }
+    if op == "!=" { return join(call_named(c, "rt_eq", names), join(raw(2), list(133))); }
+    if op == "<" { return retag(join(c, list(83, 173))); }
+    let both = join(untag(a), untag(b));
+    if op == "*" { return retag(push(both, 126)); }
+    if op == "/" { return retag(push(both, 127)); }
+    if op == "%" { return retag(push(both, 129)); }
+    return fail("unknown operator");
+  }
+  let w = e[1];
+  let given = e[2];
+  if w == "list" {
+    let items = list();
+    for i in 0 .. len(given) { let items = push(items, s_value(given[i], locals, names, arities)); }
+    return s_build("rt_list", items, names);
+  }
+  if slice(w, 0, 2) == "__" {
+    let args = list();
+    for i in 0 .. len(given) { let args = push(args, s_value(given[i], locals, names, arities)); }
+    return s_raw_word(w, args, names);
+  }
+  let target = position(names, builtin(w));
+  if len(given) != arities[target] { return fail("wrong number of values"); }
+  return join(s_values(given, locals, names, arities), join(list(16), leb(target + 3)));
+}
+fn s_body(body, locals, names, arities, free) {
+  let c = list();
+  for i in 0 .. len(body) {
+    let r = s_one(body[i], locals, names, arities, free);
+    let c = join(c, r[0]);
+    let free = r[1];
+  }
+  return list(c, free);
+}
+fn s_one(s, locals, names, arities, free) {
+  let kind = s[0];
+  if kind == "let" {
+    return list(join(s_value(s[2], locals, names, arities), set(position(locals, s[1]))), free);
+  }
+  if kind == "return" { return list(push(s_value(s[1], locals, names, arities), 15), free); }
+  if kind == "if" {
+    let c = join(s_value(s[1], locals, names, arities), join(raw(1), list(82, 4, 64)));
+    let inner = s_body(s[2], locals, names, arities, free);
+    return list(push(join(c, inner[0]), 11), inner[1]);
+  }
+  if kind == "for" {
+    let at = free;
+    let stop = free + 1;
+    let c = join(s_value(s[2], locals, names, arities), set(at));
+    let c = join(c, join(s_value(s[3], locals, names, arities), set(stop)));
+    let c = join(c, list(2, 64, 3, 64));
+    let c = join(c, join(get(at), get(stop)));
+    let c = join(c, list(89, 13, 1));
+    let c = join(c, join(get(at), set(position(locals, s[1]))));
+    let inner = s_body(s[4], locals, names, arities, free + 2);
+    let c = join(c, inner[0]);
+    let c = join(c, join(get(at), raw(2)));
+    let c = join(c, join(list(124), set(at)));
+    return list(join(c, list(12, 0, 11, 11)), inner[1]);
+  }
+  if kind == "repeat" {
+    let count = free;
+    let limit = free + 1;
+    let c = join(raw(1), set(count));
+    let c = join(c, join(s_value(s[3], locals, names, arities), set(limit)));
+    let c = join(c, list(3, 64));
+    let c = join(c, join(get(count), get(limit)));
+    let c = join(c, list(89, 4, 64, 0, 11));
+    let inner = s_body(s[1], locals, names, arities, free + 2);
+    let c = join(c, inner[0]);
+    let c = join(c, join(get(count), raw(2)));
+    let c = join(c, join(list(124), set(count)));
+    let c = join(c, s_value(s[2], locals, names, arities));
+    return list(join(c, join(raw(1), list(81, 13, 0, 11))), inner[1]);
+  }
+  return fail("not supported in compiled code");
+}
+fn build(source) {
+  let program = parse_text(source);
+  let fns = list();
+  let names = list();
+  let arities = list();
+  for i in 0 .. len(program) {
+    let s = program[i];
+    if s[0] != "fn" { return fail("only functions can be compiled"); }
+    if has(names, s[1]) { return fail("name already taken"); }
+    let fns = push(fns, s);
+    let names = push(names, s[1]);
+    let params = s[2];
+    let arities = push(arities, len(params));
+  }
+  let types = list();
+  let indexes = list();
+  let count = len(fns);
+  let start = 0;
+  if has(names, "main") {
+    if arities[position(names, "main")] != 0 { return fail("main takes no values"); }
+    let start = 1;
+  }
+  let exports = join(sized(utf8("memory")), list(2, 0));
+  let codes = list();
+  for i in 0 .. len(fns) {
+    let f = fns[i];
+    let params = f[2];
+    let type = join(list(96), leb(len(params)));
+    for p in 0 .. len(params) { let type = push(type, 126); }
+    let types = join(types, join(type, list(1, 126)));
+    let indexes = join(indexes, leb(i));
+    let exports = join(exports, join(sized(utf8(names[i])), join(list(0), leb(i + 3))));
+    let locals = collect(f[3], params);
+    let r = s_body(f[3], locals, names, arities, len(locals));
+    let extra = r[1] - len(params);
+    let head = list(0);
+    if extra != 0 { let head = join(list(1), join(leb(extra), list(126))); }
+    let codes = join(codes, sized(join(head, join(r[0], list(0, 11)))));
+  }
+  # system call types, then the type of _start
+  let types = join(types, list(96, 4, 127, 127, 127, 127, 1, 127));
+  let types = join(types, list(96, 2, 127, 127, 1, 127));
+  let types = join(types, list(96, 0, 0));
+  let system = sized(utf8("wasi_snapshot_preview1"));
+  let imports = join(system, join(sized(utf8("fd_read")), join(list(0), leb(count))));
+  let imports = join(imports, join(system, join(sized(utf8("fd_write")), join(list(0), leb(count)))));
+  let imports = join(imports, join(system, join(sized(utf8("random_get")), join(list(0), leb(count + 1)))));
+  if start {
+    let indexes = join(indexes, leb(count + 2));
+    let exports = join(exports, join(sized(utf8("_start")), join(list(0), leb(count + 3))));
+    let entry = join(list(0, 16), leb(position(names, "main") + 3));
+    let codes = join(codes, sized(join(entry, list(26, 11))));
+  }
+  let module = list(0, 97, 115, 109, 1, 0, 0, 0);
+  let module = join(module, section(1, count + 3, types));
+  let module = join(module, section(2, 3, imports));
+  let module = join(module, section(3, count + start, indexes));
+  let module = join(module, section(5, 1, join(list(0), leb(16384))));
+  let module = join(module, section(7, count + 1 + start, exports));
+  return join(module, section(10, count + start, codes));
+}
