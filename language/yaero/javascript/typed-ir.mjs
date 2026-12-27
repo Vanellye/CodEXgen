@@ -37,7 +37,7 @@ function parseDeclaredType(astType) {
     if (!Number.isSafeInteger(size) || size < 1) return {kind:"Invalid",reason:"Register size must be a positive integer"};
     return {kind:"Register",qubits:size};
   }
-  if (name === "State") return {kind:"State",of:typeName(arg)};
+  if (name === "State") return arg?.type === "Index" && arg.target?.name === "Register" ? {kind:"State",of:"Register",qubits:Number(arg.indices[0]?.value)} : {kind:"State",of:typeName(arg)};
   if (name === "Density") return {kind:"Density",of:typeName(arg)};
   return {kind:"Named",name:name ?? "Unknown"};
 }
@@ -162,6 +162,11 @@ function lowerExpression(expr) {
   }
   return out;
 }
+function semanticKey(value) {
+  if (Array.isArray(value)) return value.map(semanticKey);
+  if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).filter(k=>k!=="sourceSpan").sort().map(k=>[k,semanticKey(value[k])]));
+  return value;
+}
 export function optimizeReversible(ir) {
   const diagnostics=[], optimized=[];
   for(const node of ir.body) {
@@ -172,7 +177,7 @@ export function optimizeReversible(ir) {
       continue;
     }
     const prev=optimized[optimized.length-1];
-    if(node.kind==="ApplyGate"&&prev?.kind==="ApplyGate"&&node.gate===prev.gate&&SELF_INVERSE.has(node.gate)&&canonicalSerialize(node.targets)===canonicalSerialize(prev.targets)&&!node.inverse&&!prev.inverse) {
+    if(node.kind==="ApplyGate"&&prev?.kind==="ApplyGate"&&node.gate===prev.gate&&SELF_INVERSE.has(node.gate)&&canonicalSerialize(semanticKey(node.targets))===canonicalSerialize(semanticKey(prev.targets))&&!node.inverse&&!prev.inverse) {
       optimized.pop();
       diagnostics.push({code:"O_SELF_INVERSE_CANCEL",message:"Removed adjacent verified self-inverse gate pair",sourceSpans:[prev.sourceSpan,node.sourceSpan]});
     } else optimized.push(node);
