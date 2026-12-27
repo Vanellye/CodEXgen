@@ -15,7 +15,7 @@ test("parses a Bell-pair scope with typed register and measurement barrier",()=>
     H on pair[0];
     CNOT on pair[0, 1];
     assert normalized(pair);
-    let outcome: ClassicalBit = measure pair in computational_basis as outcome ! measurement;
+    measure pair in computational_basis as outcome ! measurement;
     return ∴(outcome, source_span, transform_digest);
   }`;
   const ast=parseYaero(source);
@@ -23,9 +23,8 @@ test("parses a Bell-pair scope with typed register and measurement barrier",()=>
   assert.equal(ast.body[0].body[0].type,"Let");
   assert.equal(ast.body[0].body[1].type,"Apply");
   assert.equal(ast.body[0].body[3].type,"Assert");
-  assert.equal(ast.body[0].body[4].type,"Let");
-  assert.equal(ast.body[0].body[4].value.type,"Measure");
-  assert.equal(ast.body[0].body[4].value.irreversible,true);
+  assert.equal(ast.body[0].body[4].type,"Measure");
+  assert.equal(ast.body[0].body[4].irreversible,true);
   assert.equal(ast.body[0].body[5].type,"Return");
 });
 test("parses inverse, superposition and tensor expressions with precedence",()=>{
