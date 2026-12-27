@@ -1,7 +1,7 @@
 # Ŷæṛö implementation and deployment sequence
 
-**Current phase:** Phase 1 parser foundation, in an isolated feature branch.  
-**Release state:** Not deployable. Parser syntax coverage is partial; no type checker, optimizer, runtime, simulator, or hardware backend is claimed.
+**Current phase:** Phase 2 typed IR and Phase 3 reversible core foundations implemented on an isolated feature branch; independent CI and mathematical verification remain pending.  
+**Release state:** Not deployable. Parser coverage is partial; typed validation and a narrowly scoped reversible optimizer are experimental; no runtime, simulator, or hardware backend is claimed.
 
 ## Phase 0 — preserve and baseline
 
@@ -20,7 +20,7 @@
 
 **Exit:** CI passes; positive and negative grammar fixtures pass; byte-span tests pass; legacy Ɣơ parser and codec tests remain green.
 
-## Phase 2 — typed IR and semantic validation
+## Phase 2 — typed IR and semantic validation (foundation implemented)
 
 - Define versioned JSON schema and canonical serialization.
 - Add distinct types for classical values, unknown/missing values, amplitudes, probabilities, quantum states, registers, and measured outcomes.
@@ -28,16 +28,16 @@
 - Add symbol resolution, arity checks, effect checking, and bounded resource declarations.
 - Preserve unknown constructs as opaque diagnostic nodes.
 
-**Exit:** schema validation, deterministic serialization, type-negative fixtures, and provenance-completeness tests pass.
+**Exit:** schema validation, deterministic serialization, type-negative fixtures, provenance-completeness tests, and independent review pass. Initial implementation exists; CI and independent review are still required.
 
-## Phase 3 — reversible operations and optimizer
+## Phase 3 — reversible operations and optimizer (foundation implemented)
 
 - Model unitary gates and explicit adjoint/inverse contracts.
 - Verify inverse laws and cancellation on bounded finite state spaces.
 - Treat measurement, I/O, randomness, and other effects as optimization barriers.
 - Prove commutation before reordering; preserve phase and register order under the selected semantics.
 
-**Exit:** exhaustive small-register tests and independent differential checks pass; optimizer cannot cross effect barriers.
+**Exit:** exhaustive small-register tests and independent differential checks pass; optimizer cannot cross effect barriers. Initial adjacent self-inverse cancellation exists; arbitrary inverse proofs and commutation are not implemented.
 
 ## Phase 4 — independent simulator and reference
 
