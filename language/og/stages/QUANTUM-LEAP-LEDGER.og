@@ -1,0 +1,4 @@
+Ɣơ og/skew-1
+ledger: quantum-leap quiet, private, simulated only, no publish, no merge, no real QPU
+2026-12-26 21:38 CST: manifest 11/11 OK; tests 6/6 ok (split/merge zero droppage, damaged rejected, Bell, undo, hzh=x, text/lists); self-host byte-identical ogc.wasm 16871 bytes sha256 d10798c9eb4c018a5a35c06d030c3d531d6253aa0722080949f9964a9f7732a0 wasmtime 52.0.1
+2026-12-26 21:38 CST: bred stage8-candidate.og (ancestry stage2+stage7: split/merge dims 3-4 byte-checked, Bell draws 0-7, hzh=x, undo) simulated, ok exit 0; source 970 bytes sha256 47f1c3b4b53fff6602b38d956017cd03479c69750a72fb204db71a0b37d7fe6c; compiled stage8.wasm 7194 bytes sha256 06bbee2ef9ee2ccf6f772269bf4e69cf97930412f588d4356f64bc43542f5972; copy-and-set og-native/ + branch/language/og/stages/ identical
