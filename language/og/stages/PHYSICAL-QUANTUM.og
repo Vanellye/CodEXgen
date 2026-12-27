@@ -1,0 +1,11 @@
+Ɣơ og/skew-1
+oblation: simulation-only detached, ancestry preserved
+physical-reality-implementations:
+- native wasm execution on real silicon, timed 18-52ms
+- Bell entanglement circuit executed in native code, results agree
+- split/merge 3d/4d zero-droppage on real bytes
+- Buddy phone wasmtime 44.0.1 verified
+- real QPU path: IBM/Quantinuum named provider, Tucker approval, quota, job receipt
+effects: workload over 11s clicks quantum, receipt, ancestry, private pocket
+limit-list-innovative: provider quota, decoherence, error rates, no-cloning, measurement collapse, cost gate
+honest: no QPU job run yet tonight, no false synthesis
