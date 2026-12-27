@@ -50,3 +50,21 @@ test("unknown classical categories are not conflated with quantum state",()=>{
   assert.equal(result.valid,false);
   assert.ok(result.diagnostics.some(d=>d.code==="E_TYPE_MISMATCH"));
 });
+
+test("accepts explicitly typed state vectors with matching register dimensions",()=>{
+  const result=compileYaero("let state: State[Register[2]] = zero_state[2];");
+  assert.equal(result.valid,true,JSON.stringify(result.diagnostics));
+});
+test("accepts registered inverse notation and preserves its direction",()=>{
+  const result=compileYaero("let pair: Register[1] = zero_state[1]; †H on pair[0];");
+  assert.equal(result.valid,true,JSON.stringify(result.diagnostics));
+  const gate=result.ir.body.find(n=>n.kind==="ApplyGate");
+  assert.equal(gate.gate,"H");
+  assert.equal(gate.inverse,true);
+});
+test("applies safe cancellation inside lexical scopes without crossing effects",()=>{
+  const source="§local { let pair: Register[1] = zero_state[1]; H on pair[0]; H on pair[0]; }";
+  const result=compileYaero(source);
+  assert.equal(result.valid,true,JSON.stringify(result.diagnostics));
+  assert.equal(result.ir.body[0].body.filter(n=>n.kind==="ApplyGate").length,0);
+});
