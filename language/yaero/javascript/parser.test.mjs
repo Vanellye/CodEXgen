@@ -6,7 +6,7 @@ test("tokenizer preserves UTF-8 byte spans for multibyte glyphs",()=>{
   const source="☆ ⊕ k";
   const tokens=tokenizeYaero(source);
   assert.equal(tokens[0].start,0);
-  assert.equal(tokens[1].start,5);
+  assert.equal(tokens[1].start,4);
   assert.equal(tokens[2].value,"k");
 });
 test("parses a Bell-pair scope with typed register and measurement barrier",()=>{
