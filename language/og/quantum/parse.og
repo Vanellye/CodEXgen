@@ -1,0 +1,191 @@
+# Ɣơ parser written in Ɣơ. Functions only: put lex.og in front.
+# Every rule returns list(node, next token position). A node is list(kind, parts...).
+fn peek(t, i) { if i < len(t) { return t[i]; } return ""; }
+fn expect(t, i, want) {
+  if peek(t, i) != want { return fail("missing symbol"); }
+  return i + 1;
+}
+fn name(t, i) {
+  let w = peek(t, i);
+  if w == "" { return fail("expected a name"); }
+  if alpha(slice(w, 0, 1)) == 0 { return fail("expected a name"); }
+  return w;
+}
+fn args(t, i) {
+  let items = list();
+  repeat {
+    let done = 0;
+    if peek(t, i) == ")" { let done = 1; }
+    if done == 0 {
+      let r = expr(t, i);
+      let items = push(items, r[0]);
+      let i = r[1];
+      if peek(t, i) != ")" { let i = expect(t, i, ","); }
+    }
+  } until done max 4096;
+  return list(items, i + 1);
+}
+fn atom(t, i) {
+  let w = peek(t, i);
+  if w == "" { return fail("unexpected end"); }
+  let first = slice(w, 0, 1);
+  if digit(first) { return list(list("lit", w), i + 1); }
+  if code(first) == 34 { return list(list("lit", w), i + 1); }
+  if w == "(" {
+    let r = expr(t, i + 1);
+    return list(r[0], expect(t, r[1], ")"));
+  }
+  if alpha(first) == 0 { return fail("unexpected symbol"); }
+  if peek(t, i + 1) == "(" {
+    let r = args(t, i + 2);
+    return list(list("call", w, r[0]), r[1]);
+  }
+  if peek(t, i + 1) == "[" {
+    let r = expr(t, i + 2);
+    return list(list("index", w, r[0]), expect(t, r[1], "]"));
+  }
+  return list(list("var", w), i + 1);
+}
+fn product(t, i) {
+  let a = atom(t, i);
+  repeat {
+    let op = peek(t, a[1]);
+    let more = 0;
+    if op == "*" { let more = 1; }
+    if op == "/" { let more = 1; }
+    if op == "%" { let more = 1; }
+    if more {
+      let b = atom(t, a[1] + 1);
+      let a = list(list("bin", op, a[0], b[0]), b[1]);
+    }
+  } until more == 0 max 4096;
+  return a;
+}
+fn sum(t, i) {
+  let a = product(t, i);
+  repeat {
+    let op = peek(t, a[1]);
+    let more = 0;
+    if op == "+" { let more = 1; }
+    if op == "-" { let more = 1; }
+    if more {
+      let b = product(t, a[1] + 1);
+      let a = list(list("bin", op, a[0], b[0]), b[1]);
+    }
+  } until more == 0 max 4096;
+  return a;
+}
+fn expr(t, i) {
+  let a = sum(t, i);
+  let op = peek(t, a[1]);
+  let compare = 0;
+  if op == "==" { let compare = 1; }
+  if op == "!=" { let compare = 1; }
+  if op == "<" { let compare = 1; }
+  if compare {
+    let b = sum(t, a[1] + 1);
+    return list(list("bin", op, a[0], b[0]), b[1]);
+  }
+  return a;
+}
+fn block(t, i) {
+  let i = expect(t, i, "{");
+  let items = list();
+  repeat {
+    let done = 0;
+    if peek(t, i) == "}" { let done = 1; }
+    if done == 0 {
+      let r = statement(t, i);
+      let items = push(items, r[0]);
+      let i = r[1];
+    }
+  } until done max 4096;
+  return list(items, i + 1);
+}
+fn qubit(t, i) {
+  let r = expr(t, expect(t, i, "["));
+  return list(r[0], expect(t, r[1], "]"));
+}
+fn end(t, node, i) { return list(node, expect(t, i, ";")); }
+fn statement(t, i) {
+  let w = name(t, i);
+  let i = i + 1;
+  if w == "fn" {
+    let n = name(t, i);
+    let i = expect(t, i + 1, "(");
+    let params = list();
+    repeat {
+      let done = 0;
+      if peek(t, i) == ")" { let done = 1; }
+      if done == 0 {
+        let params = push(params, name(t, i));
+        let i = i + 1;
+        if peek(t, i) != ")" { let i = expect(t, i, ","); }
+      }
+    } until done max 4096;
+    let b = block(t, i + 1);
+    return list(list("fn", n, params, b[0]), b[1]);
+  }
+  if w == "return" { let r = expr(t, i); return end(t, list("return", r[0]), r[1]); }
+  if w == "out" { let r = expr(t, i); return end(t, list("out", r[0]), r[1]); }
+  if w == "qubits" { let r = expr(t, i); return end(t, list("qubits", r[0]), r[1]); }
+  if w == "in" { return end(t, list("in", name(t, i)), i + 1); }
+  if w == "let" {
+    let n = name(t, i);
+    let r = expr(t, expect(t, i + 1, "="));
+    return end(t, list("let", n, r[0]), r[1]);
+  }
+  let single = 0;
+  if w == "h" { let single = 1; }
+  if w == "x" { let single = 1; }
+  if w == "z" { let single = 1; }
+  if w == "s" { let single = 1; }
+  if single { let q = qubit(t, i); return end(t, list("gate", w, list(q[0])), q[1]); }
+  if w == "cx" {
+    let a = qubit(t, i);
+    let b = qubit(t, a[1]);
+    return end(t, list("gate", w, list(a[0], b[0])), b[1]);
+  }
+  if w == "measure" {
+    let q = qubit(t, i);
+    let i = expect(t, q[1], "->");
+    return end(t, list("measure", q[0], name(t, i)), i + 1);
+  }
+  if w == "for" {
+    let n = name(t, i);
+    let from = expr(t, expect(t, i + 1, "in"));
+    let to = expr(t, expect(t, from[1], ".."));
+    let b = block(t, to[1]);
+    return list(list("for", n, from[0], to[0], b[0]), b[1]);
+  }
+  if w == "if" {
+    let r = expr(t, i);
+    let b = block(t, r[1]);
+    return list(list("if", r[0], b[0]), b[1]);
+  }
+  if w == "repeat" {
+    let b = block(t, i);
+    let until = expr(t, expect(t, b[1], "until"));
+    let max = expr(t, expect(t, until[1], "max"));
+    return end(t, list("repeat", b[0], until[0], max[0]), max[1]);
+  }
+  if w == "with" {
+    let setup = block(t, i);
+    let b = block(t, expect(t, setup[1], "do"));
+    return list(list("with", setup[0], b[0]), b[1]);
+  }
+  return fail("unknown statement");
+}
+fn parse_text(source) {
+  let t = lex(source);
+  let program = list();
+  let i = 0;
+  repeat {
+    if i < len(t) {
+      let r = statement(t, i);
+      let program = push(program, r[0]);
+      let i = r[1];
+    }
+  } until i == len(t) max 65536;
+  return program;
+}

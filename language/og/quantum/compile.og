@@ -1,0 +1,55 @@
+# Shared helpers for the compiler. Functions only.
+fn leb(n) {
+  let out_bytes = list();
+  repeat {
+    let b = n % 128;
+    let n = n / 128;
+    if n != 0 { let b = b + 128; }
+    let out_bytes = push(out_bytes, b);
+  } until n == 0 max 10;
+  return out_bytes;
+}
+fn sleb(n) {
+  let out_bytes = list();
+  let more = 1;
+  repeat {
+    let b = n % 128;
+    let n = n / 128;
+    let more = 0;
+    if n != 0 { let more = 1; }
+    if 63 < b { let more = 1; }
+    if more { let b = b + 128; }
+    let out_bytes = push(out_bytes, b);
+  } until more == 0 max 10;
+  return out_bytes;
+}
+fn number(w) {
+  if digit(slice(w, 0, 1)) == 0 { return fail("text is not supported"); }
+  let n = 0;
+  for i in 0 .. len(w) { let n = n * 10 + (code(w[i]) - 48); }
+  return n;
+}
+fn position(items, wanted) {
+  for i in 0 .. len(items) {
+    if items[i] == wanted { return i; }
+  }
+  return fail("unknown name");
+}
+fn get(i) { return join(list(32), leb(i)); }
+fn set(i) { return join(list(33), leb(i)); }
+fn collect(body, locals) {
+  for i in 0 .. len(body) {
+    let s = body[i];
+    let kind = s[0];
+    if kind == "let" { if has(locals, s[1]) == 0 { let locals = push(locals, s[1]); } }
+    if kind == "for" {
+      if has(locals, s[1]) == 0 { let locals = push(locals, s[1]); }
+      let locals = collect(s[4], locals);
+    }
+    if kind == "if" { let locals = collect(s[2], locals); }
+    if kind == "repeat" { let locals = collect(s[1], locals); }
+  }
+  return locals;
+}
+fn sized(items) { return join(leb(len(items)), items); }
+fn section(id, count, items) { return join(list(id), sized(join(leb(count), items))); }

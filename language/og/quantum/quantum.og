@@ -1,0 +1,109 @@
+# Simulated qubits with exact whole numbers. Gates: h, x, z, s, cx.
+# A state is list(k, re, im); each amplitude is (re + i*im) divided by the square root of 2 to the power k.
+fn power(base, n) { let r = 1; for i in 0 .. n { let r = r * base; } return r; }
+fn on(a, q) { return a / power(2, q) % 2; }
+fn flipped(a, q) {
+  if on(a, q) { return a - power(2, q); }
+  return a + power(2, q);
+}
+fn q_new(n) {
+  if 8 < n { return fail("too many qubits"); }
+  let re = list(1);
+  let im = list(0);
+  for a in 1 .. power(2, n) { let re = push(re, 0); let im = push(im, 0); }
+  return list(0, re, im);
+}
+# move amplitudes: used by x and cx. control is 8 or more when there is none.
+fn permute(state, control, target) {
+  let old_re = state[1];
+  let old_im = state[2];
+  let re = list();
+  let im = list();
+  for a in 0 .. len(old_re) {
+    let from = a;
+    let go = 1;
+    if control < 8 { let go = on(a, control); }
+    if go { let from = flipped(a, target); }
+    let re = push(re, old_re[from]);
+    let im = push(im, old_im[from]);
+  }
+  return list(state[0], re, im);
+}
+fn q_x(state, q) { return permute(state, 8, q); }
+fn q_cx(state, c, t) {
+  if c == t { return fail("gate needs different qubits"); }
+  return permute(state, c, t);
+}
+# turns: 1 is s, 2 is z, 3 undoes s
+fn turn(state, q, turns) {
+  let re = state[1];
+  let im = state[2];
+  for t in 0 .. turns {
+    let next_re = list();
+    let next_im = list();
+    for a in 0 .. len(re) {
+      let r = re[a];
+      let i = im[a];
+      if on(a, q) { let r = 0 - im[a]; let i = re[a]; }
+      let next_re = push(next_re, r);
+      let next_im = push(next_im, i);
+    }
+    let re = next_re;
+    let im = next_im;
+  }
+  return list(state[0], re, im);
+}
+fn q_s(state, q) { return turn(state, q, 1); }
+fn q_z(state, q) { return turn(state, q, 2); }
+fn q_unsquare(state, q) { return turn(state, q, 3); }
+fn mix(v, q) {
+  let r = list();
+  for a in 0 .. len(v) {
+    let other = v[flipped(a, q)];
+    let value = v[a] + other;
+    if on(a, q) { let value = other - v[a]; }
+    let r = push(r, value);
+  }
+  return r;
+}
+fn halved(v) { let r = list(); for a in 0 .. len(v) { let r = push(r, v[a] / 2); } return r; }
+fn all_even(v) { for a in 0 .. len(v) { if v[a] % 2 != 0 { return 0; } } return 1; }
+fn q_h(state, q) {
+  let k = state[0] + 1;
+  let re = mix(state[1], q);
+  let im = mix(state[2], q);
+  repeat {
+    let more = 0;
+    if 1 < k { if all_even(re) { if all_even(im) {
+      let re = halved(re);
+      let im = halved(im);
+      let k = k - 2;
+      let more = 1;
+    } } }
+  } until more == 0 max 64;
+  return list(k, re, im);
+}
+# draw is any number from 0 up; returns list(result, new state)
+fn q_measure(state, q, draw) {
+  let re = state[1];
+  let im = state[2];
+  let weight = 0;
+  for a in 0 .. len(re) { if on(a, q) { let weight = weight + re[a] * re[a] + im[a] * im[a]; } }
+  let total = power(2, state[0]);
+  let result = 0;
+  if draw % total < weight { let result = 1; }
+  let kept_re = list();
+  let kept_im = list();
+  let norm = 0;
+  for a in 0 .. len(re) {
+    let r = 0;
+    let i = 0;
+    if on(a, q) == result { let r = re[a]; let i = im[a]; }
+    let norm = norm + r * r + i * i;
+    let kept_re = push(kept_re, r);
+    let kept_im = push(kept_im, i);
+  }
+  let k = 0;
+  repeat { if 1 < norm { let norm = norm / 2; let k = k + 1; } } until norm == 1 max 64;
+  return list(result, list(k, kept_re, kept_im));
+}

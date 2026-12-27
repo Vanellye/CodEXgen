@@ -1,0 +1,157 @@
+# Text and lists for compiled Ɣơ. Compiled only: the __ words are raw memory operations.
+# An object is [kind, length, items...]; kind 1 is text, kind 2 is a list.
+fn rt_alloc(bytes) {
+  let top = __load(0);
+  if __isnum(top) < 1 { let top = 1024; }
+  let done = __store(0, top + bytes);
+  return top;
+}
+fn rt_new(kind, room) {
+  let p = rt_alloc(16 + 8 * room);
+  let a = __store(p, kind);
+  let b = __store(p + 8, 0);
+  return __obj(p);
+}
+fn rt_str(room) { return rt_new(1, room); }
+fn rt_list(room) { return rt_new(2, room); }
+fn rt_kind(o) { if __isnum(o) { return 0; } return __load(__ptr(o)); }
+fn rt_len(o) { return __load(__ptr(o) + 8); }
+fn rt_get(o, i) { return __load(__ptr(o) + 16 + 8 * i); }
+fn rt_app(o, v) {
+  let n = rt_len(o);
+  let a = __store(__ptr(o) + 16 + 8 * n, v);
+  let b = __store(__ptr(o) + 8, n + 1);
+  return o;
+}
+# must not use == or != here, because they call this function
+fn rt_eq(a, b) {
+  if __same(a, b) { return 1; }
+  if __same(rt_kind(a), 1) {
+    if __same(rt_kind(b), 1) {
+      let n = rt_len(a);
+      if __same(n, rt_len(b)) {
+        for i in 0 .. n {
+          if __same(rt_get(a, i), rt_get(b, i)) < 1 { return 0; }
+        }
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+fn rt_at(o, i) {
+  if i < 0 { return __trap(); }
+  if i < rt_len(o) {
+    if rt_kind(o) == 1 { return rt_app(rt_str(1), rt_get(o, i)); }
+    return rt_get(o, i);
+  }
+  return __trap();
+}
+fn rt_slice(v, from, to) {
+  if rt_len(v) < to { let to = rt_len(v); }
+  let room = 0;
+  if from < to { let room = to - from; }
+  let o = rt_new(rt_kind(v), room);
+  for i in from .. to { let o = rt_app(o, rt_get(v, i)); }
+  return o;
+}
+fn rt_join(a, b) {
+  let o = rt_list(rt_len(a) + rt_len(b));
+  for i in 0 .. rt_len(a) { let o = rt_app(o, rt_get(a, i)); }
+  for i in 0 .. rt_len(b) { let o = rt_app(o, rt_get(b, i)); }
+  return o;
+}
+fn rt_push(l, v) {
+  let o = rt_list(rt_len(l) + 1);
+  for i in 0 .. rt_len(l) { let o = rt_app(o, rt_get(l, i)); }
+  return rt_app(o, v);
+}
+fn rt_has(set, c) {
+  for i in 0 .. rt_len(set) {
+    if rt_kind(set) == 1 { if rt_get(set, i) == rt_get(c, 0) { return 1; } }
+    if rt_kind(set) == 2 { if rt_get(set, i) == c { return 1; } }
+  }
+  return 0;
+}
+fn rt_code(c) { return rt_get(c, 0); }
+fn rt_utf8(s) {
+  let o = rt_list(3 * rt_len(s));
+  for i in 0 .. rt_len(s) {
+    let c = rt_get(s, i);
+    if c < 128 { let o = rt_app(o, c); }
+    if 127 < c {
+      if c < 2048 {
+        let o = rt_app(o, 192 + c / 64);
+        let o = rt_app(o, 128 + c % 64);
+      }
+    }
+    if 2047 < c {
+      let o = rt_app(o, 224 + c / 4096);
+      let o = rt_app(o, 128 + c / 64 % 64);
+      let o = rt_app(o, 128 + c % 64);
+    }
+  }
+  return o;
+}
+# ---- system input and output (WASI). Address 16 holds (pointer, length), 24 the result count.
+fn rt_read() {
+  let room = 1048576;
+  let buffer = rt_alloc(room);
+  let used = 0;
+  repeat {
+    let a = __store_raw(16, buffer + used + (room - used) * 4294967296);
+    let b = __store_raw(24, 0);
+    if __fd_read(0, 16, 1, 24) != 0 { return __trap(); }
+    let got = __load_raw(24);
+    let used = used + got;
+    if used == room { return rt_fail("input too large"); }
+  } until got == 0 max 1048576;
+  let o = rt_list(used);
+  for i in 0 .. used { let o = rt_app(o, __load8(buffer + i)); }
+  return o;
+}
+fn rt_write(fd, bytes) {
+  let n = rt_len(bytes);
+  let buffer = rt_alloc(n + 8 - n % 8);
+  for i in 0 .. n { let a = __store8(buffer + i, rt_get(bytes, i)); }
+  let sent = 0;
+  repeat {
+    if sent < n {
+      let b = __store_raw(16, buffer + sent + (n - sent) * 4294967296);
+      let c = __store_raw(24, 0);
+      if __fd_write(fd, 16, 1, 24) != 0 { return __trap(); }
+      let sent = sent + __load_raw(24);
+    }
+  } until sent == n max 1048576;
+  return n;
+}
+fn rt_out(bytes) { return rt_write(1, bytes); }
+# UTF-8 bytes to text (up to three bytes per character)
+fn rt_text(bytes) {
+  let o = rt_str(rt_len(bytes));
+  let i = 0;
+  repeat {
+    if i < rt_len(bytes) {
+      let c = rt_get(bytes, i);
+      let size = 1;
+      if 191 < c { let size = 2; let c = c % 32; }
+      if 223 < rt_get(bytes, i) { let size = 3; let c = rt_get(bytes, i) % 16; }
+      if 239 < rt_get(bytes, i) { return rt_fail("unsupported character"); }
+      for k in 1 .. size { let c = c * 64 + rt_get(bytes, i + k) % 64; }
+      let o = rt_app(o, c);
+      let i = i + size;
+    }
+  } until i == rt_len(bytes) max 1048576;
+  return o;
+}
+# a random number from 0 to 65535
+fn rt_random() {
+  let p = rt_alloc(8);
+  if __random(p, 2) != 0 { return __trap(); }
+  return __load8(p) + 256 * __load8(p + 1);
+}
+fn rt_fail(message) {
+  let a = rt_write(2, rt_utf8(message));
+  let b = rt_write(2, rt_list(0));
+  return __trap();
+}

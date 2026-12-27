@@ -1,0 +1,67 @@
+# Tests written in Ɣơ. Put split.og, quantum.og and runtime.og with this file.
+fn check(ok, label) {
+  if ok == 0 { return fail(join_text("FAILED: ", label)); }
+  let done = write(utf8(join_text(join_text("ok ", label), "
+")));
+  return 0;
+}
+fn join_text(a, b) {
+  let bytes = join(utf8(a), utf8(b));
+  return text(bytes);
+}
+fn round_trips() {
+  for dims in 3 .. 5 {
+    let data = list(0, 0, 255, 165, 1, 128, 0);
+    let r = merge(split(data, dims), len(data), dims);
+    if r[0] == 0 { return 0; }
+    if same_list(r[1], data) == 0 { return 0; }
+    let empty = merge(split(list(), dims), 0, dims);
+    if empty[0] == 0 { return 0; }
+  }
+  return 1;
+}
+fn damage_is_rejected() {
+  let cells = split(list(65), 3);
+  let short = merge(slice(cells, 0, 7), 1, 3);
+  let moved = merge(push(slice(cells, 1, 8), cells[0]), 1, 3);
+  let odd = merge(push(slice(cells, 0, 7), list(coord(7, 3), "q")), 1, 3);
+  if short[0] { return 0; }
+  if moved[0] { return 0; }
+  if odd[0] { return 0; }
+  return 1;
+}
+fn bell_pairs_agree() {
+  for draw in 0 .. 8 {
+    let st = q_cx(q_h(q_new(2), 0), 0, 1);
+    let a = q_measure(st, 0, draw);
+    let b = q_measure(a[1], 1, 7 - draw);
+    if a[0] != b[0] { return 0; }
+  }
+  return 1;
+}
+fn undo_restores() {
+  let st = q_s(q_h(q_new(1), 0), 0);
+  let st = q_h(q_unsquare(st, 0), 0);
+  let m = q_measure(st, 0, 0);
+  return m[0] == 0;
+}
+fn hzh_is_x() {
+  let m = q_measure(q_h(q_z(q_h(q_new(1), 0), 0), 0), 0, 0);
+  return m[0] == 1;
+}
+fn text_and_lists() {
+  let w = push(list("ab", "Ɣơ"), slice("hello", 1, 3));
+  if len(w) != 3 { return 0; }
+  if w[2] != "el" { return 0; }
+  if text(utf8(w[1])) != "Ɣơ" { return 0; }
+  return has("abc", "c");
+}
+fn main() {
+  let a = check(round_trips(), "split and merge keeps every byte");
+  let b = check(damage_is_rejected(), "damaged workspaces are rejected");
+  let c = check(bell_pairs_agree(), "Bell pair results agree");
+  let d = check(undo_restores(), "gates can be undone");
+  let e = check(hzh_is_x(), "h z h equals x");
+  let f = check(text_and_lists(), "text and lists");
+  return 0;
+}

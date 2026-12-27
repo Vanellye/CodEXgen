@@ -1,0 +1,60 @@
+# Ɣơ tokenizer written in Ɣơ.
+# Functions only: put this file in front of a program that calls lex. Names may use ASCII letters, _ , Ɣ and ơ.
+fn alpha(c) { return has("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_Ɣơ", c); }
+fn digit(c) { return has("0123456789", c); }
+fn space(c) {
+  let n = code(c);
+  if n == 32 { return 1; }
+  if n == 10 { return 1; }
+  if n == 13 { return 1; }
+  if n == 9 { return 1; }
+  return 0;
+}
+# where the run of name or number characters ends
+fn run_end(s, at, letters) {
+  let end = at;
+  repeat {
+    let go = 0;
+    if end < len(s) {
+      let go = digit(s[end]);
+      if letters { let go = go + alpha(s[end]); }
+    }
+    if go { let end = end + 1; }
+  } until go == 0 max 65536;
+  return end;
+}
+# first position at or after 'at' holding the character code 'stop', else the length
+fn find(s, at, stop) {
+  for i in at .. len(s) {
+    if code(s[i]) == stop { return i; }
+  }
+  return len(s);
+}
+fn lex(s) {
+  let tokens = list();
+  let i = 0;
+  repeat {
+    if i < len(s) {
+      let c = s[i];
+      let end = i + 1;
+      let keep = 1;
+      if space(c) { let keep = 0; }
+      if c == "#" { let keep = 0; let end = find(s, i, 10); }
+      if code(c) == 34 {
+        let end = find(s, i + 1, 34) + 1;
+      }
+      if digit(c) { let end = run_end(s, i, 0); }
+      if alpha(c) { let end = run_end(s, i, 1); }
+      if i + 1 < len(s) {
+        let pair = slice(s, i, i + 2);
+        if pair == ".." { let end = i + 2; }
+        if pair == "->" { let end = i + 2; }
+        if pair == "==" { let end = i + 2; }
+        if pair == "!=" { let end = i + 2; }
+      }
+      if keep { let tokens = push(tokens, slice(s, i, end)); }
+      let i = end;
+    }
+  } until i == len(s) max 65536;
+  return tokens;
+}

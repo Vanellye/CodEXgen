@@ -1,0 +1,20 @@
+§ workspace_split {
+  § input { bytes → bits & "Ɣơ/2, most significant bit first" };
+  § split3 {
+    △(x, y, z) & "bits of the index go to x, y, z in turn";
+    "index to cell" → △(x, y, z)
+  };
+  § split4 {
+    △(x, y, z) & w & "bits of the index go to x, y, z, w in turn";
+    "index to cell" → △(x, y, z) & w
+  };
+  § zero_droppage {
+    ☆ & "a zero is an occupied cell";
+    k & "a one is an occupied cell";
+    "cell count" → "8 per input byte"
+  };
+  § drive_slow {
+    "split" → "merge" → "compare SHA-256";
+    "missing, extra, moved or altered cell" → "reject"
+  }
+}
