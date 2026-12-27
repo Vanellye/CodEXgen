@@ -1,0 +1,19 @@
+name: Yaero parser conformance
+on:
+  push:
+    branches:
+      - feature/yaero-parser-conformance-phase1
+  pull_request:
+    paths:
+      - "language/yaero/**"
+      - ".github/workflows/yaero-parser.yml"
+jobs:
+  parser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run parser conformance tests
+        run: node --test language/yaero/javascript/parser.test.mjs
