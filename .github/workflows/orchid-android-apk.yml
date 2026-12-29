@@ -47,7 +47,7 @@ jobs:
           cache-read-only: false
       - uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Verify pinned toolchain
         run: |
           java -version
@@ -74,12 +74,12 @@ jobs:
           RELEASE_APK=app/build/outputs/apk/release/app-release-unsigned.apk
           test -s "$DEBUG_APK"
           test -s "$RELEASE_APK"
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose "$DEBUG_APK"
-          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 -v 4 "$DEBUG_APK"
-          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 -v 4 "$RELEASE_APK"
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "package: name='com.vanellye.eria'"
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "sdkVersion:'24'"
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "targetSdkVersion:'37'"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$DEBUG_APK"
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 "$DEBUG_APK"
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 "$RELEASE_APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "package: name='com.vanellye.eria'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "sdkVersion:'24'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "targetSdkVersion:'36'"
           sha256sum "$DEBUG_APK" "$RELEASE_APK" | tee app/build/outputs/apk/apk-checksums.sha256
       - name: Upload APKs, checksums and test reports
         if: always()
