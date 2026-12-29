@@ -1,4 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ERIA</string>
+    <string name="orchid_private_symbols_keyboard">ORCHID • Private Symbols &amp; Keyboard</string>
+    <string name="dig_embedded_companions">DIG • Embedded companions</string>
+    <string name="pet_line_format">✧ %1$s — %2$s</string>
+    <string name="pet_show_floating">DIG • Show floating pets</string>
+    <string name="pet_hide_floating">DIG • Hide floating pets</string>
+    <string name="pet_notification_title">DIG Pet Presence</string>
+    <string name="pet_notification_text">Your registered companions are available</string>
+    <string name="pet_panel_title">✦ DIG · %1$d companions</string>
+    <string name="pet_detail_format">✧ %1$s — %2$s\n%3$s</string>
+    <string name="pet_show">Show pets</string>
+    <string name="pet_hide">Hide pets</string>
+    <string name="pet_close">Close companion overlay</string>
+    <string name="orchid_search_hint">Search ORCHID symbols</string>
+    <string name="orchid_no_matching_symbols">No matching symbols</string>
+    <string name="orchid_tools">Tools</string>
+    <string name="orchid_emoji">Emoji</string>
+    <string name="orchid_gif">GIF</string>
+    <string name="orchid_clipboard">Clipboard</string>
+    <string name="orchid_open_symbols">Open ORCHID symbols</string>
+    <string name="orchid_symbol_manager">ORCHID symbol manager</string>
+    <string name="orchid_filter_all">ALL</string>
+    <string name="orchid_filter_chrono">CHRONO</string>
+    <string name="orchid_filter_words">WORDS</string>
+    <string name="orchid_filter_ops">OPS</string>
+    <string name="orchid_filter_living">LIVING</string>
+    <string name="orchid_filter_ideas">IDEAS</string>
+    <string name="orchid_filter_description">Filter %1$s</string>
 </resources>
