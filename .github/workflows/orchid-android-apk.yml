@@ -47,13 +47,13 @@ jobs:
           cache-read-only: false
       - uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
       - name: Verify pinned toolchain
         run: |
           java -version
           chmod +x ./gradlew
           ./gradlew --version
-          ./gradlew --version | grep -F 'Gradle 8.9'
+          ./gradlew --version | grep -F 'Gradle 8.11.1'
       - name: Validate ORCHID database fixture
         run: python3 tools/validate_orchid_database.py
       - name: Run Android unit tests and lint
@@ -79,7 +79,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$RELEASE_APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "package: name='com.vanellye.eria'"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "sdkVersion:'24'"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "targetSdkVersion:'35'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$DEBUG_APK" | grep -F "targetSdkVersion:'36'"
           sha256sum "$DEBUG_APK" "$RELEASE_APK" | tee app/build/outputs/apk/apk-checksums.sha256
       - name: Upload APKs, checksums and test reports
         if: always()
