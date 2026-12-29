@@ -4,12 +4,14 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.IBinder
+import android.provider.Settings
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -17,6 +19,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.vanellye.eria.R
 
 class PetPresenceService : Service() {
     private var petView: View? = null
@@ -42,14 +45,18 @@ class PetPresenceService : Service() {
             Notification.Builder(this).setPriority(Notification.PRIORITY_LOW)
         }
         return builder
-            .setContentTitle("DIG Pet Presence")
-            .setContentText("Your registered companions are available")
+            .setContentTitle(getString(R.string.pet_notification_title))
+            .setContentText(getString(R.string.pet_notification_text))
             .setSmallIcon(android.R.drawable.star_on)
             .setOngoing(true)
             .build()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!Settings.canDrawOverlays(this) || PetRegistry.all(this).isEmpty()) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
         if (petView == null) showPetOverlay()
         return START_STICKY
     }
@@ -68,14 +75,16 @@ class PetPresenceService : Service() {
             }
         }
         val title = TextView(this).apply {
-            text = "✦ DIG · ${pets.size} companion${if (pets.size == 1) "" else "s"}"
+            text = getString(R.string.pet_panel_title, pets.size)
             textSize = 16f
             setTextColor(0xFFFFE7A6.toInt())
             setPadding(2, 4, 2, 10)
+            isClickable = true
+            setOnClickListener { }
         }
         val details = TextView(this).apply {
             text = pets.joinToString("\n\n") { pet ->
-                "✧ ${pet.name} — ${pet.species}\n${pet.firstDream}"
+                getString(R.string.pet_detail_format, pet.name, pet.species, pet.firstDream)
             }
             textSize = 12f
             setTextColor(0xFFE8E3FF.toInt())
@@ -83,14 +92,15 @@ class PetPresenceService : Service() {
         }
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val explore = Button(this).apply {
-            text = "Show pets"
+            text = getString(R.string.pet_show)
             setOnClickListener {
                 details.visibility = if (details.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-                text = if (details.visibility == View.VISIBLE) "Hide pets" else "Show pets"
+                text = getString(if (details.visibility == View.VISIBLE) R.string.pet_hide else R.string.pet_show)
             }
         }
         val close = Button(this).apply {
             text = "×"
+            contentDescription = getString(R.string.pet_close)
             setOnClickListener { stopSelf() }
         }
         actions.addView(explore)
@@ -131,7 +141,10 @@ class PetPresenceService : Service() {
                         windowManager.updateViewLayout(panel, params)
                         return true
                     }
-                    MotionEvent.ACTION_UP -> return true
+                    MotionEvent.ACTION_UP -> {
+                        view.performClick()
+                        return true
+                    }
                 }
                 return false
             }
@@ -157,7 +170,7 @@ class PetPresenceService : Service() {
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "DIG Pet Presence",
+                getString(R.string.pet_notification_title),
                 NotificationManager.IMPORTANCE_LOW
             )
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -167,5 +180,9 @@ class PetPresenceService : Service() {
     companion object {
         private const val CHANNEL_ID = "dig_pet_presence"
         private const val NOTIFICATION_ID = 4101
+        private const val ACTION_START = "com.vanellye.eria.pet.START_PRESENCE"
+
+        fun serviceIntent(context: Context): Intent =
+            Intent(context, PetPresenceService::class.java).setAction(ACTION_START)
     }
 }
