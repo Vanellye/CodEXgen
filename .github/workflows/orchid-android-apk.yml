@@ -53,7 +53,7 @@ jobs:
           java -version
           chmod +x ./gradlew
           ./gradlew --version
-          ./gradlew --version | grep -F 'Gradle 8.11.1'
+          ./gradlew --version | grep -F 'Gradle 8.14.9'
       - name: Validate ORCHID database fixture
         run: python3 tools/validate_orchid_database.py
       - name: Run Android unit tests and lint
